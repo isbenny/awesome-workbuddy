@@ -19,16 +19,77 @@ const dayKey=(offset=0)=>{
 function sampleRows(b){
   return b.rows.map(([name,group,offset,stage,x,y])=>[name,group,dayKey(offset),b.states[stage],Number(x),Number(y)])
 }
-function boardConfig(b){
-  return {b:{...b,fields:[...b.fields]},title:b.name,theme:b.theme,limit:b.formula==='shop'?10:2,extra:'',
-    bars:!['shop','ads','cash','content'].includes(b.formula),trend:['shop','ads','cash','content'].includes(b.formula),ring:true,alerts:true,kanban:['progress','daily','jobs','service','content','deal'].includes(b.formula)}
+// The same design settings drive the live preview, the public recipe and the desktop prompt.
+const looks={
+  apple:['Apple 轻透','浅灰底、圆角白卡、磨砂导航','apple|苹果|轻透|毛玻璃|液态玻璃|ios|macos'],
+  pixel:['像素街机','像素城市、直角硬阴影、点阵图标','像素|街机|8bit|pixel'],
+  bento:['Bento 拼贴','彩色大圆角拼贴、主指标放大','bento|便当|拼贴|拼图'],
+  night:['深色控制台','深色底、亮色图表、等宽数字','暗色|深色|夜间|暗黑|控制台|黑色|dark'],
+  paper:['纸感手账','米白纸纹、衬线标题、细分隔线','纸感|报纸|手账|手帐|杂志|复古|paper'],
+  classic:['经典商务','简洁白卡、渐变横幅','经典|商务|传统|classic']
+};
+const navTypes={side:'左侧栏',top:'顶栏',none:'无导航'};
+const sizes={roomy:'舒展',normal:'标准',tight:'紧凑'};
+const priorities={graphs:'图表',alerts:'异常',kanban:'看板',ledger:'明细'};
+const defaultLooks={progress:'apple',shop:'bento',daily:'pixel',cash:'classic',deal:'apple',stock:'night',content:'pixel',service:'classic',jobs:'paper',due:'classic',ads:'night',learn:'paper',custom:'apple'};
+function setLook(c,look){
+  c.look=look;c.nav=['apple','paper','bento'].includes(look)?'top':'side';
+  c.size=look==='night'?'tight':look==='apple'?'roomy':'normal'
 }
-function matchIdea(idea,current){
-  const q=idea.toLowerCase().trim();
+function focusPanel(c,key){
+  c.first=key;
+  if(key==='graphs'&&!c.bars&&!c.ring&&!c.trend)c.trend=true;
+  if(key==='alerts'||key==='kanban')c[key]=true
+}
+function activeFirst(c){
+  if(c.first==='ledger'||c.first==='graphs'&&(c.trend||c.ring||c.bars)||c[c.first])return c.first;
+  return c.trend||c.ring||c.bars?'graphs':c.alerts?'alerts':c.kanban?'kanban':'ledger'
+}
+function styleRequest(c){
+  return looks[c.look][1]+'，'+schemes[c.theme][0]+schemes[c.theme][1]+'，'+navTypes[c.nav]+'，'+sizes[c.size]+'，指标后先放'+priorities[activeFirst(c)]
+}
+// A public code accepts only enumerated options and a bounded number, never free text or trial rows.
+function designCode(c){
+  return ['WB1',c.b.formula,c.look,c.theme,c.nav,c.size,activeFirst(c),Object.keys(modules).filter(k=>c[k]).join('+')||'off',c.limit].join('/')
+}
+function fromCode(code){
+  if(typeof code!=='string'||code.length>150) return null;
+  const [v,id,look,theme,nav,size,first,mods,limit,...rest]=code.trim().split('/');
+  const b=[...boardList,flexible].find(x=>x.formula===id);
+  if(rest.length||v!=='WB1'||!b||!Object.hasOwn(looks,look)||!Object.hasOwn(navTypes,nav)||!Object.hasOwn(sizes,size)||!Object.hasOwn(priorities,first)||!/^[0-5]$/.test(theme)||!/^\d{1,3}(?:\.\d)?$/.test(limit)||+limit>(id==='shop'?100:999))return null;
+  const enabled=mods==='off'?[]:mods.split('+');
+  if(enabled.some(k=>!Object.hasOwn(modules,k)))return null;
+  const c=Object.assign(boardConfig(b),{look,theme:+theme,nav,size,first,limit:+limit});
+  for(const k of Object.keys(modules))c[k]=enabled.includes(k);
+  return c
+}
+function designLink(c){
+  return 'https://isbenny.github.io/awesome-workbuddy/#design/'+designCode(c)
+}
+function advisor(c){
+  return '工作台顾问，逐轮问用途、使用人、决策难点，给建议，最后单独一行返回调整后的方案码。不读文件不联网。当前 '+designCode(c)+'。格式 WB1/场景/风格/色号/导航/密度/首区/模块/阈值。场景 progress项目 shop电商 daily日程 cash财务 deal销售 stock库存 content内容 service售后 jobs求职 due回款 ads广告 learn教学 custom自定。风格 apple pixel bento night paper classic。0蓝1橙2青3绿4紫5金。导航 side top none。密度 roomy normal tight。首区 graphs alerts kanban ledger。模块 bars排行 trend趋势 ring分布 alerts提醒 kanban看板，用+连接，包含首区所需模块。阈值填退款率百分数或ROAS倍数，其他填2。'
+}
+function boardConfig(b){
+  const c={first:'graphs',b:{...b,fields:[...b.fields]},title:b.name,theme:b.theme,limit:b.formula==='shop'?10:2,extra:'',
+    bars:!['shop','ads','cash','content'].includes(b.formula),trend:['shop','ads','cash','content'].includes(b.formula),ring:true,alerts:true,kanban:['progress','daily','jobs','service','content','deal'].includes(b.formula)}
+  setLook(c,defaultLooks[b.formula]);return c
+}
+function matchIdea(idea,current,previous){
+  const q=idea.toLowerCase().trim().replace(/不要(?:像素风?|苹果风?|apple风?|深色|暗色|纸感|拼贴|商务)/g,'');
   const scores=boardList.map(b=>[b,b.keywords.reduce((n,w)=>n+(q.includes(w.toLowerCase())?w.length:0),0)]);
   scores.sort((a,b)=>b[1]-a[1]);
   const [b,score]=scores[0];
-  const c=boardConfig(score?b:current||flexible);
+  const target=score?b:current||flexible;
+  const same=previous?.b.key===target.key;
+  const c=same?{...previous,b:{...previous.b,fields:[...previous.b.fields]}}:boardConfig(target);
+  const look=Object.keys(looks).find(k=>new RegExp(looks[k][2]).test(q));
+  if(look&&look!==c.look)setLook(c,look);
+  if(/无导航|关闭导航|隐藏导航|不要导航/.test(q))c.nav='none';
+  else if(/顶部|顶栏|上方导航|横向导航/.test(q))c.nav='top';
+  else if(/侧栏|左侧|侧边/.test(q))c.nav='side';
+  if(/紧凑|密集|高密度/.test(q))c.size='tight';
+  else if(/舒展|宽松|留白/.test(q))c.size='roomy';
+  else if(/标准密度/.test(q))c.size='normal';
   const named=idea.match(/[「《“]([^「」《》“”]{2,20})[」》”]/);
   if(named)c.title=named[1];
   if(c.b.formula==='custom'){
@@ -42,7 +103,10 @@ function matchIdea(idea,current){
     if(new RegExp('(?:不要|去掉|关闭|隐藏)(?:'+word+')').test(q))c[k]=false;
     else if(new RegExp(word).test(q))c[k]=true
   }
-  const m=q.match(/(?:超过|高于|大于|低于|小于|阈值|>|<)\s*(\d{1,3}(?:\.\d+)?)\s*(%|％|倍)?/);
+  for(const [k,w] of Object.entries({graphs:'图表|趋势',alerts:'预警|异常|提醒',kanban:'看板',ledger:'明细|表格'})){
+    if(new RegExp('(?:先看|优先看|优先展示|首屏放)(?:'+w+')|(?:'+w+')(?:优先|置顶|放前面)').test(q))focusPanel(c,k)
+  }
+  const m=q.match(/(?:超过|高于|大于|低于|小于|阈值|>|<)\s*(\d{1,3}(?:\.\d)?)(?![\d.])\s*(%|％|倍)?/);
   if(m&&((c.b.formula==='shop'&&+m[1]<=100&&m[2]!=='倍'&&!/低于|小于|</.test(m[0]))||
     (c.b.formula==='ads'&&!/超过|高于|大于|>/.test(m[0])&&!/[％%]/.test(m[0]))))c.limit=+m[1];
   return {c,matched:!!score}
@@ -57,7 +121,7 @@ function directive(c){
   const parts=Object.keys(modules).filter(k=>c[k]).map(k=>k==='trend'?metrics.unit+'日趋势':k==='bars'?b.fields[1]+metrics.unit+'排行':modules[k]);
   const names=metrics.kpis.filter((_,i)=>i%2===0);
   return [
-    '生成离线单文件HTML「'+(c.title.trim()||b.name)+'」，响应式中文，'+schemes[c.theme][0]+'侧栏。',
+    '生成离线单文件HTML「'+(c.title.trim()||b.name)+'」，响应式中文，'+styleRequest(c)+'。',
     '列：'+b.fields.join('/')+'。'+b.fields[3]+'：'+b.states.join('/')+'。',
     rule(c),
     '指标：'+names.join('/')+'。'+(parts.length?parts.join('、')+'。':'')+
@@ -139,6 +203,16 @@ function analyze(c,rows,today=dayKey()){
   for(const e of entries)groups.set(e.group,round((groups.get(e.group)||0)+e.weight));
   return {entries,flags,kpis,unit,days:[...days].sort(([a],[b])=>a.localeCompare(b)),bars:[...groups].sort((a,b)=>b[1]-a[1]),counts:states.map((_,i)=>count(i))}
 }
+function reviewRows(c,rows){
+  const {flags,bars,unit}=analyze(c,rows);
+  if(!rows.length)return {title:'没有记录',note:'清除筛选或添加记录后重试。',flags};
+  const counts=new Map();
+  for(const e of flags)counts.set(e.group,(counts.get(e.group)||0)+1);
+  const top=[...counts].sort((a,b)=>b[1]-a[1])[0];
+  const note=top?c.b.fields[1]+'「'+top[0]+'」有 '+top[1]+' 条提醒。建议'+c.b.action+'。':
+    bars[0][1]>0?'按'+c.b.fields[1]+'汇总，'+unit+'最高的是「'+bars[0][0]+'」，合计 '+bars[0][1].toLocaleString('zh-CN')+'。':'当前范围没有触发提醒。';
+  return {title:'本地检查 · '+flags.length+' 条提醒',note,flags}
+}
 function parseData(b,text){
   const lines=text.replace(/^[\r\n]+|[\r\n]+$/g,'').split(/\r?\n/);
   if(lines[0].split('\t').join('/')===b.fields.join('/'))lines.shift();
@@ -184,6 +258,7 @@ function generateLink(c){
 }
 function dashboard(c,rows,mini=false,selectRow=null){
   const {b}=c,state=analyze(c,rows),el=node('div','','dash'+(mini?' mini':''));
+  el.classList.add('look-'+c.look,'nav-'+c.nav,'size-'+c.size);
   const paint=schemes[c.theme];el.style.setProperty('--tone',paint[1]);el.style.setProperty('--deep',paint[2]);
   const side=node('div','','rail'),body=node('div','','canvas'),banner=node('div','','dashTitle');
   const panes=[['grid','概览','指标总览'],...(c.bars||c.ring||c.trend?[['chart','分布','数据分析']]:[]),...(c.alerts?[['flag','预警','异常清单']]:[]),...(c.kanban?[['layers','看板','进度看板']]:[]),['text','明细','记录明细']];
@@ -269,89 +344,208 @@ function dashboard(c,rows,mini=false,selectRow=null){
   }
   table.append(thead,tbody);container.append(node('b',mini?'记录明细':'明细 · 点首列可编辑'),table);
   if(!rows.length)container.append(node('p','没有符合条件的记录'));
-  add(container,'明细');el.append(side,body);return el
+  add(container,'明细');
+  const lead=body.querySelector('.'+activeFirst(c));
+  if(lead)stats.after(lead);
+  if(c.nav!=='none')el.append(side);
+  el.append(body);return el
 }
-function openStudio(initial,seed=''){
+function openStudio(initial,seed='',shared=null){
   const box=$('box'),wrap=$('detail');
   box.classList.add('studio');
   $('label').textContent='AWESOME WORKBUDDY   /   STUDIO';$('title').textContent='工作台搭建师';$('handoff').hidden=true;
   const result=matchIdea(seed,initial),left=node('div','','settings'),right=node('div','','stage'),split=node('div','','split');
-  let c=seed?result.c:boardConfig(initial||flexible),filter='',term='',dirty=false;
+  let c=shared||(seed?result.c:boardConfig(initial||flexible)),filter='',term='',dirty=false;
   let rows=sampleRows(c.b);
   const question=node('textarea'),feedback=node('small','','hint'),panel=node('div','','panel'),preview=node('div'),tip=node('div','','handoff'),actions=node('div','','spread'),status=node('small'),prompt=node('pre'),fold=node('details'),tools=node('div','','actions tools'),form=node('div','','editrow');
   tip.id='studioTip';tip.hidden=true;feedback.setAttribute('role','status');
+  let lastIdea=seed;
   question.value=seed;question.maxLength=300;question.placeholder='例如，做一个橙色电商运营台，退款率超过 8% 就提醒，加上看板。';
   question.setAttribute('aria-label','我的工作台需求');
-  const optimize=control('优化需求并预览',()=>{
-    if(!question.value.trim()){feedback.textContent='请写下使用场景或想关注的指标。';question.focus();return}
-    const r=matchIdea(question.value,c.b);
-    if(!r.matched&&c.b.formula!=='custom'&&!/配色|看板|提醒|排行|阈值|分布|色/.test(question.value))r.c=matchIdea(question.value).c;
-    if(c.b.key===r.c.b.key){
-      r.c.extra=c.extra;
-      if(r.c.title===r.c.b.name)r.c.title=c.title
-    }
-    if(!switchBoard(r.c))return;
-    explain(r);if(matchMedia('(max-width:850px)').matches)settingsFold.open=false
-  },'primary');optimize.prepend(icon('build'));
-  function explain(r){
-    feedback.textContent=(r.matched?'推荐':'按当前模板整理为')+'「'+c.title+'」。按'+c.b.fields[1]+'查看'+c.b.fields[0]+'，'+rule(c)+(c.alerts?'下一步建议'+c.b.action+'。':'')
+  const inspect=node('details','','inspect'),inspector=node('div','','inspectRow'),dataTools=node('details','','dataTools');
+  const chooser=node('div','','designSteps'),needs=node('div','','needs'),style=node('div','','styleEditor'),options=node('div','','options');
+  const cards=node('div','','lookGrid'),guidance=node('div','','guidance'),summary=node('div','','designSummary');
+  const sharing=node('div','','sharing'),message=node('small'),assistant=node('details','','consult');
+  const code=node('input'),ask=node('a','去 WorkBuddy 对话设计','btn'),askTip=node('div'),advice=node('small');
+  const tabs=[['1 需求',needs],['2 风格',style],['3 模块',options]];
+  const glance=control('看效果',()=>choose(3),'glance');
+  const mobile=matchMedia('(max-width:850px)');
+  const syncView=()=>{dataTools.open=!mobile.matches;if(!mobile.matches&&left.classList.contains('peek'))choose(1)};
+  mobile.addEventListener('change',syncView);
+  box.addEventListener('close',()=>mobile.removeEventListener('change',syncView),{once:true});
+  function choose(i){
+    left.classList.toggle('peek',i===3);
+    glance.setAttribute('aria-pressed',i===3);
+    tabs.forEach(([,area],j)=>{area.hidden=i!==j;chooser.children[j].setAttribute('aria-pressed',i===j)});
+    left.scrollTop=0;
+    if(matchMedia('(max-width:850px)').matches)box.scrollTop=0
   }
-  if(seed)explain(result);
-  function switchBoard(next){
+  tabs.forEach(([label],i)=>chooser.append(control(label,()=>choose(i))));
+  chooser.append(glance);
+  function nextButton(label,i){
+    const next=control(label,()=>choose(i),'nextStep');next.append(icon('right'));return next
+  }
+  let before=null;
+  const undo=control('撤销调整',()=>{
+    if(before){const old=before;before=null;switchBoard(old,false);feedback.textContent='已恢复上一次配置。'}
+  },'plain');
+  function remember(){
+    before=JSON.parse(JSON.stringify(c));undo.disabled=false
+  }
+  function adjust(fn){
+    const active=document.activeElement,name=active.getAttribute('aria-label')||active.textContent;
+    remember();fn();settings();renderPreview();
+    if(!active.isConnected)[...left.querySelectorAll('button,select')].find(x=>(x.getAttribute('aria-label')||x.textContent)===name)?.focus({preventScroll:true})
+  }
+  function optimizeIdea(){
+    if(!question.value.trim()){feedback.textContent='请写下使用场景或想关注的指标。';question.focus();return}
+    const r=matchIdea(question.value,c.b,c);
+    if(!switchBoard(r.c))return;
+    lastIdea=question.value;explain(r);if(mobile.matches)choose(3);question.value='';question.placeholder='继续调整，如换成像素风，保留原来的提醒，明细优先';
+  }
+  const optimize=control('优化需求并预览',optimizeIdea,'primary');optimize.prepend(icon('build'));
+  function explain(r){
+    feedback.textContent=(r.matched?'已匹配':'沿用')+'「'+c.b.name+'」，'+looks[c.look][0]+'，'+priorities[activeFirst(c)]+'优先。'+rule(c)
+  }
+  function switchBoard(next,track=true){
     if(c.b.key!==next.b.key){
       if(dirty&&!confirm('切换模板会清除当前试填的记录。继续吗？')){settings();return false}
-      rows=sampleRows(next.b);dirty=false;filter=term='';form.replaceChildren()
-    }
+      rows=sampleRows(next.b);dirty=false;filter=term='';form.replaceChildren();before=null
+    }else if(track)remember();
     c=next;setHash(c.b.key);settings();toolbar();renderPreview();return true
   }
+  const available=[flexible,...boardList];
+  function labelField(parent,text,child){const l=node('label',text);l.append(child);parent.append(l)}
   function settings(){
+    feedback.textContent='';
     const b=c.b;
-    panel.replaceChildren();
-    function field(text,child){const l=node('label',text);l.append(child);panel.append(l)}
-    const available=[flexible,...boardList];
-    field('业务模板',selectOf('业务模板',available.map(o=>[o.key,o.name]),b.key,k=>{
+    panel.replaceChildren();options.replaceChildren();style.replaceChildren();cards.replaceChildren();
+    labelField(panel,'业务模板',selectOf('业务模板',available.map(o=>[o.key,o.name]),b.key,k=>{
       if(switchBoard(boardConfig(available.find(x=>x.key===k))))feedback.textContent=''
     }));
-    const title=node('input');title.value=c.title;title.maxLength=22;title.oninput=()=>{c.title=title.value;renderPreview()};field('工作台名称',title);
+    const title=node('input');title.onbeforeinput=()=>{if(c.title===title.value&&!title.dataset.edit){remember();title.dataset.edit='1'}};title.onblur=()=>delete title.dataset.edit;title.value=c.title;title.maxLength=22;title.oninput=()=>{c.title=title.value;renderPreview()};labelField(panel,'工作台名称',title);
     if(b.formula==='custom'){
-      const custom=node('details','','fields');custom.open=true;
+      const custom=node('details','','fields');
       custom.append(node('summary','自定义字段名称'));
       for(const i of [0,1,4,5]){
         const label=node('label',flexible.fields[i]),input=node('input');input.maxLength=8;input.value=b.fields[i];input.required=true;
-        input.oninput=()=>{b.fields[i]=input.value.trim()||flexible.fields[i];renderPreview()};
+        input.onfocus=remember;input.oninput=()=>{b.fields[i]=input.value.trim()||flexible.fields[i];renderPreview()};
         label.append(input);custom.append(label)
       }
       panel.append(custom)
     }
+    guidance.replaceChildren();
+    const custom=b.formula==='custom';
+    const ideas=custom?[['项目管理','做项目管理，先看看板'],['电商复盘','电商，退款率超过8%提醒'],['财务收支','财务收支，先看明细'],['库存补货','库存补货，异常优先']]:
+      [['看趋势','graphs'],['找异常','alerts'],['排进度','kanban'],['查明细','ledger']];
+    guidance.append(node('b',custom?'还没想好？从常用场景开始':'打开后想先看什么？'));
+    const answers=node('div','','answers');
+    for(const [name,idea] of ideas){
+      const a=control(name,()=>{
+        const r=custom?matchIdea(idea):{c:{...c},matched:true};
+        if(!custom){
+          if(idea==='graphs')r.c.trend=true;
+          focusPanel(r.c,idea)
+        }
+        if(switchBoard(r.c))explain(r)
+      });
+      answers.append(a)
+    }
+    guidance.append(answers);
+    for(const [k,[name,desc]] of Object.entries(looks)){
+      const card=control(name,()=>adjust(()=>setLook(c,k)),'lookChoice');
+      card.setAttribute('aria-pressed',k===c.look);card.title=desc;
+      const tile=node('span','','lookSample look-'+k);tile.setAttribute('aria-hidden','true');
+      tile.style.setProperty('--tone',schemes[c.theme][1]);tile.append(node('i'),node('i'),node('i'),node('i'));
+      card.prepend(tile);cards.append(card)
+    }
     const colors=node('div','','swatches');
     schemes.forEach(([name,hex],i)=>{
-      const x=control('',()=>{c.theme=i;for(const el of colors.children)el.setAttribute('aria-pressed',el===x);renderPreview()});
+      const x=control('',()=>adjust(()=>{c.theme=i}));
       x.title=name;x.setAttribute('aria-label',name);x.setAttribute('aria-pressed',i===c.theme);x.style.setProperty('--swatch',hex);colors.append(x)
     });
-    panel.append(node('b','主题色'),colors,node('b','展示模块'));
+    style.append(cards,node('small',looks[c.look][1]),node('b','主题色 · '+schemes[c.theme][0]),colors);
+    function segments(text,d,key){
+      const g=node('div','','segments');g.setAttribute('role','group');g.setAttribute('aria-label',text);
+      for(const [id,name] of Object.entries(d)){
+        const btn=control(name,()=>adjust(()=>{c[key]=id}));btn.setAttribute('aria-pressed',id===c[key]);g.append(btn)
+      }
+      style.append(node('b',text),g)
+    }
+    segments('导航布局',navTypes,'nav');segments('信息密度',sizes,'size');
+    style.append(nextButton('选择展示模块',2));
+    labelField(options,'指标下方优先显示',selectOf('优先显示',Object.entries(priorities),activeFirst(c),v=>adjust(()=>focusPanel(c,v))));
     const features=node('div','','features');
     for(const [key,title] of Object.entries(modules)){
-      const l=node('label'),v=node('input');v.type='checkbox';v.checked=c[key];v.onchange=()=>{c[key]=v.checked;renderPreview()};l.append(v,title);features.append(l)
+      const l=node('label'),v=node('input');v.type='checkbox';v.checked=c[key];v.onchange=()=>{remember();c[key]=v.checked;c.first=activeFirst(c);options.querySelector('select').value=c.first;renderPreview()};l.append(v,title);features.append(l)
     }
-    panel.append(features);
+    options.append(node('b','展示模块'),features);
     if(['shop','ads'].includes(b.formula)){
       const v=node('input');v.type='number';v.min=0;v.max=b.formula==='shop'?100:999;v.step='0.1';v.value=c.limit;v.required=true;
-      v.oninput=()=>{if(v.validity.valid)c.limit=Number(v.value);renderPreview()};
-      field(b.formula==='shop'?'退款率高于（%）':'ROAS 低于（倍）',v)
+      v.onfocus=remember;v.oninput=()=>{if(v.validity.valid)c.limit=Number(v.value);options.querySelector('small').textContent=rule(c);renderPreview()};
+      labelField(options,b.formula==='shop'?'退款率高于（%）':'ROAS 低于（倍）',v)
     }
-    const extra=node('textarea');extra.maxLength=72;extra.value=c.extra;extra.placeholder='如加一个按月复盘页。请勿填写敏感资料。';extra.oninput=()=>{c.extra=extra.value;renderPreview()};field('补充要求 · 仅加入生成指令',extra)
+    const extra=node('textarea');extra.maxLength=72;extra.value=c.extra;extra.placeholder='如增加按月复盘页。请勿填写敏感信息。';extra.onfocus=remember;extra.oninput=()=>{c.extra=extra.value;renderPreview()};labelField(options,'补充要求 · 仅加入指令',extra);
+    const review=control('核对生成指令',()=>{fold.open=true;fold.scrollIntoView({block:'center'})},'nextStep');
+    options.append(node('small',rule(c)),review)
   }
+  const shelf=node('div','','shelf'),designNote=node('small'),publicActions=node('div','','actions');
+  const draftKey='wb-design-v1';
+  function showDraft(){
+    shelf.replaceChildren();
+    let draft;
+    try{draft=JSON.parse(localStorage.getItem(draftKey))}catch{}
+    const result=fromCode(draft?.code);
+    if(!result)return;
+    if(typeof draft.title==='string')result.title=draft.title.slice(0,22);
+    if(result.b.formula==='custom'&&Array.isArray(draft.fields)){
+      for(const i of [0,1,4,5])if(typeof draft.fields[i]==='string')result.b.fields[i]=draft.fields[i].slice(0,8)
+    }
+    shelf.append(node('small','本机草稿 · '+result.title+' / '+looks[result.look][0]),control('恢复草稿',()=>{
+      if(switchBoard(result)){feedback.textContent='已恢复本机草稿。';sharing.hidden=true;share.setAttribute('aria-expanded','false');choose(1)}
+    }),control('移除',()=>{try{localStorage.removeItem(draftKey);showDraft();message.textContent='草稿已移除'}catch{message.textContent='无法删除本机草稿'}}))
+  }
+  const saveDraft=control('存为本机草稿',()=>{
+    try{
+      if(localStorage.getItem(draftKey)&&!confirm('用当前配置替换本机草稿？'))return;
+      localStorage.setItem(draftKey,JSON.stringify({code:designCode(c),title:c.title,fields:c.b.fields}));
+      showDraft();message.textContent='已存到当前浏览器，不含补充要求、想法和记录。'
+    }catch{message.textContent='浏览器不支持本机保存，请使用分享链接。'}
+  });
+  function updateShare(){
+    const link=designLink(c),issue=node('a','投稿到 GitHub','btn');
+    issue.href='https://github.com/isbenny/awesome-workbuddy/issues/new?title='+encodeURIComponent('推荐工作台 · '+c.b.name+' / '+looks[c.look][0])+'&body='+encodeURIComponent('预览链接 '+link+'\n\n适合谁用？\n\n解决什么问题？\n\n如何验证效果？请使用虚构样例。');
+    issue.target='_blank';issue.rel='noopener noreferrer';
+    publicActions.replaceChildren(copyControl('复制分享链接',link),copyControl('复制方案码',designCode(c)),issue,saveDraft);
+    message.textContent='';showDraft()
+  }
+  const share=control('保存与分享',()=>{
+    sharing.hidden=!sharing.hidden;if(!sharing.hidden)updateShare();share.setAttribute('aria-expanded',!sharing.hidden)
+  });share.prepend(icon('bookmark'));share.setAttribute('aria-expanded','false');
+  sharing.hidden=true;message.setAttribute('role','status');
+  sharing.append(node('b','分享设计方案'),node('small','公开链接只含模板、外观、模块及阈值，打开后使用虚构样例。本机草稿另存名称和字段。投稿需在 GitHub 确认发布。'),publicActions,shelf,message);
   function renderPreview(){
     const subset=rows.filter(r=>(!filter||r[3]===filter)&&r.join(' ').toLowerCase().includes(term.trim().toLowerCase()));
+    const review=reviewRows(c,subset);
+    inspect.replaceChildren(node('summary',review.title),node('p',review.note));
+    if(review.flags.length){
+      const first=review.flags[0];
+      inspect.append(control('核对首条 · '+first.name+'（'+first.alert+'）',()=>editRow(first.row)));
+      if(activeFirst(c)!=='alerts')inspect.append(control('把异常放在前面',()=>adjust(()=>focusPanel(c,'alerts'))))
+    }
     preview.replaceChildren(dashboard(c,subset,false,editRow));prompt.textContent=directive(c);
-    tip.hidden=true;
-    const invalid=panel.querySelector('input:invalid')||new Set(c.b.fields).size!==6;
+    tip.hidden=true;undo.disabled=!before;
+    const invalid=left.querySelector('input:invalid')||new Set(c.b.fields).size!==6;
     const url=boardURL(c);
-    const label=invalid?'请检查重复列名、空字段或阈值':url.length>2048?'指令较长，若被截断请复制全文':'在桌面端预填，确认后发送';
-    const note=node('small',label);
-    actions.replaceChildren(note);
+    const label=invalid?'请检查重复列名、空字段或阈值':url.length>2048?'指令较长，若被截断请复制全文':'客户端预填，确认后发送';
+    designNote.textContent=label;designNote.classList.toggle('warning',!!invalid||url.length>2048);
+    const view=control(looks[c.look][0]+' · '+schemes[c.theme][0],()=>choose(1),'plain');
+    view.prepend(icon('spark'));summary.replaceChildren(view,share);
+    actions.replaceChildren(summary,designNote);
     if(!invalid)actions.append(generateLink(c));
-    status.textContent=rule(c)+' 仅试填，关闭后清除。';
+    status.textContent=rule(c)+' 试填数据关闭后清除。';saveDraft.disabled=!!invalid;
+    ask.href='workbuddy://task?action=start&prompt='+encodeURIComponent(advisor(c));askTip.replaceChildren();
+    if(!sharing.hidden)updateShare()
   }
   function toolbar(){
     const find=node('input');find.type='search';find.placeholder='查找记录';find.value=term;find.setAttribute('aria-label','查找记录');find.oninput=()=>{term=find.value;renderPreview()};
@@ -366,7 +560,7 @@ function openStudio(initial,seed=''){
   function updateRows(change=true){
     if(change)dirty=true;
     filter=term='';form.replaceChildren();toolbar();renderPreview();
-    tools.scrollIntoView({block:'nearest'})
+    preview.scrollIntoView({block:'start'})
   }
   function pasteRows(){
     const area=node('textarea'),warn=node('span','','error'),b=c.b;
@@ -397,25 +591,40 @@ function openStudio(initial,seed=''){
     if(row)form.append(control('删除',()=>{if(confirm('删除这条预览记录？')){rows.splice(rows.indexOf(row),1);updateRows()}}));
     form.scrollIntoView({block:'nearest'});inputs[0].focus()
   }
-  fold.append(node('summary','检查将带入 WorkBuddy 的生成指令'),prompt);
-  const note=node('small','仅预填配置和补充要求，试填记录不会发送。当前为模拟预览，关闭后清除数据。');
-  const copy=node('button','复制想法到补充要求','plain');
-  copy.onclick=()=>{
-    if(!question.value.trim()){question.focus();return}
-    const extra=panel.querySelector('textarea');
-    if(question.value.length>extra.maxLength){
-      feedback.textContent='请将想法精简到 '+extra.maxLength+' 字内再带入，或在客户端补充。';return
-    }
-    extra.value=question.value;extra.oninput();settingsFold.open=true;extra.focus();
-    feedback.textContent='补充要求会传给客户端，请检查有无敏感内容。'
-  };
-  const settingsFold=node('details','','settingsFold');
-  settingsFold.open=!matchMedia('(max-width:850px)').matches;
-  settingsFold.append(node('summary','模板、字段与样式'),panel);
-  left.append(node('b','描述你的想法'),question,optimize,feedback,copy,settingsFold);
-  right.append(actions,tip,note,fold,tools,form,preview,status);
+  fold.append(node('summary','检查生成指令'),prompt);
+  const note=node('small','试填记录仅在本窗口，关闭后清除。名称、字段和补充要求会写入生成指令。');
+  code.placeholder='粘贴 WB1/… 方案码';code.setAttribute('aria-label','方案码');code.maxLength=180;
+  ask.onclick=()=>askTip.replaceChildren(node('small','未唤起客户端？'),copyControl('复制对话指令',advisor(c)));
+  advice.setAttribute('role','status');
+  const applyCode=control('应用方案码',()=>{
+    const next=fromCode(code.value.trim().replace(/^`|`$/g,''));
+    if(!next){advice.textContent='方案码无效，请只粘贴以 WB1/ 开头的完整一行。';return}
+    if(next.b.key===c.b.key){next.title=c.title;next.b.fields=[...c.b.fields];next.extra=c.extra}
+    if(switchBoard(next)){feedback.textContent='已应用方案码，核对模板与样式后再生成。';code.value='';advice.textContent='';choose(1)}
+  });
+  assistant.append(node('summary','让 WorkBuddy 追问需求'),node('small','只预填当前方案码与提问指令。到客户端描述想法，回答问题后，把返回的方案码粘贴到这里。'),ask,askTip,code,applyCode,advice);
+  const carry=control('把想法带到补充要求',()=>{
+    const value=question.value.trim()||lastIdea.trim();
+    if(!value){question.focus();return}
+    const extra=options.querySelector('textarea');
+    if(value.length>extra.maxLength){feedback.textContent='请先把想法精简到 '+extra.maxLength+' 字以内。';question.value=value;return}
+    if(extra.value&&extra.value!==value&&!confirm('替换已填写的补充要求？'))return;
+    choose(2);extra.focus();extra.value=value;extra.oninput()
+  },'plain carry');
+  needs.append(question,optimize,feedback,carry,guidance,panel,nextButton('挑选页面风格',1),assistant,node('small','站内使用本地规则。复杂需求请在「模块」中补充。'));
+  left.append(chooser,needs,style,options,undo);
+  dataTools.append(node('summary','编辑与筛选数据'),tools);syncView();
+  inspector.append(fold,inspect);preview.className='livePreview';
+  right.append(actions,tip,sharing,inspector,dataTools,form,preview,status,note);
   split.append(left,right);wrap.replaceChildren(split);settings();toolbar();renderPreview();
-  setHash(initial||seed?c.b.key:'builder');box.showModal();box.scrollTop=0
+  if(seed)explain(result);
+  if(shared)feedback.textContent='已载入分享方案，仅显示示例数据。';
+  choose((shared||initial||seed)?(mobile.matches?3:1):0);
+  setHash(shared?'design/'+designCode(c):c.b.key);box.showModal();box.scrollTop=0
 }
 $('make').onclick=()=>openStudio();
 $('ideaForm').onsubmit=e=>{e.preventDefault();openStudio(null,$('idea').value.trim())};
+
+for(const [title,example] of [['Apple 项目管理','Apple 风项目管理，先看看板'],['像素个人日程','像素风个人日程，看板优先'],['Bento 电商','Bento 电商，橙色，退款率超过8%提醒'],['深色库存预警','深色库存，异常优先']]){
+  const btn=control(title,()=>openStudio(null,example));$('inspire').append(btn)
+}

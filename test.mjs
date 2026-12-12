@@ -96,7 +96,7 @@ console.log('OK • 6 new tools,',demos.length*2,'desktop links,',Object.keys(ki
 const studio=fs.readFileSync('studio.js','utf8');
 assert.ok(js.includes(studio));
 const h=vm.runInNewContext(studio.slice(0,studio.indexOf('function control('))+
-  ';({boardList,flexible,boardConfig,parseData,dayKey,boardURL,matchIdea,sampleRows,analyze,directive,exportData})',{catalog:data});
+  ';({boardList,looks,setLook,designCode,designLink,fromCode,advisor,reviewRows,activeFirst,flexible,boardConfig,parseData,dayKey,boardURL,matchIdea,sampleRows,analyze,directive,exportData})',{catalog:data});
 assert.equal(h.boardList.length,12);
 assert.ok(data.filter(a=>a.kind==='工作台').every(a=>a.board&&!a.link&&!a.calc));
 for(const b of [...h.boardList,h.flexible]){
@@ -142,3 +142,37 @@ assert.equal(h.flexible.fields[1],'负责人');
 const sprites=vm.runInNewContext(js.slice(js.indexOf('const sprites='),js.indexOf('function icon('))+';sprites');
 for(const row of Object.values(sprites))assert.match(row,/^[a-f0-9]{3}( [a-f0-9]{3}){11}$/);
 console.log('OK • workbench previews, editable thresholds, business metrics, TSV, CSV, protocol URLs and',Object.keys(sprites).length,'pixel sprites');
+
+assert.equal(Object.keys(h.looks).length,6);
+for(const board of [...h.boardList,h.flexible]){
+  for(const look of Object.keys(h.looks)){
+    const c=h.boardConfig(board);h.setLook(c,look);
+    const restore=h.fromCode(h.designCode(c));
+    assert.equal(h.directive(restore),h.directive(c));
+    assert.ok(h.boardURL(c).length<=2048,board.name+' '+look);
+    assert.ok(h.directive(c).includes(h.looks[look][1]));
+    const example={...c,bars:true,trend:true,ring:true,alerts:true,kanban:true};
+    assert.ok(encodeURIComponent(h.advisor(example)).length+37<=2048);
+    assert.ok(!h.advisor({...c,title:'private',extra:'private'}).includes('private'));
+    assert.ok(!decodeURIComponent(h.designLink({...c,title:'private',extra:'private'})).includes('private'));
+    assert.equal(h.reviewRows(c,[]).flags.length,0);
+  }
+}
+const shop=h.matchIdea('Apple 风电商，退款率超过8%提醒，先看异常').c;
+const pixel=h.matchIdea('换成像素风，紧凑一点，顶部导航',shop.b,shop).c;
+assert.equal(pixel.look,'pixel');assert.equal(shop.look,'apple');
+assert.equal(pixel.nav,'top');assert.equal(pixel.size,'tight');
+assert.equal(pixel.limit,8);assert.equal(h.activeFirst(pixel),'alerts');
+assert.equal(pixel.b.key,'board-shop');
+assert.ok(h.directive(pixel).includes('先放异常'));
+const shared=h.fromCode(h.designLink(pixel).split('#design/')[1]);
+assert.equal(h.directive(shared),h.directive(pixel));
+const valid=h.designCode(pixel);
+for(const bad of ['',{},valid+'/unexpected',valid.replace('pixel','__proto__'),valid.replace('shop','unknown'),valid.replace('trend','eval'),valid.replace('/8','/101'),valid.replace('top','constructor')]){
+  assert.equal(h.fromCode(bad),null)
+}
+pair[0][5]=90;
+assert.match(h.reviewRows(pixel,pair).note,/直播/);
+assert.equal(h.reviewRows(pixel,pair).flags.length,1);
+assert.equal(h.reviewRows(pixel,[pair[1]]).flags.length,0);
+console.log('OK • 78 style/template combinations, sharing, dialogue handoff, local analysis and multi-turn changes');

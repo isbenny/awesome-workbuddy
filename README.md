@@ -20,7 +20,9 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 
 [**说出需求，预览效果 →**](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[浏览工作台](https://isbenny.github.io/awesome-workbuddy/#boards)　·　[设计依据和数据口径](STUDIO.md)
 
-试着输入「给运营做一个橙色的电商退款看板，退款率超过 8% 提醒」。检查匹配的字段、指标和提醒条件，调整配色和模块，用虚构数据试算，再点 **去 WorkBuddy 生成**。页面只预填生成指令，需在客户端确认发送。原先的 18 个计算器移到 [小工具](https://isbenny.github.io/awesome-workbuddy/#tools)，外部案例保留在解决方案与入门栏目。
+**选需求 → 挑风格 → 调模块**。体验 [Apple 轻透项目管理](https://isbenny.github.io/awesome-workbuddy/#board-project)、[像素日程](https://isbenny.github.io/awesome-workbuddy/#board-daily)、[Bento 电商](https://isbenny.github.io/awesome-workbuddy/#board-shop) 或 [深色库存](https://isbenny.github.io/awesome-workbuddy/#board-stock)，也可以选纸感手账与经典商务。支持保存草稿、分享配置和社区投稿。
+
+试着输入「给电商团队看退款，退款率超过 8% 提醒」，再接着说「换成像素风，紧凑一些，先看异常」。站内用本地规则匹配，也可以让 WorkBuddy 对话追问，把方案码粘回来预览。用虚构数据试算，再点 **去 WorkBuddy 生成**。页面只预填生成指令，需在客户端确认发送。原先的 18 个计算器移到 [小工具](https://isbenny.github.io/awesome-workbuddy/#tools)，外部案例保留在解决方案与入门栏目。
 
 ## 先试一遍
 

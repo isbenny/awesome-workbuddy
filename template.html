@@ -149,7 +149,7 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 <label class="search" data-icon="search"><input type="search" id="q" placeholder="搜任务，例如面试、库存、切片" aria-label="搜索资源"><kbd>/</kbd></label>
 <div class="flex hot"><span>常用</span><button>工作台</button><button>模拟面试</button><button>短视频</button><button>跑步</button><button>MCP</button></div></section>
 <nav id="nav" aria-label="资源分类"></nav>
-<section id="studioIntro" hidden><div class="spread"><h2>工作台搭建师</h2><small>本地规则匹配 · 请勿输入敏感信息</small></div><form id="ideaForm"><input id="idea" aria-label="描述工作台需求" maxlength="300" placeholder="例如，给电商团队看退款率，超过 8% 提醒，用橙色"><button class="primary" data-icon="build">优化需求并预览</button></form></section>
+<section id="studioIntro" hidden><div class="spread"><h2>工作台搭建师</h2><small>本地规则匹配 · 请勿输入敏感信息</small></div><form id="ideaForm"><input id="idea" aria-label="描述工作台需求" maxlength="300" placeholder="例如，给电商团队看退款率，超过 8% 提醒，用橙色"><button class="primary" data-icon="build">优化需求并预览</button></form><div id="inspire"><small>试试这些</small></div></section>
 <div class="spread heading"><div class="flex"><h2 id="sectionName">精选资源</h2><small id="total" aria-live="polite"></small></div>
 <div class="filters"><button id="only">仅看可体验</button><button id="filter" data-icon="filter" aria-expanded="false" aria-controls="refine">筛选</button><button class="plain" id="clear" hidden>重置</button></div></div>
 <section id="refine" hidden><div class="filters" id="themes"></div><div class="filters"><select id="sector" aria-label="领域"></select><select id="mode" aria-label="使用方式"></select><select id="origin" aria-label="来源"><option value="">全部来源</option><option value="own">本库原创</option><option value="community">社区资源</option><option value="official">官方文档</option></select></div></section>
@@ -518,6 +518,7 @@ function route(){
   const id=location.hash.slice(1);
   if($('box').open){$('box').dataset.routing='1';$('box').close();$('box').classList.remove('studio')}
   $('handoff').hidden=true;
+  if(id.startsWith('design/')){const shared=fromCode(id.slice(7));reset();kind='工作台';render();if(shared)openStudio(null,'',shared);else notify('分享链接无效，请重新选择工作台。');return}
   if(id==='builder'){reset();kind='工作台';render();openStudio();return}
   if(id==='import'&&!$('box').open){showPacks();return}
   if(Object.hasOwn(themes,id)){reset();theme=id;render();return}
