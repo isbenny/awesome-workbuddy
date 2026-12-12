@@ -16,11 +16,11 @@ assert set(counts)==set(kinds) and len({a['name'] for a in data})==len(data)
 def save(name,s):
     (root/name).write_text(s,encoding='utf-8')
 groups={
- '学习求职':'学习 英语 教育 求职 科研 知识管理'.split(),
- '生活兴趣':'运动 旅行 生活 音乐 摄影 公益 个人效率'.split(),
- '内容创作':'视频 写作 设计 运营 音乐 摄影'.split(),
- '职场办公':'人事 办公 法务 财务 销售 售后 个人效率 知识管理'.split(),
- '行业经营':'物流 电商 房产 农业 餐饮 制造 外贸 仓储 工程 采购 自由职业'.split(),
+ '学习求职':'学习 英语 教育 求职 科研 知识管理 培训 亲子'.split(),
+ '生活兴趣':'运动 旅行 生活 文旅 宠物 音乐 摄影 公益 个人效率'.split(),
+ '内容创作':'视频 写作 设计 运营 直播 播客 音乐 摄影'.split(),
+ '职场办公':'人事 办公 法务 财务 销售 售后 硬件售后 个人效率 知识管理'.split(),
+ '行业经营':'物流 电商 房产 农业 餐饮 制造 外贸 仓储 工程 采购 自由职业 民宿 汽修 零售 硬件售后'.split(),
  '开发入门':'独立开发 研发 使用入门'.split()
 }
 def make_skill(a):
@@ -59,26 +59,45 @@ sources=dict(experts.create(a,i,repo) for i,a in enumerate(roles))
 assert len(sources)==len(roles)
 sources['LICENSE']=(root/'LICENSE').read_bytes()
 (root/'expert-sources.zip').write_bytes(experts.packed(sources))
-save('index.html',(root/'template.html').read_text().replace('ARTWORK_URI',uri(png(landscape()))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
+scene=landscape()
+(root/'skyline.png').write_bytes(png(scene.crop((230,0,540,112)).resize((930,336),0)))
+save('index.html',(root/'template.html').read_text().replace('ARTWORK_URI',uri(png(scene))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
 with zipfile.ZipFile(root/'offline.zip','w') as z:
     for file in ['index.html','LICENSE']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 nav='　·　'.join(f'[{k} {counts[k]}](#{t})' for k,t in zip(kinds,types))
 readme=f"""# Awesome WorkBuddy · 全场景实用资源库
 
-**从第一份简历到第一场马拉松，从视频分镜到门店备货。** 按兴趣和行业找工作台、技能、智能体、应用和实操案例。
+<img align="right" width="38%" src="skyline.png" alt="夕阳下的像素城市与机器人">
 
-A community collection for Tencent WorkBuddy. Search by task, try offline tools and import instruction-only skills.
+**选一个任务，带着样例打开 WorkBuddy。** 每份原创任务都附带虚构输入和验收参考。先看它能做什么，再决定要不要装成常用技能。
+
+Community-built WorkBuddy tasks with sample inputs, expected results and offline tools.
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
-**{len(data)} 个条目**　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
 
-[**选择技能并导入**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
+[**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 {nav}
+
+## 先试一遍
+
+桌面浏览器打开任务卡，点击 **在 WorkBuddy 中体验**，允许系统打开客户端，检查输入框后自行发送。想使用自己的材料，选 **换我的资料**，到客户端再提供脱敏内容。未跳转时可复制同一份指令。
+
+| 原创任务 | 用什么试 | 如何检查 |
+| --- | --- | --- |
+| [用户访谈分析师](https://isbenny.github.io/awesome-workbuddy/#user-interview) | 两个人对导入体验的反馈 | 同一个人重复发言只计一次，保留相反证据 |
+| [直播切片策划师](https://isbenny.github.io/awesome-workbuddy/#live-cuts) | 四段带时间码的原话 | 选出 29 秒，保留「仅窄款可折叠」 |
+| [序列号流转核对员](https://isbenny.github.io/awesome-workbuddy/#serial-check) | 001A 出库两次，1A 送修一次 | 不丢前导零，单列异常出库 |
+| [作品集演示教练](https://isbenny.github.io/awesome-workbuddy/#project-demo) | 对账程序和 3 组测试 | 说清上游依赖和个人贡献，演示控制在 90 秒 |
+| [民宿保洁调度员](https://isbenny.github.io/awesome-workbuddy/#hotel-turn) | 两间房和一名保洁员 | 指出 10 分钟的空缺 |
+| [亲子共读陪练](https://isbenny.github.io/awesome-workbuddy/#reading-buddy) | 一个雨伞小故事 | 第一轮只问一个能从原文找到线索的问题 |
+
+在 [批量安装](https://isbenny.github.io/awesome-workbuddy/#import) 中可选择求职、短视频、硬件进销存、小店经营、Agent 开发、教师备课、跑团活动和接单交付 8 套组合。
 
 ## 这次想找谁？
 
@@ -139,14 +158,14 @@ for kind,tag in zip(kinds,types):
         url=a['link']
         title=a['name']
         act=f'[**{title}**]('+('TASKS.md#'+idx if a['prompt'] else url)+')'
-        if a.get('expert'):act+=f' · [角色详情](https://isbenny.github.io/awesome-workbuddy/#{idx})'
-        elif 'pack' in a:act+=f' · [导入](https://isbenny.github.io/awesome-workbuddy/#{idx})'
+        if a.get('expert'):act+=f' · [体验角色](https://isbenny.github.io/awesome-workbuddy/#{idx})'
+        elif a['prompt'] and 'calc' not in a:act+=f' · [体验](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         if 'slug' in a:act+=f' · [ZIP]({url}) · [源码]({idx}.md)'
         elif 'calc' in a:act+=f' · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         elif a['prompt'] and url:act+=f' · [配置]({url})'
         readme+=f"""| <a id="{idx}"></a>{act} | {a['sector']} | {a['mode']} | {a['desc']} |\n"""
         if a['prompt']:
-            link=f' · [配置或下载]({url})' if url else ''
+            link=f' · [打开体验](https://isbenny.github.io/awesome-workbuddy/#{idx})'+(f' · [配置或下载]({url})' if url else '')
             detail+=f"""
 <a id="{idx}"></a>
 

@@ -1,18 +1,35 @@
 # Awesome WorkBuddy · 全场景实用资源库
 
-**从第一份简历到第一场马拉松，从视频分镜到门店备货。** 按兴趣和行业找工作台、技能、智能体、应用和实操案例。
+<img align="right" width="38%" src="skyline.png" alt="夕阳下的像素城市与机器人">
 
-A community collection for Tencent WorkBuddy. Search by task, try offline tools and import instruction-only skills.
+**选一个任务，带着样例打开 WorkBuddy。** 每份原创任务都附带虚构输入和验收参考。先看它能做什么，再决定要不要装成常用技能。
+
+Community-built WorkBuddy tasks with sample inputs, expected results and offline tools.
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**204 个条目**　·　75 份可导入 Skill（含 32 个角色）　·　12 个离线工具　·　37 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+**240 个条目**　·　117 个体验任务　·　111 份可导入 Skill（含 50 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
 
-[**选择技能并导入**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
+[**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
-[工作台 26](#boards)　·　[解决方案 51](#solutions)　·　[智能体 42](#agents)　·　[Skill 42](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 17](#guide)
+[工作台 32](#boards)　·　[解决方案 57](#solutions)　·　[智能体 60](#agents)　·　[Skill 48](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 17](#guide)
+
+## 先试一遍
+
+桌面浏览器打开任务卡，点击 **在 WorkBuddy 中体验**，允许系统打开客户端，检查输入框后自行发送。想使用自己的材料，选 **换我的资料**，到客户端再提供脱敏内容。未跳转时可复制同一份指令。
+
+| 原创任务 | 用什么试 | 如何检查 |
+| --- | --- | --- |
+| [用户访谈分析师](https://isbenny.github.io/awesome-workbuddy/#user-interview) | 两个人对导入体验的反馈 | 同一个人重复发言只计一次，保留相反证据 |
+| [直播切片策划师](https://isbenny.github.io/awesome-workbuddy/#live-cuts) | 四段带时间码的原话 | 选出 29 秒，保留「仅窄款可折叠」 |
+| [序列号流转核对员](https://isbenny.github.io/awesome-workbuddy/#serial-check) | 001A 出库两次，1A 送修一次 | 不丢前导零，单列异常出库 |
+| [作品集演示教练](https://isbenny.github.io/awesome-workbuddy/#project-demo) | 对账程序和 3 组测试 | 说清上游依赖和个人贡献，演示控制在 90 秒 |
+| [民宿保洁调度员](https://isbenny.github.io/awesome-workbuddy/#hotel-turn) | 两间房和一名保洁员 | 指出 10 分钟的空缺 |
+| [亲子共读陪练](https://isbenny.github.io/awesome-workbuddy/#reading-buddy) | 一个雨伞小故事 | 第一轮只问一个能从原文找到线索的问题 |
+
+在 [批量安装](https://isbenny.github.io/awesome-workbuddy/#import) 中可选择求职、短视频、硬件进销存、小店经营、Agent 开发、教师备课、跑团活动和接单交付 8 套组合。
 
 ## 这次想找谁？
 
@@ -62,22 +79,28 @@ A community collection for Tencent WorkBuddy. Search by task, try offline tools 
 
 <a id="boards"></a>
 
-## 工作台 · 26
+## 工作台 · 32
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
-| <a id="price"></a>[**供应商调价核对**](TASKS.md#price) · [导入](https://isbenny.github.io/awesome-workbuddy/#price) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#price) | 采购 | 离线试用 | 逐行算出新旧单价差额，圈出涨价和缺价。 |
-| <a id="stock"></a>[**到货缺口清单**](TASKS.md#stock) · [导入](https://isbenny.github.io/awesome-workbuddy/#stock) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#stock) | 仓储 | 离线试用 | 收货时对照应到与实到数量，分出短收、多收和一致。 |
-| <a id="sales"></a>[**商机跟进提醒**](TASKS.md#sales) · [导入](https://isbenny.github.io/awesome-workbuddy/#sales) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#sales) | 销售 | 离线试用 | 按距上次联系的天数和约定间隔排出跟进名单。 |
-| <a id="ads"></a>[**广告投放回看**](TASKS.md#ads) · [导入](https://isbenny.github.io/awesome-workbuddy/#ads) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#ads) | 电商 | 离线试用 | 计算成交金额与广告费之比，分开标记零投放与零成交。 |
-| <a id="sla"></a>[**维修工单时限**](TASKS.md#sla) · [导入](https://isbenny.github.io/awesome-workbuddy/#sla) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#sla) | 售后 | 离线试用 | 按已耗工时与承诺时限，找出超时和即将超时的未结工单。 |
-| <a id="bill"></a>[**应收差额复核**](TASKS.md#bill) · [导入](https://isbenny.github.io/awesome-workbuddy/#bill) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#bill) | 财务 | 离线试用 | 勾对已开账单和累计实收，标记未收齐、已结清和多收。 |
-| <a id="pace"></a>[**跑步配速换算**](TASKS.md#pace) · [导入](https://isbenny.github.io/awesome-workbuddy/#pace) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#pace) | 运动 | 离线试用 | 输入距离（米）和用时（秒），算出每公里用时。 |
-| <a id="reading"></a>[**阅读进度排期**](TASKS.md#reading) · [导入](https://isbenny.github.io/awesome-workbuddy/#reading) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#reading) | 学习 | 离线试用 | 按剩余页数和可用天数，计算每天至少读几页。 |
-| <a id="trip"></a>[**旅行预算分项核对**](TASKS.md#trip) · [导入](https://isbenny.github.io/awesome-workbuddy/#trip) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#trip) | 旅行 | 离线试用 | 对照住宿、门票和交通预算，算出余额或超支。 |
-| <a id="quiz"></a>[**练习正确率**](TASKS.md#quiz) · [导入](https://isbenny.github.io/awesome-workbuddy/#quiz) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#quiz) | 学习 | 离线试用 | 按科目核对正确数和总题数，防止错把未作答算成零分。 |
-| <a id="clips"></a>[**口播时长估算**](TASKS.md#clips) · [导入](https://isbenny.github.io/awesome-workbuddy/#clips) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#clips) | 视频 | 离线试用 | 根据字数和个人每分钟语速估计片段时长，不含停顿。 |
-| <a id="kitchen"></a>[**多人备餐换算**](TASKS.md#kitchen) · [导入](https://isbenny.github.io/awesome-workbuddy/#kitchen) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#kitchen) | 生活 | 离线试用 | 输入每人所需克数和人数，按食材换算整批用量。 |
+| <a id="price"></a>[**供应商调价核对**](TASKS.md#price) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#price) | 采购 | 离线试用 | 逐行算出新旧单价差额，圈出涨价和缺价。 |
+| <a id="stock"></a>[**到货缺口清单**](TASKS.md#stock) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#stock) | 仓储 | 离线试用 | 收货时对照应到与实到数量，分出短收、多收和一致。 |
+| <a id="sales"></a>[**商机跟进提醒**](TASKS.md#sales) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#sales) | 销售 | 离线试用 | 按距上次联系的天数和约定间隔排出跟进名单。 |
+| <a id="ads"></a>[**广告投放回看**](TASKS.md#ads) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#ads) | 电商 | 离线试用 | 计算成交金额与广告费之比，分开标记零投放与零成交。 |
+| <a id="sla"></a>[**维修工单时限**](TASKS.md#sla) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#sla) | 售后 | 离线试用 | 按已耗工时与承诺时限，找出超时和即将超时的未结工单。 |
+| <a id="bill"></a>[**应收差额复核**](TASKS.md#bill) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#bill) | 财务 | 离线试用 | 勾对已开账单和累计实收，标记未收齐、已结清和多收。 |
+| <a id="pace"></a>[**跑步配速换算**](TASKS.md#pace) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#pace) | 运动 | 离线试用 | 输入距离（米）和用时（秒），算出每公里用时。 |
+| <a id="reading"></a>[**阅读进度排期**](TASKS.md#reading) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#reading) | 学习 | 离线试用 | 按剩余页数和可用天数，计算每天至少读几页。 |
+| <a id="trip"></a>[**旅行预算分项核对**](TASKS.md#trip) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#trip) | 旅行 | 离线试用 | 对照住宿、门票和交通预算，算出余额或超支。 |
+| <a id="quiz"></a>[**练习正确率**](TASKS.md#quiz) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#quiz) | 学习 | 离线试用 | 按科目核对正确数和总题数，防止错把未作答算成零分。 |
+| <a id="clips"></a>[**口播时长估算**](TASKS.md#clips) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#clips) | 视频 | 离线试用 | 根据字数和个人每分钟语速估计片段时长，不含停顿。 |
+| <a id="kitchen"></a>[**多人备餐换算**](TASKS.md#kitchen) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#kitchen) | 生活 | 离线试用 | 输入每人所需克数和人数，按食材换算整批用量。 |
+| <a id="stock-days"></a>[**库存可售天数**](TASKS.md#stock-days) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#stock-days) | 仓储 | 离线试用 | 按可用库存与日均销量估算还能卖几整天。 |
+| <a id="room-nights"></a>[**民宿入住率**](TASKS.md#room-nights) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#room-nights) | 民宿 | 离线试用 | 用可售间夜和已售间夜计算入住率，检查是否超卖。 |
+| <a id="parcel-boxes"></a>[**发货装箱估算**](TASKS.md#parcel-boxes) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#parcel-boxes) | 物流 | 离线试用 | 计算总箱数和尾箱件数，避免整除时多备一箱。 |
+| <a id="print-sheets"></a>[**印刷拼版用纸量**](TASKS.md#print-sheets) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#print-sheets) | 设计 | 离线试用 | 按份数和每张拼数估算用纸与空位，不含损耗。 |
+| <a id="battery-time"></a>[**拍摄存储时长**](TASKS.md#battery-time) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#battery-time) | 视频 | 离线试用 | 按可用容量和视频码率，估算可录制的完整分钟数。 |
+| <a id="class-attend"></a>[**课程出勤核对**](TASKS.md#class-attend) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#class-attend) | 培训 | 离线试用 | 按应到和实到人数核算缺席人数与出勤率。 |
 | <a id="r52"></a>[**店铺经营数据台**](https://developer.cloud.tencent.com/article/2738641) | 电商 | 社区案例 | 对照广告产出和利润口径，避免把成交当利润。 |
 | <a id="r53"></a>[**财税人员工作台**](https://developer.cloud.tencent.com/article/2731651) | 财务 | 社区案例 | 项目跟进、节点提醒和复盘，原作者在文内提供体验链接。 |
 | <a id="r54"></a>[**数学教师工作台**](https://developer.cloud.tencent.com/article/2738637) | 教育 | 社区案例 | 看成绩、作业和试卷分析如何在一个本地页面组织。 |
@@ -97,18 +120,24 @@ A community collection for Tencent WorkBuddy. Search by task, try offline tools 
 
 <a id="solutions"></a>
 
-## 解决方案 · 51
+## 解决方案 · 57
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
-| <a id="r07"></a>[**三家供应商比价**](TASKS.md#r07) · [导入](https://isbenny.github.io/awesome-workbuddy/#r07) | 采购 | 复制指令 | 先统一报价口径，再给出可比清单和追问。 |
-| <a id="r08"></a>[**生产缺料与齐套**](TASKS.md#r08) · [导入](https://isbenny.github.io/awesome-workbuddy/#r08) | 制造 | 复制指令 | 按工单拆物料需求，标记瓶颈。 |
-| <a id="r09"></a>[**发运异常排查**](TASKS.md#r09) · [导入](https://isbenny.github.io/awesome-workbuddy/#r09) | 物流 | 复制指令 | 把分批签收、拒收和缺记录分开。 |
-| <a id="r10"></a>[**退货原因复盘**](TASKS.md#r10) · [导入](https://isbenny.github.io/awesome-workbuddy/#r10) | 电商 | 复制指令 | 从售后原话找出可改的商品问题。 |
-| <a id="r11"></a>[**新员工入职交接**](TASKS.md#r11) · [导入](https://isbenny.github.io/awesome-workbuddy/#r11) | 人事 | 复制指令 | 按岗位生成首日任务和缺项清单。 |
-| <a id="r12"></a>[**教研错题归类**](TASKS.md#r12) · [导入](https://isbenny.github.io/awesome-workbuddy/#r12) | 教育 | 复制指令 | 用匿名题目做专题复习。 |
-| <a id="r13"></a>[**周报风险跟踪**](TASKS.md#r13) · [导入](https://isbenny.github.io/awesome-workbuddy/#r13) | 工程 | 复制指令 | 把散乱的项目进度变成待决策事项。 |
-| <a id="r14"></a>[**内容选题复盘**](TASKS.md#r14) · [导入](https://isbenny.github.io/awesome-workbuddy/#r14) | 运营 | 复制指令 | 按曝光和收藏比较选题表现。 |
+| <a id="r07"></a>[**三家供应商比价**](TASKS.md#r07) · [体验](https://isbenny.github.io/awesome-workbuddy/#r07) | 采购 | 复制指令 | 先统一报价口径，再给出可比清单和追问。 |
+| <a id="r08"></a>[**生产缺料与齐套**](TASKS.md#r08) · [体验](https://isbenny.github.io/awesome-workbuddy/#r08) | 制造 | 复制指令 | 按工单拆物料需求，标记瓶颈。 |
+| <a id="r09"></a>[**发运异常排查**](TASKS.md#r09) · [体验](https://isbenny.github.io/awesome-workbuddy/#r09) | 物流 | 复制指令 | 把分批签收、拒收和缺记录分开。 |
+| <a id="r10"></a>[**退货原因复盘**](TASKS.md#r10) · [体验](https://isbenny.github.io/awesome-workbuddy/#r10) | 电商 | 复制指令 | 从售后原话找出可改的商品问题。 |
+| <a id="r11"></a>[**新员工入职交接**](TASKS.md#r11) · [体验](https://isbenny.github.io/awesome-workbuddy/#r11) | 人事 | 复制指令 | 按岗位生成首日任务和缺项清单。 |
+| <a id="r12"></a>[**教研错题归类**](TASKS.md#r12) · [体验](https://isbenny.github.io/awesome-workbuddy/#r12) | 教育 | 复制指令 | 用匿名题目做专题复习。 |
+| <a id="r13"></a>[**周报风险跟踪**](TASKS.md#r13) · [体验](https://isbenny.github.io/awesome-workbuddy/#r13) | 工程 | 复制指令 | 把散乱的项目进度变成待决策事项。 |
+| <a id="r14"></a>[**内容选题复盘**](TASKS.md#r14) · [体验](https://isbenny.github.io/awesome-workbuddy/#r14) | 运营 | 复制指令 | 按曝光和收藏比较选题表现。 |
+| <a id="cafe-shift"></a>[**咖啡店闭店交接**](TASKS.md#cafe-shift) · [体验](https://isbenny.github.io/awesome-workbuddy/#cafe-shift) | 餐饮 | 任务方案 | 从当班小票和耗材记录生成次日开店清单。 |
+| <a id="class-wait"></a>[**课程候补与改期**](TASKS.md#class-wait) · [体验](https://isbenny.github.io/awesome-workbuddy/#class-wait) | 培训 | 任务方案 | 按退课和候补意愿重排班级名额，附上通知草稿。 |
+| <a id="volunteer-return"></a>[**公益物资借还追踪**](TASKS.md#volunteer-return) · [体验](https://isbenny.github.io/awesome-workbuddy/#volunteer-return) | 公益 | 任务方案 | 还原多次借还，整理活动结束后的物资缺口与提醒。 |
+| <a id="quote-scope"></a>[**接单报价拆解**](TASKS.md#quote-scope) · [体验](https://isbenny.github.io/awesome-workbuddy/#quote-scope) | 自由职业 | 任务方案 | 把需求、工时和变更项整理成可核对的报价草稿。 |
+| <a id="creator-calendar"></a>[**一稿多平台排期**](TASKS.md#creator-calendar) · [体验](https://isbenny.github.io/awesome-workbuddy/#creator-calendar) | 运营 | 任务方案 | 把自有长文拆成不同平台的内容草稿并核对事实。 |
+| <a id="rma-trace"></a>[**换货闭环核查**](TASKS.md#rma-trace) · [体验](https://isbenny.github.io/awesome-workbuddy/#rma-trace) | 硬件售后 | 任务方案 | 核对旧机退回与新机寄出记录，生成缺件和回访清单。 |
 | <a id="r37"></a>[**文件识别与整理**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-One) | 办公 | 官方指南 | 适合把一批散落资料整理为可检索的结果。 |
 | <a id="r38"></a>[**文档生成与编辑**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Two) | 办公 | 官方指南 | 从素材准备到报告草稿。 |
 | <a id="r39"></a>[**表格数据可视化**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Three) | 财务 | 官方指南 | 给表格选合适的图表并检查统计口径。 |
@@ -157,42 +186,60 @@ A community collection for Tencent WorkBuddy. Search by task, try offline tools 
 
 <a id="agents"></a>
 
-## 智能体 · 42
+## 智能体 · 60
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
-| <a id="r15"></a>[**售前需求澄清专家**](TASKS.md#r15) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#r15) | 销售 | 复制指令 | 把询盘变成配置前必须问清的问题。 |
-| <a id="r16"></a>[**只读库存助手**](TASKS.md#r16) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#r16) | 售后 | 复制指令 | 分清零库存和没有记录。 |
-| <a id="r17"></a>[**需求验收助手**](TASKS.md#r17) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#r17) | 研发 | 复制指令 | 把功能描述拆成可执行的测试。 |
-| <a id="r18"></a>[**制度问答核对员**](TASKS.md#r18) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#r18) | 办公 | 复制指令 | 碰到不同版本，给出原文和适用时间。 |
-| <a id="mock-interview"></a>[**项目模拟面试官**](TASKS.md#mock-interview) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#mock-interview) | 求职 | 技能包 | 针对个人项目进行逐轮追问。 |
-| <a id="word-dialogue"></a>[**生活英语陪练**](TASKS.md#word-dialogue) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#word-dialogue) | 英语 | 技能包 | 用指定单词生成对话，给出替换表达。 |
-| <a id="story-ledger"></a>[**小说连续性校对**](TASKS.md#story-ledger) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#story-ledger) | 写作 | 技能包 | 检查角色、道具和叙事时间线。 |
-| <a id="run-splits"></a>[**跑步分段复盘**](TASKS.md#run-splits) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#run-splits) | 运动 | 技能包 | 用相同距离的分段比较前后程。 |
-| <a id="agent-coach"></a>[**Agent 开发教练**](TASKS.md#agent-coach) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#agent-coach) | 研发 | 角色技能 | 把一个需求拆成工具定义、调用流程和失败测试。 |
-| <a id="script-director"></a>[**短视频编导**](TASKS.md#script-director) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#script-director) | 视频 | 角色技能 | 把产品亮点变成能拍的镜头、台词和时间表。 |
-| <a id="trip-planner"></a>[**周末旅行规划师**](TASKS.md#trip-planner) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#trip-planner) | 旅行 | 角色技能 | 按时间、预算和同行偏好安排路线，留出雨天备选。 |
-| <a id="research-guide"></a>[**论文精读搭档**](TASKS.md#research-guide) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#research-guide) | 科研 | 角色技能 | 逐段拆解论文，区分作者结论、原始证据和推测。 |
-| <a id="career-map"></a>[**转岗路线顾问**](TASKS.md#career-map) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#career-map) | 求职 | 角色技能 | 从目标岗位倒推学习顺序和能公开演示的作品。 |
-| <a id="shop-review"></a>[**店铺复盘分析师**](TASKS.md#shop-review) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#shop-review) | 电商 | 角色技能 | 拆开流量、转化率和客单价，定位订单变化来自哪里。 |
-| <a id="tutor-dialog"></a>[**启发式陪练老师**](TASKS.md#tutor-dialog) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#tutor-dialog) | 教育 | 角色技能 | 通过逐步提示和小练习，帮学生弄清卡在哪一步。 |
-| <a id="meeting-chair"></a>[**会议主持助理**](TASKS.md#meeting-chair) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#meeting-chair) | 办公 | 角色技能 | 把待讨论问题排进议程，预留决策和收尾时间。 |
-| <a id="content-editor"></a>[**中文改稿编辑**](TASKS.md#content-editor) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#content-editor) | 写作 | 角色技能 | 保留作者语气，精简重复表达，单列需要查证的句子。 |
-| <a id="project-pilot"></a>[**交付排期经理**](TASKS.md#project-pilot) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#project-pilot) | 工程 | 角色技能 | 把里程碑、依赖关系和延期风险排进一张交付表。 |
-| <a id="product-scout"></a>[**产品需求梳理师**](TASKS.md#product-scout) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#product-scout) | 设计 | 角色技能 | 从一句需求提炼用户故事、边界和可验收的首版。 |
-| <a id="rag-review"></a>[**知识库评测员**](TASKS.md#rag-review) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#rag-review) | 研发 | 角色技能 | 逐句核对回答与引用，找出漏引、错引和无依据推断。 |
-| <a id="data-helper"></a>[**表格质量检查员**](TASKS.md#data-helper) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#data-helper) | 财务 | 角色技能 | 检查重复行、缺失字段和金额口径，保留原始行号。 |
-| <a id="support-reply"></a>[**客服回复起草员**](TASKS.md#support-reply) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#support-reply) | 售后 | 角色技能 | 根据工单原话起草回复，标明哪些承诺尚未确认。 |
-| <a id="event-producer"></a>[**活动统筹助手**](TASKS.md#event-producer) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#event-producer) | 公益 | 角色技能 | 按人数、场地和志愿者时段拆分现场分工。 |
-| <a id="photo-editor"></a>[**选片策划师**](TASKS.md#photo-editor) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#photo-editor) | 摄影 | 角色技能 | 根据拍摄清单安排组图顺序，找出缺失的关键画面。 |
-| <a id="music-coach"></a>[**乐曲排练搭档**](TASKS.md#music-coach) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#music-coach) | 音乐 | 角色技能 | 把排练记录拆成分段练习、回听重点和下次检查点。 |
-| <a id="menu-planner"></a>[**冰箱清单管家**](TASKS.md#menu-planner) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#menu-planner) | 生活 | 角色技能 | 根据现有食材和用量安排餐次，列出还缺什么。 |
-| <a id="warehouse-audit"></a>[**盘点差异调查员**](TASKS.md#warehouse-audit) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#warehouse-audit) | 仓储 | 角色技能 | 用收发记录还原应有库存，列出需追查的单据。 |
-| <a id="buyer-brief"></a>[**采购询价专员**](TASKS.md#buyer-brief) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#buyer-brief) | 采购 | 角色技能 | 把零散需求整理成供应商能逐项回答的询价单。 |
-| <a id="code-mentor"></a>[**代码阅读导师**](TASKS.md#code-mentor) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#code-mentor) | 独立开发 | 角色技能 | 从一段代码追踪数据流，解释边界条件并设计小测试。 |
-| <a id="freelance-review"></a>[**提案评审搭档**](TASKS.md#freelance-review) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#freelance-review) | 自由职业 | 角色技能 | 从客户视角检查提案缺口，补齐交付与验收说明。 |
-| <a id="translation-desk"></a>[**双语邮件编辑**](TASKS.md#translation-desk) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#translation-desk) | 外贸 | 角色技能 | 将中文商务邮件转成简洁英文，逐项校对数字和语气。 |
-| <a id="user-interview"></a>[**用户访谈分析师**](TASKS.md#user-interview) · [角色详情](https://isbenny.github.io/awesome-workbuddy/#user-interview) | 运营 | 角色技能 | 归纳反馈主题，附上原话和反例，避免把个例当趋势。 |
+| <a id="r15"></a>[**售前需求澄清专家**](TASKS.md#r15) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#r15) | 销售 | 复制指令 | 把询盘变成配置前必须问清的问题。 |
+| <a id="r16"></a>[**只读库存助手**](TASKS.md#r16) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#r16) | 售后 | 复制指令 | 分清零库存和没有记录。 |
+| <a id="r17"></a>[**需求验收助手**](TASKS.md#r17) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#r17) | 研发 | 复制指令 | 把功能描述拆成可执行的测试。 |
+| <a id="r18"></a>[**制度问答核对员**](TASKS.md#r18) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#r18) | 办公 | 复制指令 | 碰到不同版本，给出原文和适用时间。 |
+| <a id="mock-interview"></a>[**项目模拟面试官**](TASKS.md#mock-interview) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#mock-interview) | 求职 | 技能包 | 针对个人项目进行逐轮追问。 |
+| <a id="word-dialogue"></a>[**生活英语陪练**](TASKS.md#word-dialogue) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#word-dialogue) | 英语 | 技能包 | 用指定单词生成对话，给出替换表达。 |
+| <a id="story-ledger"></a>[**小说连续性校对**](TASKS.md#story-ledger) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#story-ledger) | 写作 | 技能包 | 检查角色、道具和叙事时间线。 |
+| <a id="run-splits"></a>[**跑步分段复盘**](TASKS.md#run-splits) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#run-splits) | 运动 | 技能包 | 用相同距离的分段比较前后程。 |
+| <a id="agent-coach"></a>[**Agent 开发教练**](TASKS.md#agent-coach) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#agent-coach) | 研发 | 角色技能 | 把一个需求拆成工具定义、调用流程和失败测试。 |
+| <a id="script-director"></a>[**短视频编导**](TASKS.md#script-director) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#script-director) | 视频 | 角色技能 | 把产品亮点变成能拍的镜头、台词和时间表。 |
+| <a id="trip-planner"></a>[**周末旅行规划师**](TASKS.md#trip-planner) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#trip-planner) | 旅行 | 角色技能 | 按时间、预算和同行偏好安排路线，留出雨天备选。 |
+| <a id="research-guide"></a>[**论文精读搭档**](TASKS.md#research-guide) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#research-guide) | 科研 | 角色技能 | 逐段拆解论文，区分作者结论、原始证据和推测。 |
+| <a id="career-map"></a>[**转岗路线顾问**](TASKS.md#career-map) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#career-map) | 求职 | 角色技能 | 从目标岗位倒推学习顺序和能公开演示的作品。 |
+| <a id="shop-review"></a>[**店铺复盘分析师**](TASKS.md#shop-review) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#shop-review) | 电商 | 角色技能 | 拆开流量、转化率和客单价，定位订单变化来自哪里。 |
+| <a id="tutor-dialog"></a>[**启发式陪练老师**](TASKS.md#tutor-dialog) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#tutor-dialog) | 教育 | 角色技能 | 通过逐步提示和小练习，帮学生弄清卡在哪一步。 |
+| <a id="meeting-chair"></a>[**会议主持助理**](TASKS.md#meeting-chair) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#meeting-chair) | 办公 | 角色技能 | 把待讨论问题排进议程，预留决策和收尾时间。 |
+| <a id="content-editor"></a>[**中文改稿编辑**](TASKS.md#content-editor) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#content-editor) | 写作 | 角色技能 | 保留作者语气，精简重复表达，单列需要查证的句子。 |
+| <a id="project-pilot"></a>[**交付排期经理**](TASKS.md#project-pilot) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#project-pilot) | 工程 | 角色技能 | 把里程碑、依赖关系和延期风险排进一张交付表。 |
+| <a id="product-scout"></a>[**产品需求梳理师**](TASKS.md#product-scout) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#product-scout) | 设计 | 角色技能 | 从一句需求提炼用户故事、边界和可验收的首版。 |
+| <a id="rag-review"></a>[**知识库评测员**](TASKS.md#rag-review) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#rag-review) | 研发 | 角色技能 | 逐句核对回答与引用，找出漏引、错引和无依据推断。 |
+| <a id="data-helper"></a>[**表格质量检查员**](TASKS.md#data-helper) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#data-helper) | 财务 | 角色技能 | 检查重复行、缺失字段和金额口径，保留原始行号。 |
+| <a id="support-reply"></a>[**客服回复起草员**](TASKS.md#support-reply) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#support-reply) | 售后 | 角色技能 | 根据工单原话起草回复，标明哪些承诺尚未确认。 |
+| <a id="event-producer"></a>[**活动统筹助手**](TASKS.md#event-producer) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#event-producer) | 公益 | 角色技能 | 按人数、场地和志愿者时段拆分现场分工。 |
+| <a id="photo-editor"></a>[**选片策划师**](TASKS.md#photo-editor) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#photo-editor) | 摄影 | 角色技能 | 根据拍摄清单安排组图顺序，找出缺失的关键画面。 |
+| <a id="music-coach"></a>[**乐曲排练搭档**](TASKS.md#music-coach) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#music-coach) | 音乐 | 角色技能 | 把排练记录拆成分段练习、回听重点和下次检查点。 |
+| <a id="menu-planner"></a>[**冰箱清单管家**](TASKS.md#menu-planner) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#menu-planner) | 生活 | 角色技能 | 根据现有食材和用量安排餐次，列出还缺什么。 |
+| <a id="warehouse-audit"></a>[**盘点差异调查员**](TASKS.md#warehouse-audit) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#warehouse-audit) | 仓储 | 角色技能 | 用收发记录还原应有库存，列出需追查的单据。 |
+| <a id="buyer-brief"></a>[**采购询价专员**](TASKS.md#buyer-brief) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#buyer-brief) | 采购 | 角色技能 | 把零散需求整理成供应商能逐项回答的询价单。 |
+| <a id="code-mentor"></a>[**代码阅读导师**](TASKS.md#code-mentor) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#code-mentor) | 独立开发 | 角色技能 | 从一段代码追踪数据流，解释边界条件并设计小测试。 |
+| <a id="freelance-review"></a>[**提案评审搭档**](TASKS.md#freelance-review) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#freelance-review) | 自由职业 | 角色技能 | 从客户视角检查提案缺口，补齐交付与验收说明。 |
+| <a id="translation-desk"></a>[**双语邮件编辑**](TASKS.md#translation-desk) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#translation-desk) | 外贸 | 角色技能 | 将中文商务邮件转成简洁英文，逐项校对数字和语气。 |
+| <a id="user-interview"></a>[**用户访谈分析师**](TASKS.md#user-interview) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#user-interview) | 运营 | 角色技能 | 归纳反馈主题，附上原话和反例，避免把个例当趋势。 |
+| <a id="live-cuts"></a>[**直播切片策划师**](TASKS.md#live-cuts) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#live-cuts) | 直播 | 角色技能 | 从带时间码的逐字稿中选段，保留原话和适用条件。 |
+| <a id="serial-check"></a>[**序列号流转核对员**](TASKS.md#serial-check) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#serial-check) | 硬件售后 | 角色技能 | 把出入库、退换和维修串成时间线，定位重复出库。 |
+| <a id="reading-buddy"></a>[**亲子共读陪练**](TASKS.md#reading-buddy) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#reading-buddy) | 亲子 | 角色技能 | 用一小段故事设计十分钟共读，分轮提问并给提示。 |
+| <a id="project-demo"></a>[**作品集演示教练**](TASKS.md#project-demo) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#project-demo) | 求职 | 角色技能 | 把项目经历排成 90 秒演示，指出面试时应展示的证据。 |
+| <a id="run-event"></a>[**跑团活动协调员**](TASKS.md#run-event) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#run-event) | 运动 | 角色技能 | 按组别、配速和出发时间估算收队时间与志愿者缺口。 |
+| <a id="podcast-notes"></a>[**播客章节编辑**](TASKS.md#podcast-notes) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#podcast-notes) | 播客 | 角色技能 | 从时间戳整理章节、内容摘要和需补充的资料链接。 |
+| <a id="bid-check"></a>[**投标材料核对员**](TASKS.md#bid-check) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#bid-check) | 工程 | 角色技能 | 对照招标清单，指出缺件、版本冲突和未核实的签章。 |
+| <a id="delivery-photos"></a>[**摄影交片管家**](TASKS.md#delivery-photos) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#delivery-photos) | 摄影 | 角色技能 | 把约定张数、已交文件和修图反馈对齐，生成补交清单。 |
+| <a id="pet-care"></a>[**宠物寄养交接员**](TASKS.md#pet-care) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#pet-care) | 宠物 | 角色技能 | 按宠物和日期核对交接记录，列出已确认和待补事项。 |
+| <a id="store-pickup"></a>[**预售自提分单员**](TASKS.md#store-pickup) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#store-pickup) | 零售 | 角色技能 | 将拼团预售按门店和自提时段拆分，剔除退款和重复订单。 |
+| <a id="hotel-turn"></a>[**民宿保洁调度员**](TASKS.md#hotel-turn) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#hotel-turn) | 民宿 | 角色技能 | 核对退房、保洁和入住时间，避免同一人员被重复安排。 |
+| <a id="garden-harvest"></a>[**采收批次记录员**](TASKS.md#garden-harvest) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#garden-harvest) | 农业 | 角色技能 | 分批核算采收、分级和损耗，提示重量差异与单位混用。 |
+| <a id="class-plan"></a>[**课堂活动编排师**](TASKS.md#class-plan) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#class-plan) | 教育 | 角色技能 | 在课时限制下安排分组活动，为每个学习目标配一个检验问题。 |
+| <a id="route-parcels"></a>[**多包裹签收核查员**](TASKS.md#route-parcels) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#route-parcels) | 物流 | 角色技能 | 把拆单、补发与签收信息还原到订单行，防止重复计件。 |
+| <a id="release-gate"></a>[**小程序提审检查员**](TASKS.md#release-gate) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#release-gate) | 研发 | 角色技能 | 按本次变更核对小程序功能、权限说明与回归证据。 |
+| <a id="agent-cost"></a>[**Agent 用量复盘员**](TASKS.md#agent-cost) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#agent-cost) | 研发 | 角色技能 | 按任务统计调用次数、重试消耗和成功成本，保留失败开销。 |
+| <a id="museum-guide"></a>[**展览讲解编排师**](TASKS.md#museum-guide) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#museum-guide) | 文旅 | 角色技能 | 把展签变成限时讲解路线，标出转场和未证实的故事。 |
+| <a id="repair-queue"></a>[**维修预约排程员**](TASKS.md#repair-queue) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#repair-queue) | 汽修 | 角色技能 | 对照工位和到店窗口排出预约草案，提前识别时间冲突。 |
 | <a id="r28"></a>[**专家配置与示例包**](https://open.workbuddy.cn/docs/expert) | 研发 | 官方指南 | 从页面末尾取设计专家模板，对照配置文件和角色定义。 |
 | <a id="r29"></a>[**专家团分工与示例包**](https://open.workbuddy.cn/docs/expert-team) | 研发 | 官方指南 | 查看多角色分工、协作依赖和官方模板文件。 |
 | <a id="r33"></a>[**评测工具**](https://open.workbuddy.cn/docs/evaluation) | 研发 | 官方指南 | 开发者验证智能体输出时的评测入口。 |
@@ -208,35 +255,41 @@ A community collection for Tencent WorkBuddy. Search by task, try offline tools 
 
 <a id="skills"></a>
 
-## Skill · 42
+## Skill · 48
 
 先看源码，再在 WorkBuddy 的技能管理中选择「添加技能 → 上传技能」，选择单个 ZIP。本库的技能包只含指令，无脚本。已检查压缩结构和字段，尚未在客户端导入验收。
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
-| <a id="meeting-actions"></a>[**会议行动项**](TASKS.md#meeting-actions) · [导入](https://isbenny.github.io/awesome-workbuddy/#meeting-actions) · [ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/meeting-actions.zip) · [源码](meeting-actions.md) | 办公 | 技能包 | 从纪要提取承诺、责任人和截止时间。 |
-| <a id="ticket-handoff"></a>[**工单交接**](TASKS.md#ticket-handoff) · [导入](https://isbenny.github.io/awesome-workbuddy/#ticket-handoff) · [ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/ticket-handoff.zip) · [源码](ticket-handoff.md) | 售后 | 技能包 | 汇总故障描述、处理证据与下一班待办。 |
-| <a id="quote-gaps"></a>[**报价缺项检查**](TASKS.md#quote-gaps) · [导入](https://isbenny.github.io/awesome-workbuddy/#quote-gaps) · [ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/quote-gaps.zip) · [源码](quote-gaps.md) | 采购 | 技能包 | 对供应商报价逐条查缺失字段。 |
-| <a id="resume-fit"></a>[**简历证据对照**](TASKS.md#resume-fit) · [导入](https://isbenny.github.io/awesome-workbuddy/#resume-fit) | 求职 | 技能包 | 按 JD 要求逐项匹配自己的经历，找出缺失证据。 |
-| <a id="study-recall"></a>[**主动回忆练习**](TASKS.md#study-recall) · [导入](https://isbenny.github.io/awesome-workbuddy/#study-recall) | 学习 | 技能包 | 将一页笔记转成能自测的卡片。 |
-| <a id="paper-map"></a>[**论文证据矩阵**](TASKS.md#paper-map) · [导入](https://isbenny.github.io/awesome-workbuddy/#paper-map) | 科研 | 技能包 | 把多篇摘要的研究对象、方法和局限对齐。 |
-| <a id="note-merge"></a>[**笔记冲突整理**](TASKS.md#note-merge) · [导入](https://isbenny.github.io/awesome-workbuddy/#note-merge) | 知识管理 | 技能包 | 合并同主题笔记，保留冲突、日期和出处。 |
-| <a id="shot-list"></a>[**短视频分镜规划**](TASKS.md#shot-list) · [导入](https://isbenny.github.io/awesome-workbuddy/#shot-list) | 视频 | 技能包 | 把口播稿拆成有时长约束的镜头表。 |
-| <a id="subtitle-check"></a>[**SRT 字幕校验**](TASKS.md#subtitle-check) · [导入](https://isbenny.github.io/awesome-workbuddy/#subtitle-check) | 视频 | 技能包 | 识别时间重叠、空字幕和序号错误。 |
-| <a id="photo-plan"></a>[**照片归档预览**](TASKS.md#photo-plan) · [导入](https://isbenny.github.io/awesome-workbuddy/#photo-plan) | 摄影 | 技能包 | 按拍摄信息提出只读归档清单。 |
-| <a id="travel-window"></a>[**行程冲突检查**](TASKS.md#travel-window) · [导入](https://isbenny.github.io/awesome-workbuddy/#travel-window) | 旅行 | 技能包 | 核对车次、预约时间和转场余量。 |
-| <a id="home-stock"></a>[**家庭采购清单**](TASKS.md#home-stock) · [导入](https://isbenny.github.io/awesome-workbuddy/#home-stock) | 生活 | 技能包 | 从计划用量中扣除现有库存。 |
-| <a id="event-roster"></a>[**志愿者排班查漏**](TASKS.md#event-roster) · [导入](https://isbenny.github.io/awesome-workbuddy/#event-roster) | 公益 | 技能包 | 对照所需人数和可用时段查空班。 |
-| <a id="garden-log"></a>[**农事记录整理**](TASKS.md#garden-log) · [导入](https://isbenny.github.io/awesome-workbuddy/#garden-log) | 农业 | 技能包 | 按地块汇总操作记录与缺失信息。 |
-| <a id="menu-gap"></a>[**菜单备货缺口**](TASKS.md#menu-gap) · [导入](https://isbenny.github.io/awesome-workbuddy/#menu-gap) | 餐饮 | 技能包 | 按预订份数估算所需原料。 |
-| <a id="listing-check"></a>[**房源信息一致性**](TASKS.md#listing-check) · [导入](https://isbenny.github.io/awesome-workbuddy/#listing-check) | 房产 | 技能包 | 找出房源标题、正文和表格之间的差异。 |
-| <a id="export-terms"></a>[**双语询盘核对**](TASKS.md#export-terms) · [导入](https://isbenny.github.io/awesome-workbuddy/#export-terms) | 外贸 | 技能包 | 核对中英文需求的数字、单位和交期。 |
-| <a id="design-brief"></a>[**设计需求转交付清单**](TASKS.md#design-brief) · [导入](https://isbenny.github.io/awesome-workbuddy/#design-brief) | 设计 | 技能包 | 提取尺寸、版本、用途和授权缺口。 |
-| <a id="freelance-scope"></a>[**项目范围变更对照**](TASKS.md#freelance-scope) · [导入](https://isbenny.github.io/awesome-workbuddy/#freelance-scope) | 自由职业 | 技能包 | 将新增需求与原约定逐项对照。 |
-| <a id="packing-check"></a>[**装箱单数量核对**](TASKS.md#packing-check) · [导入](https://isbenny.github.io/awesome-workbuddy/#packing-check) | 物流 | 技能包 | 按货号比较订单数与分箱数量。 |
-| <a id="music-practice"></a>[**乐器练习安排**](TASKS.md#music-practice) · [导入](https://isbenny.github.io/awesome-workbuddy/#music-practice) | 音乐 | 技能包 | 把练习时段拆成目标和复盘点。 |
-| <a id="lesson-exit"></a>[**课堂离场小测**](TASKS.md#lesson-exit) · [导入](https://isbenny.github.io/awesome-workbuddy/#lesson-exit) | 教育 | 技能包 | 从本节目标生成短测和评分依据。 |
-| <a id="release-check"></a>[**发布说明助手**](TASKS.md#release-check) · [导入](https://isbenny.github.io/awesome-workbuddy/#release-check) | 独立开发 | 技能包 | 把变更记录整理成用户看得懂的更新说明。 |
+| <a id="meeting-actions"></a>[**会议行动项**](TASKS.md#meeting-actions) · [体验](https://isbenny.github.io/awesome-workbuddy/#meeting-actions) · [ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/meeting-actions.zip) · [源码](meeting-actions.md) | 办公 | 技能包 | 从纪要提取承诺、责任人和截止时间。 |
+| <a id="ticket-handoff"></a>[**工单交接**](TASKS.md#ticket-handoff) · [体验](https://isbenny.github.io/awesome-workbuddy/#ticket-handoff) · [ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/ticket-handoff.zip) · [源码](ticket-handoff.md) | 售后 | 技能包 | 汇总故障描述、处理证据与下一班待办。 |
+| <a id="quote-gaps"></a>[**报价缺项检查**](TASKS.md#quote-gaps) · [体验](https://isbenny.github.io/awesome-workbuddy/#quote-gaps) · [ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/quote-gaps.zip) · [源码](quote-gaps.md) | 采购 | 技能包 | 对供应商报价逐条查缺失字段。 |
+| <a id="resume-fit"></a>[**简历证据对照**](TASKS.md#resume-fit) · [体验](https://isbenny.github.io/awesome-workbuddy/#resume-fit) | 求职 | 技能包 | 按 JD 要求逐项匹配自己的经历，找出缺失证据。 |
+| <a id="study-recall"></a>[**主动回忆练习**](TASKS.md#study-recall) · [体验](https://isbenny.github.io/awesome-workbuddy/#study-recall) | 学习 | 技能包 | 将一页笔记转成能自测的卡片。 |
+| <a id="paper-map"></a>[**论文证据矩阵**](TASKS.md#paper-map) · [体验](https://isbenny.github.io/awesome-workbuddy/#paper-map) | 科研 | 技能包 | 把多篇摘要的研究对象、方法和局限对齐。 |
+| <a id="note-merge"></a>[**笔记冲突整理**](TASKS.md#note-merge) · [体验](https://isbenny.github.io/awesome-workbuddy/#note-merge) | 知识管理 | 技能包 | 合并同主题笔记，保留冲突、日期和出处。 |
+| <a id="shot-list"></a>[**短视频分镜规划**](TASKS.md#shot-list) · [体验](https://isbenny.github.io/awesome-workbuddy/#shot-list) | 视频 | 技能包 | 把口播稿拆成有时长约束的镜头表。 |
+| <a id="subtitle-check"></a>[**SRT 字幕校验**](TASKS.md#subtitle-check) · [体验](https://isbenny.github.io/awesome-workbuddy/#subtitle-check) | 视频 | 技能包 | 识别时间重叠、空字幕和序号错误。 |
+| <a id="photo-plan"></a>[**照片归档预览**](TASKS.md#photo-plan) · [体验](https://isbenny.github.io/awesome-workbuddy/#photo-plan) | 摄影 | 技能包 | 按拍摄信息提出只读归档清单。 |
+| <a id="travel-window"></a>[**行程冲突检查**](TASKS.md#travel-window) · [体验](https://isbenny.github.io/awesome-workbuddy/#travel-window) | 旅行 | 技能包 | 核对车次、预约时间和转场余量。 |
+| <a id="home-stock"></a>[**家庭采购清单**](TASKS.md#home-stock) · [体验](https://isbenny.github.io/awesome-workbuddy/#home-stock) | 生活 | 技能包 | 从计划用量中扣除现有库存。 |
+| <a id="event-roster"></a>[**志愿者排班查漏**](TASKS.md#event-roster) · [体验](https://isbenny.github.io/awesome-workbuddy/#event-roster) | 公益 | 技能包 | 对照所需人数和可用时段查空班。 |
+| <a id="garden-log"></a>[**农事记录整理**](TASKS.md#garden-log) · [体验](https://isbenny.github.io/awesome-workbuddy/#garden-log) | 农业 | 技能包 | 按地块汇总操作记录与缺失信息。 |
+| <a id="menu-gap"></a>[**菜单备货缺口**](TASKS.md#menu-gap) · [体验](https://isbenny.github.io/awesome-workbuddy/#menu-gap) | 餐饮 | 技能包 | 按预订份数估算所需原料。 |
+| <a id="listing-check"></a>[**房源信息一致性**](TASKS.md#listing-check) · [体验](https://isbenny.github.io/awesome-workbuddy/#listing-check) | 房产 | 技能包 | 找出房源标题、正文和表格之间的差异。 |
+| <a id="export-terms"></a>[**双语询盘核对**](TASKS.md#export-terms) · [体验](https://isbenny.github.io/awesome-workbuddy/#export-terms) | 外贸 | 技能包 | 核对中英文需求的数字、单位和交期。 |
+| <a id="design-brief"></a>[**设计需求转交付清单**](TASKS.md#design-brief) · [体验](https://isbenny.github.io/awesome-workbuddy/#design-brief) | 设计 | 技能包 | 提取尺寸、版本、用途和授权缺口。 |
+| <a id="freelance-scope"></a>[**项目范围变更对照**](TASKS.md#freelance-scope) · [体验](https://isbenny.github.io/awesome-workbuddy/#freelance-scope) | 自由职业 | 技能包 | 将新增需求与原约定逐项对照。 |
+| <a id="packing-check"></a>[**装箱单数量核对**](TASKS.md#packing-check) · [体验](https://isbenny.github.io/awesome-workbuddy/#packing-check) | 物流 | 技能包 | 按货号比较订单数与分箱数量。 |
+| <a id="music-practice"></a>[**乐器练习安排**](TASKS.md#music-practice) · [体验](https://isbenny.github.io/awesome-workbuddy/#music-practice) | 音乐 | 技能包 | 把练习时段拆成目标和复盘点。 |
+| <a id="lesson-exit"></a>[**课堂离场小测**](TASKS.md#lesson-exit) · [体验](https://isbenny.github.io/awesome-workbuddy/#lesson-exit) | 教育 | 技能包 | 从本节目标生成短测和评分依据。 |
+| <a id="release-check"></a>[**发布说明助手**](TASKS.md#release-check) · [体验](https://isbenny.github.io/awesome-workbuddy/#release-check) | 独立开发 | 技能包 | 把变更记录整理成用户看得懂的更新说明。 |
+| <a id="csv-clean"></a>[**Excel 导入前清洗**](TASKS.md#csv-clean) · [体验](https://isbenny.github.io/awesome-workbuddy/#csv-clean) | 办公 | 技能包 | 保留前导零和原始行号，生成可复查的字段转换对照。 |
+| <a id="clip-rights"></a>[**素材授权台账**](TASKS.md#clip-rights) · [体验](https://isbenny.github.io/awesome-workbuddy/#clip-rights) | 视频 | 技能包 | 把自摄、外购和待确认片段拆开，标出需要补齐的凭证。 |
+| <a id="vocab-context"></a>[**语境单词卡**](TASKS.md#vocab-context) · [体验](https://isbenny.github.io/awesome-workbuddy/#vocab-context) | 英语 | 技能包 | 把句子里的多义词做成可导入的制表符复习卡。 |
+| <a id="invoice-pair"></a>[**报销票据查重**](TASKS.md#invoice-pair) · [体验](https://isbenny.github.io/awesome-workbuddy/#invoice-pair) | 财务 | 技能包 | 按发票号、金额和报销批次分组，区分重复提交与冲销。 |
+| <a id="timeline-notes"></a>[**课程回放索引**](TASKS.md#timeline-notes) · [体验](https://isbenny.github.io/awesome-workbuddy/#timeline-notes) | 学习 | 技能包 | 按时间码生成可检索的知识点、自测题和回看清单。 |
+| <a id="rental-kit"></a>[**搬家装箱索引**](TASKS.md#rental-kit) · [体验](https://isbenny.github.io/awesome-workbuddy/#rental-kit) | 生活 | 技能包 | 编制箱号、房间和易碎件索引，快速找到入住第一晚用品。 |
 | <a id="r32"></a>[**技能包格式**](https://open.workbuddy.cn/docs/skill) | 研发 | 官方指南 | 查看 SKILL.md 目录、双语字段与附加资源要求。 |
 | <a id="r36"></a>[**安装与管理技能**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 办公 | 官方指南 | 查看上传本地技能包、启用与管理的方法。 |
 | <a id="r43"></a>[**创建自用技能**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Eight) | 研发 | 官方指南 | 把反复执行的流程沉淀成一份技能。 |
@@ -267,12 +320,12 @@ A community collection for Tencent WorkBuddy. Search by task, try offline tools 
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
-| <a id="r22"></a>[**腾讯会议 · 会后查决议**](TASKS.md#r22) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 办公 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
-| <a id="r23"></a>[**腾讯文档 · 两版文档变更**](TASKS.md#r23) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 办公 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
-| <a id="r24"></a>[**QQ 邮箱 · 询盘优先级**](TASKS.md#r24) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 销售 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
-| <a id="r25"></a>[**TAPD · 迭代阻塞项**](TASKS.md#r25) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 研发 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
-| <a id="r26"></a>[**腾讯乐享 · 制度依据检索**](TASKS.md#r26) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 人事 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
-| <a id="r27"></a>[**腾讯网盘 · 同名文件盘点**](TASKS.md#r27) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 办公 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
+| <a id="r22"></a>[**腾讯会议 · 会后查决议**](TASKS.md#r22) · [体验](https://isbenny.github.io/awesome-workbuddy/#r22) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 办公 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
+| <a id="r23"></a>[**腾讯文档 · 两版文档变更**](TASKS.md#r23) · [体验](https://isbenny.github.io/awesome-workbuddy/#r23) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 办公 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
+| <a id="r24"></a>[**QQ 邮箱 · 询盘优先级**](TASKS.md#r24) · [体验](https://isbenny.github.io/awesome-workbuddy/#r24) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 销售 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
+| <a id="r25"></a>[**TAPD · 迭代阻塞项**](TASKS.md#r25) · [体验](https://isbenny.github.io/awesome-workbuddy/#r25) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 研发 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
+| <a id="r26"></a>[**腾讯乐享 · 制度依据检索**](TASKS.md#r26) · [体验](https://isbenny.github.io/awesome-workbuddy/#r26) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 人事 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
+| <a id="r27"></a>[**腾讯网盘 · 同名文件盘点**](TASKS.md#r27) · [体验](https://isbenny.github.io/awesome-workbuddy/#r27) · [配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) | 办公 | 授权后用 | 需要对应服务的读取授权，先在测试空间验证。 |
 | <a id="r31"></a>[**自定义连接器**](https://open.workbuddy.cn/docs/connector) | 研发 | 官方指南 | 为已有系统设计 MCP 工具，了解发布与授权流程。 |
 | <a id="r44"></a>[**会议管理实操**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Ten) | 办公 | 官方指南 | 核对可用会议信息与授权步骤。 |
 | <a id="r45"></a>[**腾讯文档实操**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Eleven) | 办公 | 官方指南 | 用测试文档熟悉操作范围。 |

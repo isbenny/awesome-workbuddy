@@ -43,6 +43,9 @@ def avatar(i):
         r(15,16,2,1,c)
     if i//8==1:r(11,26,10,2,s);r(9,28,4,4,s)
     if i//8==3:r(9,26,3,5,s);r(20,26,3,5,s)
+    if i>=32:
+        r(13,26,6,4,d);r(14,27,4,2,light)
+        for x in (9,20):r(x,20,3,1,c)
     hat=(i+i//8*3)%8
     if hat==0:
         r(15,4,2,5,d);panel(13,2,6,5,d);r(14,3,4,3,c);r(15,3,2,1,white)
@@ -72,56 +75,66 @@ def landscape():
     im=Image.new('RGB',(540,112));p=ImageDraw.Draw(im)
     def box(x,y,w,h,c):p.rectangle((x,y,x+w-1,y+h-1),fill=c)
     def dot(x,y,c):p.point((x,y),fill=c)
-    for y in range(112):
-        t=min(1,y/76)
-        box(0,y,540,1,tuple(round(a+(b-a)*t) for a,b in zip((169,224,223),(255,249,204))))
-    for radius,col in [(28,'#e8f3d6'),(24,'#f9f5c9'),(20,'#fffadb')]:
-        p.ellipse((393-radius,41-radius,393+radius,41+radius),fill=col)
-    for x,y,z in [(212,20,22),(302,32,22),(320,12,8),(338,44,10),(458,18,19),(505,28,20),(371,33,7),(241,44,12)]:
-        for k in range(12):
-            dx=rng.randint(-z,z)
-            box(x+dx,y-int((z-abs(dx))*rng.random()*.47)-1,rng.randint(5,15),9,'#fffef0')
-        box(x-z-5,y+5,z*2+23,3,'#fffef0');box(x-z-14,y+10,z,1,'#fffef0')
-    def line(y,points):
-        for (x0,y0),(x1,y1) in zip(points,points[1:]):
-            if x0<=y<=x1:return round(y0+(y1-y0)*(y-x0)/(x1-x0))
-    def hills(points,base,shine,tree=False):
-        noise=0
-        for x in range(540):
-            if x%3==0: noise=max(-3,min(3,noise+rng.choice([-1,0,1])))
-            y=line(x,points)+noise
-            box(x,y,1,max(1,112-y),base)
-            h=rng.randrange(1,5)
-            if tree:h=rng.randrange(2,10)
-            box(x,y-h,1,h+2,shine)
-            if tree and x%3==0:box(x-1,y-h+2,3,h,shine)
-    hills([(0,86),(217,84),(284,55),(300,59),(330,37),(346,51),(360,43),(392,63),(444,36),(462,45),(488,28),(539,60)],'#95cebf','#b1dfcb')
-    hills([(0,109),(240,82),(280,55),(321,77),(353,60),(380,70),(426,57),(451,67),(501,48),(539,37)],'#5eac9f','#72baaa')
-    for x,y in [(344,24),(352,20),(361,26),(406,34),(415,32),(310,46)]:
-        for dx,dy in [(0,0),(1,0),(2,1),(3,2),(4,1),(5,0),(6,0)]:dot(x+dx,y+dy,'#33666a')
-    # valley, lake and reflected sunlight
-    box(181,71,359,41,'#82d1c2')
-    for y in range(72,112):
-        for j in range(10):
-            box(rng.randrange(230,520),y,rng.randrange(1,12),1,rng.choice(['#c5edcd','#66b7b3','#9ce4d2']))
-        if y%3:box(391+rng.randint(-16,10),y,rng.randint(7,21),1,'#fff7c0')
-    hills([(0,100),(250,80),(295,71),(323,80),(357,86),(372,105),(397,110),(429,82),(469,77),(539,46)],'#348b82','#388f83',True)
-    def pine(x,y,h,c):
-        box(x-1,y-h,2,h,c)
-        for j in range(3):
-            t=y-h+h*j//5
-            for dy in range(h//3):
-                rad=int((dy//2+1)*(.58+j*.18))
-                box(x-rad,t+dy,rad*2+1,1,c)
-    for x,y,h in [(302,89,27),(315,93,21),(300,96,13),(468,87,34),(487,86,26),(512,89,56),(525,89,48),(537,90,76),(318,101,13),(282,92,37)]:
-        pine(x,y,h,'#1f7168')
-    hills([(0,110),(288,88),(310,91),(357,107),(385,98),(414,90),(442,88),(483,77),(539,69)],'#135a55','#2e8e63')
-    for x,y,h,c in [(308,110,37,'#12514d'),(325,109,24,'#104b48'),(494,95,32,'#124f48'),(521,90,51,'#0e4844'),(535,92,62,'#0b433e')]:pine(x,y,h,c)
-    for i in range(160):
-        x=rng.randrange(298,540);y=rng.randrange(76,112)
-        if im.getpixel((x,y))==(19,90,85):box(x,y,rng.randrange(1,4),1,rng.choice(['#0c4c46','#448d57','#8fca61','#ffcd66']))
+    # Sunset over a riverside city. Leave quiet sky on the left for search.
+    stops=[(0,(71,67,148)),(23,(141,115,203)),(42,(239,153,174)),(62,(255,193,127)),(76,(255,224,147))]
+    for (y0,c0),(y1,c1) in zip(stops,stops[1:]):
+        for y in range(y0,y1):
+            t=(y-y0)/(y1-y0)
+            box(0,y,540,1,tuple(round(a+(b-a)*t) for a,b in zip(c0,c1)))
+    for _ in range(75):
+        x=rng.randrange(540);y=rng.randrange(33)
+        dot(x,y,'#ffecdc')
+        if rng.random()<.2:box(x-1,y,3,1,'#fff9c5');box(x,y-2,1,5,'#fff9c5')
+    for radius,col in [(26,'#ffba84'),(23,'#ffdf91'),(21,'#fff4b3')]:
+        p.ellipse((377-radius,46-radius,377+radius,46+radius),fill=col)
+    for x,y,w in [(287,26,38),(323,17,12),(497,27,23),(403,12,13),(361,46,14),(530,15,15),(262,42,37)]:
+        for i in range(10):
+            dx=rng.randrange(-w,w);h=rng.randint(2,6)
+            box(x+dx,y-h,rng.randrange(5,14),h,'#ffa899')
+        box(x-w-7,y,w*2+19,2,'#ffd492');box(x-w+4,y+3,w,1,'#ffe09d')
+    # Distant ridges, then towers and their reflections
+    for x in range(540):
+        y=int(55+7*math.sin(x*.043)+3*math.sin(x*.13)+rng.random()*2)
+        box(x,y,1,78-y,'#b7709e')
+    for depth,(base,edge,window) in enumerate([('#805898','#cf84ab','#ffb691'),('#483e82','#6851a0','#ffcc75')]):
+        x=0
+        while x<540:
+            w=rng.randrange(6,18)
+            y=rng.randrange(38,63)+depth*10+int(15*math.exp(-((x-377)/32)**2))
+            if y<74:
+                box(x,y,w,76-y,base);box(x,y,2,76-y,edge)
+                if rng.random()<.45:
+                    box(x+2,y-3,w-4,3,base);box(x+3,y-8,1,6,base);dot(x+3,y-8,'#ffdf75')
+                for yy in range(y+3,74,4):
+                    for xx in range(x+3,x+w-1,4):
+                        if rng.random()<.4:box(xx,yy,2,2,window)
+            x+=w+rng.randrange(3)
+    box(0,76,540,36,'#6954a2')
+    for y in range(76,112):
+        for _ in range(15):
+            box(rng.randrange(240,540),y,rng.randint(2,15),1,rng.choice(['#4d4596','#9781cd','#d47aa5']))
+        box(372+rng.randint(-12,8),y,rng.randint(4,20),1,rng.choice(['#ffc67f','#ff9793','#ffe6aa']))
+    # Suspension bridge
+    for x in [318,396]:
+        box(x,35,3,47,'#393569');box(x+1,32,1,4,'#393569');dot(x+1,31,'#ffef8d')
+    for x in range(222,453):
+        y=round(37+24*abs(math.sin((x-319)*math.pi/78)))
+        box(x,y,1,1,'#373568')
+        if (x-318)%6==0:box(x,y,1,69-y,'#473771')
+    box(222,68,232,3,'#373568')
+    for x in range(244,450,6):box(x,68,3,1,'#ffca7e')
+    # Roof terrace, rail and illuminated edge
+    for x in range(404,540,14):box(x,73,2,19,'#27264e')
+    box(404,73,136,2,'#302653');box(404,72,136,1,'#ffb377')
+    for x,y in [(0,103),(290,100),(325,105),(402,91),(481,86),(515,83)]:
+        box(x,y,540-x,112-y,'#242344');box(x,y,540-x,2,'#9e669b')
+        box(x,y+2,540-x,2,'#493a70')
+    for x in range(410,540,7):
+        box(x,98,4,2,rng.choice(['#ffbd79','#d8778e','#483a77']))
+    for x,y in [(330,34),(338,30),(349,36),(386,18)]:
+        for dx,dy in [(0,0),(1,0),(2,1),(3,2),(4,1),(5,0),(6,0)]:dot(x+dx,y+dy,'#534176')
     # a tiny explorer looking out over the water
-    dark='#143d40';white='#fffdeb';green='#51bb94';shade='#a7dcc2'
+    dark='#27244c';white='#fffbe7';green='#8078ed';shade='#bdbaf1'
     def shape(x,y,w,h,col):
         box(x+2,y,w-4,h,col);box(x+1,y+1,w-2,h-2,col);box(x,y+2,w,h-4,col)
     box(422,89,40,3,dark)
@@ -137,9 +150,9 @@ def landscape():
     shape(449,72,9,12,dark);shape(451,73,5,8,white)
     box(440,28,3,9,dark);shape(437,23,9,8,dark);shape(439,24,5,5,'#ffb441')
     shape(421,35,39,31,dark);shape(423,37,35,27,shade);shape(423,37,32,24,white)
-    shape(423,42,29,18,dark);shape(425,44,24,13,'#1a4849')
+    shape(423,42,29,18,dark);shape(425,44,24,13,'#323565')
     shape(454,44,10,14,dark);shape(456,46,6,10,green);box(457,48,2,5,white)
-    for x in [429,441]:box(x,48,3,7,'#92ffca');box(x,48,3,2,white)
+    for x in [429,441]:box(x,48,3,7,'#8df7ff');box(x,48,3,2,white)
     box(426,56,4,1,'#ffa579');box(445,56,4,1,'#ffa579')
     for x,y in [(413,42),(469,34),(479,51),(418,30)]:
         box(x-2,y,5,1,'#fffdd4');box(x,y-2,1,5,'#fffdd4')

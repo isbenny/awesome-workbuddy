@@ -55,3 +55,40 @@ assert.ok((await writeSkills(folder,items)).every(x=>x.startsWith('同名跳过'
 assert.equal(store.get(items[0].pack.name),'keep');
 assert.ok((await writeSkills({name:'skills',getDirectoryHandle:async()=>{throw Error()}},items))[0].startsWith('未完成'));
 console.log('OK • additional tools and simulated folder imports',items.length);
+
+for(const [op,expected,exception] of [
+ ['stock-days','可售 4 天','x 1 0'],['room-nights','75.0%','x 1 2'],
+ ['parcel-boxes','5 箱 · 尾箱 7 件','x 3 0'],['print-sheets','13 张 · 空 3 位','x 9 0'],
+ ['battery-time','约 85 分钟','x 1 200'],['class-attend','88.0% · 缺席 3 人','x 5 6']
+]){
+ const a=catalog.find(a=>a.calc===op);
+ assert.equal(run(a,a.sample)[0].result,expected);
+ assert.ok(run(a,exception)[0].alert)
+}
+const functions=js.slice(js.indexOf('function demoText'),js.indexOf('function launch('));
+const {taskURL,demoText,sourceKind}=vm.runInNewContext(functions+';({taskURL,demoText,sourceKind})');
+const demos=data.filter(a=>a.prompt);
+for(const a of demos){
+  assert.ok(a.sample && a.check);
+  for(const own of [true,false]){
+    const raw=taskURL(a,own);
+    const parsed=new URL(raw);
+    assert.ok(raw.length<=2048,a.id+' exceeds the project URL budget');
+    assert.equal(parsed.protocol,'workbuddy:');
+    assert.equal(parsed.hostname,'task');
+    assert.equal(parsed.hash,'');
+    assert.deepEqual([...parsed.searchParams.keys()],['action','prompt']);
+    assert.equal(parsed.searchParams.get('action'),'start');
+    assert.equal(parsed.searchParams.get('prompt'),demoText(a,own));
+    assert.equal(parsed.searchParams.get('prompt').includes(a.sample),!own);
+  }
+  assert.equal(sourceKind(a),a.pack?'own':'official')
+}
+const probe={prompt:'测试 & ? + # / %',sample:'换行\nA&B=2'};
+assert.equal(new URL(taskURL(probe)).searchParams.get('prompt'),demoText(probe));
+const kits=vm.runInNewContext(js.slice(js.indexOf('const kits='),js.indexOf('function showPacks'))+';kits');
+for(const ids of Object.values(kits)){
+  assert.equal(ids.length,new Set(ids).size);
+  for(const id of ids)assert.ok(items.some(a=>a.id===id),id);
+}
+console.log('OK • 6 new tools,',demos.length*2,'desktop links,',Object.keys(kits).length,'starter kits');

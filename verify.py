@@ -44,7 +44,7 @@ validate_bundle('expert','expert-sources.zip')
 for page_name in ['README.md','TASKS.md','IMPORT.md','CHANGELOG.md']:
     for target in re.findall(r'\]\(([^)]+)\)',(root/page_name).read_text()):
         if target.startswith('https://isbenny.github.io/awesome-workbuddy/#'):
-            assert target.split('#')[-1] in ids | set('agents import study life create office business dev'.split()),target
+            assert target.split('#')[-1] in ids | set('agents import try study life create office business dev'.split()),target
         if target.startswith('https://'):continue
         name,_,anchor=target.partition('#')
         file=root/(name or page_name)
