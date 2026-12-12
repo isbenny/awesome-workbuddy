@@ -16,6 +16,14 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 
 [工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 48](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 19](#guide)
 
+## 作品广场与 AI 搭建师
+
+[**浏览 12 件原创作品 →**](https://isbenny.github.io/awesome-workbuddy/#gallery)　·　[用 AI 搭建](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[提交作品](CONTRIBUTING.md)
+
+从 [服饰店退款观察站](https://isbenny.github.io/awesome-workbuddy/#piece/returns)、[多仓补货台](https://isbenny.github.io/awesome-workbuddy/#piece/parts) 或 [开发者求职手账](https://isbenny.github.io/awesome-workbuddy/#piece/interviews) 开始。每件作品配有虚构业务记录，可改编、收藏和分享。作品基于现有工作台模板，未计入资源总数。
+
+默认使用离线相似需求推荐。打开「需求 · AI」可切换浏览器 Qwen（实验性，需 WebGPU 并下载模型），也可使用离线包连接本机 Ollama。先看建议，再决定是否应用到工作台。详见 [使用说明](STUDIO.md)。
+
 ## 工作台搭建师
 
 [**说出需求，预览效果 →**](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[浏览工作台](https://isbenny.github.io/awesome-workbuddy/#boards)　·　[设计依据和数据口径](STUDIO.md)

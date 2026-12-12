@@ -176,3 +176,50 @@ assert.match(h.reviewRows(pixel,pair).note,/直播/);
 assert.equal(h.reviewRows(pixel,pair).flags.length,1);
 assert.equal(h.reviewRows(pixel,[pair[1]]).flags.length,0);
 console.log('OK • 78 style/template combinations, sharing, dialogue handoff, local analysis and multi-turn changes');
+
+const gallery=JSON.parse(fs.readFileSync('gallery.json','utf8'));
+const designer=fs.readFileSync('designer.js','utf8');
+assert.ok(js.includes(designer));
+const galleryCode=fs.readFileSync('gallery.js','utf8');
+const ai=vm.runInNewContext(designer+'\n'+studio.slice(0,studio.indexOf('function control('))+'\n'+
+  galleryCode.slice(galleryCode.indexOf('function pieceConfig'),galleryCode.indexOf('function openPiece'))+
+  ';({pieceConfig,remixConfig,modelMessages,applyModel,localSuggestion,nearestIdea})',{catalog:data});
+assert.equal(new Set(gallery.map(g=>g.id)).size,gallery.length);
+assert.equal(new Set(gallery.map(g=>g.name)).size,gallery.length);
+for(const p of gallery){
+  assert.match(p.id,/^[a-z0-9-]+$/);
+  const c=ai.pieceConfig(p);
+  const rows=h.sampleRows(c.b);
+  assert.equal(h.activeFirst(c),c.first);
+  assert.equal(h.parseData(c.b,rows.map(r=>r.join('\t')).join('\n')).length,rows.length);
+  assert.equal(c.title,p.name);
+  const out=ai.localSuggestion('改成像素风，明细优先',c);
+  assert.equal(out.title,p.name);assert.equal(out.first,'ledger');
+  assert.equal(out.look,'pixel');assert.equal(out.piece,p.id);
+  assert.ok(!h.directive(out).includes(rows[0][0]));
+  const sharedLink=h.designLink({...out,extra:'秘密',title:'自定义名称'});
+  assert.ok(!sharedLink.includes('秘密')&&!sharedLink.includes('自定义名称'));
+  const restored=ai.remixConfig(p,sharedLink.split('#remix/'+p.id+'/')[1]);
+  assert.equal(restored.title,p.name);assert.equal(restored.b.rows,p.rows);assert.equal(restored.look,'pixel');
+  assert.ok(h.boardURL(c).length<=2048,p.name);
+}
+const initial=h.boardConfig(h.flexible);
+for(const [q,f] of [['货架上的商品快卖完了，哪个仓需要进多少货','stock'],['客户尾款到期了还没付','due'],['手上哪些稿子没发','content'],['给家里每月记账看支出','cash'],['找工作投了几家公司','jobs']]){
+  assert.equal(ai.localSuggestion(q,initial).b.formula,f,q)
+}
+const base=h.boardConfig(shop.b);base.title='私密标题';base.extra='额外私密文本';
+const messages=JSON.stringify(ai.modelMessages(base,'调整布局',[{text:'旧对话'},{text:'一'},{text:'二'},{text:'三'}]));
+for(const bad of [base.title,base.extra,base.b.rows[0][0],'旧对话'])assert.ok(!messages.includes(bad));
+const response={scene:'keep',look:'paper',size:'tight',nav:'top',color:'青',first:'alerts',limit:7,suggestion:'不要写进指令'};
+const adjusted=ai.applyModel(base,'改为苹果风，退款率超过 9% 提醒',response);
+assert.equal(adjusted.look,'apple');assert.equal(adjusted.limit,9);
+assert.ok(!h.directive(adjusted).includes(response.suggestion));
+assert.throws(()=>ai.applyModel(base,'',{...response,scene:'constructor'}));
+assert.throws(()=>ai.applyModel(base,'',{...response,nav:'javascript:'}));
+assert.equal(ai.applyModel(base,'',{...response,limit:500}).limit,base.limit);
+console.log('OK •',gallery.length,'gallery remixes, offline recommendations, AI response validation and privacy');
+
+const changed=ai.applyModel(shop,'保留阈值，换像素风，把明细放前面',{...response,scene:'cash',color:'绿',limit:22});
+assert.equal(changed.theme,shop.theme);
+assert.equal(changed.limit,8);assert.equal(changed.look,'pixel');
+assert.equal(changed.b.formula,'shop');assert.equal(changed.first,'ledger');

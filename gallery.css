@@ -1,0 +1,65 @@
+.offstage{display:none!important}
+#gallery{margin-top:19px}
+.galleryBanner{background:linear-gradient(90deg,#262343 12%,#282444e8 34%,transparent 68%),url('ARTWORK_URI') right 51%/cover;image-rendering:pixelated;border-radius:8px;box-shadow:0 4px #beb7de;color:white;padding:28px 36px}
+.galleryBanner h1{font-size:clamp(26px,3.3vw,40px)}
+.galleryBanner p{font-size:15px;color:#eeeafa;margin:5px 0 17px}
+.galleryBanner button:not(.launch){background:#26244799;color:white;border-color:#ffffff66}
+#pitch{padding:16px;background:#f0edff;margin-top:10px;font-size:14px}
+.explore{margin:24px 0 18px}
+#pieceGroups{gap:4px}
+.explore button,.explore select,#findPiece{font-size:13px;min-height:36px;padding:7px 10px}
+.explore button{background:none;border-color:transparent}
+.explore button[aria-pressed=true]{background:#292647;color:white}
+#findPiece{border:1px solid var(--line);border-radius:6px;width:190px}
+#works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work{display:flex;flex-direction:column;background:white;border-radius:10px;box-shadow:0 3px 0 #e5e3ee;border:1px solid var(--line);padding:0 16px 14px;min-width:0}
+.work:hover{border-color:#8b7bcd;box-shadow:0 4px 0 #cbc3ea}
+.work .workCover{display:block;overflow:hidden;margin:0 -16px 12px;padding:0;border:0;width:calc(100% + 32px);text-align:left;cursor:zoom-in}
+.work .shot{margin:0;aspect-ratio:1.87;display:block;font-weight:400}
+.work h3 button{font-size:18px;font-weight:700;min-height:0;text-align:left;padding:0}
+.work h3 button:hover{background:none;text-decoration:underline}
+.work .spread{gap:4px}
+.work .spread button{font-size:13px;min-height:32px;padding:5px 10px}
+.work .spread button.plain{padding:3px;color:#777092;min-height:26px}
+.work .spread button[aria-pressed=true]{color:#5136c7;background:var(--tint)}
+.work .spread small{color:var(--accent);font-size:12px}
+.work .spread:last-child{border-top:1px solid #edebf5;padding-top:10px}
+.work .spread:last-child small{margin-right:auto;color:var(--muted)}
+.work p{font-size:14px;margin:6px 0 12px;color:#57546e;flex:1}
+#noPieces{padding:40px;text-align:center}
+#noPieces button{margin:12px auto}
+@media(max-width:1050px){#works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+#works{grid-template-columns:1fr;gap:14px}.galleryBanner{padding:18px;background-position:69% center;background-size:cover}.galleryBanner p{max-width:70%;font-size:13px;text-shadow:1px 1px 4px #262344}
+.explore{margin:18px 0 12px}.explore .actions{gap:4px;width:100%}
+.explore button,.explore select,#findPiece{font-size:12px;padding:5px 7px}
+#pieceGroups{display:flex;flex-wrap:nowrap;overflow:auto}#pieceGroups button{white-space:nowrap}
+#findPiece{width:100px;flex:1}#pieceCount{display:none}.galleryBanner button{font-size:13px}
+}
+.aiHead,.aiHead b,.sendLine{display:flex;align-items:center;gap:6px}
+.aiHead b{white-space:nowrap;color:var(--accent)}
+.studio .aiHead select{padding:5px;font-size:12px;width:auto;min-width:0;flex:1}
+.sendLine .askModel{flex:1;min-width:0;padding:6px 9px}
+.engineHint{color:var(--muted)}
+.proposal:not(:empty){margin-top:10px;padding:10px;background:#f6f4ff;border:1px solid #dcd6f7;border-radius:9px;font-size:13px;scroll-margin:95px}
+.proposal .shot{margin:6px 0;border-radius:5px;aspect-ratio:2.4}
+.proposal .actions{margin-top:10px}
+.proposal button{min-height:32px;font-size:13px;padding:6px 9px}
+.turns:not(:empty){max-height:118px;overflow:auto;margin:8px 0;padding:6px 9px;border-left:3px solid #9a87e0;background:#faf9ff;overflow-wrap:anywhere}
+.turns p{font-size:12px}.turns small{color:#5940a8;margin:2px 0 5px}
+.studio .needs small{overflow-wrap:anywhere}
+#gallery .explore input#findPiece{font-size:14px;line-height:1.4;width:210px;min-height:36px;padding:6px 10px}
+#gallery .explore>.actions:last-child{flex-wrap:nowrap}
+#gallery .explore .actions{max-width:100%}
+#gallery .work h3 button{line-height:1.45}
+.studio .localHelp{font-size:12px;display:inline-block;margin:8px 0}
+.aiHead select{border-color:var(--line)}
+@media(max-width:720px){
+#gallery .explore input#findPiece{width:100px;min-width:0;flex:1}
+.galleryBanner{background:linear-gradient(90deg,#282443fa 2%,#292547da 40%,#29254710 75%),url('ARTWORK_URI') right center/auto 100%;padding:16px}
+.galleryBanner p{font-size:12px;max-width:55%;margin-bottom:12px}
+.galleryBanner button{padding:5px 10px;font-size:12px;min-height:34px}
+.galleryBanner h1{font-size:23px}
+}
+.modelConsent{display:flex;align-items:center;gap:6px;font-size:12px;margin-block:8px;color:var(--ink)}
+.modelConsent input{flex:none;margin:0}

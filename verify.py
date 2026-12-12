@@ -11,6 +11,7 @@ ids = {row['id'] for row in data}
 assert len(data)==len(ids)
 assert 'ARTWORK_URI' not in page and '/*CATALOG*/' not in page
 with ZipFile(root/'offline.zip') as z:
+    assert z.read('start_studio.py')==(root/'start_studio.py').read_bytes()
     assert z.testzip() is None and z.read('index.html')==page.encode()
 def validate_bundle(field,file):
     entries = [row[field] for row in data if field in row]
@@ -41,10 +42,13 @@ def validate_bundle(field,file):
     print(file,len(entries),'validated')
 validate_bundle('pack','workbuddy-skills.zip')
 validate_bundle('expert','expert-sources.zip')
+pieces=json.loads((root/'gallery.json').read_text())
+assert json.loads(page.split('const pieces=',1)[1].split(';\n',1)[0])==pieces
+gallery_links={'gallery'}|{'piece/'+p['id'] for p in pieces}
 for page_name in ['README.md','TASKS.md','IMPORT.md','CHANGELOG.md','STUDIO.md']:
     for target in re.findall(r'\]\(([^)]+)\)',(root/page_name).read_text()):
         if target.startswith('https://isbenny.github.io/awesome-workbuddy/#'):
-            assert target.split('#')[-1] in ids | set('agents import try builder boards tools study life create office business dev'.split()),target
+            assert target.split('#')[-1] in ids | gallery_links | set('agents import try builder boards tools study life create office business dev'.split()),target
         if target.startswith('https://'):continue
         name,_,anchor=target.partition('#')
         file=root/(name or page_name)

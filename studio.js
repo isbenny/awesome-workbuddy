@@ -64,7 +64,7 @@ function fromCode(code){
   return c
 }
 function designLink(c){
-  return 'https://isbenny.github.io/awesome-workbuddy/#design/'+designCode(c)
+  return 'https://isbenny.github.io/awesome-workbuddy/#'+(c.piece?'remix/'+c.piece+'/':'design/')+designCode(c)
 }
 function advisor(c){
   return '工作台顾问，逐轮问用途、使用人、决策难点，给建议，最后单独一行返回调整后的方案码。不读文件不联网。当前 '+designCode(c)+'。格式 WB1/场景/风格/色号/导航/密度/首区/模块/阈值。场景 progress项目 shop电商 daily日程 cash财务 deal销售 stock库存 content内容 service售后 jobs求职 due回款 ads广告 learn教学 custom自定。风格 apple pixel bento night paper classic。0蓝1橙2青3绿4紫5金。导航 side top none。密度 roomy normal tight。首区 graphs alerts kanban ledger。模块 bars排行 trend趋势 ring分布 alerts提醒 kanban看板，用+连接，包含首区所需模块。阈值填退款率百分数或ROAS倍数，其他填2。'
@@ -74,12 +74,12 @@ function boardConfig(b){
     bars:!['shop','ads','cash','content'].includes(b.formula),trend:['shop','ads','cash','content'].includes(b.formula),ring:true,alerts:true,kanban:['progress','daily','jobs','service','content','deal'].includes(b.formula)}
   setLook(c,defaultLooks[b.formula]);return c
 }
-function matchIdea(idea,current,previous){
+function matchIdea(idea,current,previous,forced){
   const q=idea.toLowerCase().trim().replace(/不要(?:像素风?|苹果风?|apple风?|深色|暗色|纸感|拼贴|商务)/g,'');
   const scores=boardList.map(b=>[b,b.keywords.reduce((n,w)=>n+(q.includes(w.toLowerCase())?w.length:0),0)]);
   scores.sort((a,b)=>b[1]-a[1]);
   const [b,score]=scores[0];
-  const target=score?b:current||flexible;
+  const target=forced||(score?b:current||flexible);
   const same=previous?.b.key===target.key;
   const c=same?{...previous,b:{...previous.b,fields:[...previous.b.fields]}}:boardConfig(target);
   const look=Object.keys(looks).find(k=>new RegExp(looks[k][2]).test(q));
@@ -367,7 +367,7 @@ function openStudio(initial,seed='',shared=null){
   const cards=node('div','','lookGrid'),guidance=node('div','','guidance'),summary=node('div','','designSummary');
   const sharing=node('div','','sharing'),message=node('small'),assistant=node('details','','consult');
   const code=node('input'),ask=node('a','去 WorkBuddy 对话设计','btn'),askTip=node('div'),advice=node('small');
-  const tabs=[['1 需求',needs],['2 风格',style],['3 模块',options]];
+  const tabs=[['1 需求 · AI',needs],['2 风格',style],['3 模块',options]];
   const glance=control('看效果',()=>choose(3),'glance');
   const mobile=matchMedia('(max-width:850px)');
   const syncView=()=>{dataTools.open=!mobile.matches;if(!mobile.matches&&left.classList.contains('peek'))choose(1)};
@@ -397,18 +397,11 @@ function openStudio(initial,seed='',shared=null){
     remember();fn();settings();renderPreview();
     if(!active.isConnected)[...left.querySelectorAll('button,select')].find(x=>(x.getAttribute('aria-label')||x.textContent)===name)?.focus({preventScroll:true})
   }
-  function optimizeIdea(){
-    if(!question.value.trim()){feedback.textContent='请写下使用场景或想关注的指标。';question.focus();return}
-    const r=matchIdea(question.value,c.b,c);
-    if(!switchBoard(r.c))return;
-    lastIdea=question.value;explain(r);if(mobile.matches)choose(3);question.value='';question.placeholder='继续调整，如换成像素风，保留原来的提醒，明细优先';
-  }
-  const optimize=control('优化需求并预览',optimizeIdea,'primary');optimize.prepend(icon('build'));
   function explain(r){
     feedback.textContent=(r.matched?'已匹配':'沿用')+'「'+c.b.name+'」，'+looks[c.look][0]+'，'+priorities[activeFirst(c)]+'优先。'+rule(c)
   }
   function switchBoard(next,track=true){
-    if(c.b.key!==next.b.key){
+    if(c.b.key!==next.b.key||c.piece!==next.piece){
       if(dirty&&!confirm('切换模板会清除当前试填的记录。继续吗？')){settings();return false}
       rows=sampleRows(next.b);dirty=false;filter=term='';form.replaceChildren();before=null
     }else if(track)remember();
@@ -497,6 +490,8 @@ function openStudio(initial,seed='',shared=null){
     try{draft=JSON.parse(localStorage.getItem(draftKey))}catch{}
     const result=fromCode(draft?.code);
     if(!result)return;
+    const original=pieces.find(p=>p.id===draft.piece);
+    if(original&&pieceConfig(original).b.key===result.b.key){result.piece=original.id;result.b.rows=original.rows}
     if(typeof draft.title==='string')result.title=draft.title.slice(0,22);
     if(result.b.formula==='custom'&&Array.isArray(draft.fields)){
       for(const i of [0,1,4,5])if(typeof draft.fields[i]==='string')result.b.fields[i]=draft.fields[i].slice(0,8)
@@ -508,7 +503,7 @@ function openStudio(initial,seed='',shared=null){
   const saveDraft=control('存为本机草稿',()=>{
     try{
       if(localStorage.getItem(draftKey)&&!confirm('用当前配置替换本机草稿？'))return;
-      localStorage.setItem(draftKey,JSON.stringify({code:designCode(c),title:c.title,fields:c.b.fields}));
+      localStorage.setItem(draftKey,JSON.stringify({code:designCode(c),title:c.title,fields:c.b.fields,piece:c.piece}));
       showDraft();message.textContent='已存到当前浏览器，不含补充要求、想法和记录。'
     }catch{message.textContent='浏览器不支持本机保存，请使用分享链接。'}
   });
@@ -523,7 +518,7 @@ function openStudio(initial,seed='',shared=null){
     sharing.hidden=!sharing.hidden;if(!sharing.hidden)updateShare();share.setAttribute('aria-expanded',!sharing.hidden)
   });share.prepend(icon('bookmark'));share.setAttribute('aria-expanded','false');
   sharing.hidden=true;message.setAttribute('role','status');
-  sharing.append(node('b','分享设计方案'),node('small','公开链接只含模板、外观、模块及阈值，打开后使用虚构样例。本机草稿另存名称和字段。投稿需在 GitHub 确认发布。'),publicActions,shelf,message);
+  sharing.append(node('b','分享设计方案'),node('small','公开链接只含原作或模板、外观、模块及阈值，打开后使用虚构样例。本机草稿另存名称和字段。投稿需在 GitHub 确认发布。'),publicActions,shelf,message);
   function renderPreview(){
     const subset=rows.filter(r=>(!filter||r[3]===filter)&&r.join(' ').toLowerCase().includes(term.trim().toLowerCase()));
     const review=reviewRows(c,subset);
@@ -599,7 +594,7 @@ function openStudio(initial,seed='',shared=null){
   const applyCode=control('应用方案码',()=>{
     const next=fromCode(code.value.trim().replace(/^`|`$/g,''));
     if(!next){advice.textContent='方案码无效，请只粘贴以 WB1/ 开头的完整一行。';return}
-    if(next.b.key===c.b.key){next.title=c.title;next.b.fields=[...c.b.fields];next.extra=c.extra}
+    if(next.b.key===c.b.key){next.piece=c.piece;next.b.rows=c.b.rows;next.title=c.title;next.b.fields=[...c.b.fields];next.extra=c.extra}
     if(switchBoard(next)){feedback.textContent='已应用方案码，核对模板与样式后再生成。';code.value='';advice.textContent='';choose(1)}
   });
   assistant.append(node('summary','让 WorkBuddy 追问需求'),node('small','只预填当前方案码与提问指令。到客户端描述想法，回答问题后，把返回的方案码粘贴到这里。'),ask,askTip,code,applyCode,advice);
@@ -611,15 +606,16 @@ function openStudio(initial,seed='',shared=null){
     if(extra.value&&extra.value!==value&&!confirm('替换已填写的补充要求？'))return;
     choose(2);extra.focus();extra.value=value;extra.oninput()
   },'plain carry');
-  needs.append(question,optimize,feedback,carry,guidance,panel,nextButton('挑选页面风格',1),assistant,node('small','站内使用本地规则。复杂需求请在「模块」中补充。'));
+  const ai=createAssistant({box,read:()=>c,apply:switchBoard,question,feedback,go:()=>{if(mobile.matches)choose(3)},rememberIdea:text=>{lastIdea=text}});
+  needs.append(...ai,carry,guidance,panel,nextButton('挑选页面风格',1),assistant,node('small','草稿与分享不含对话记录。补充到指令的文字会带入 WorkBuddy。'));
   left.append(chooser,needs,style,options,undo);
   dataTools.append(node('summary','编辑与筛选数据'),tools);syncView();
   inspector.append(fold,inspect);preview.className='livePreview';
   right.append(actions,tip,sharing,inspector,dataTools,form,preview,status,note);
   split.append(left,right);wrap.replaceChildren(split);settings();toolbar();renderPreview();
   if(seed)explain(result);
-  if(shared)feedback.textContent='已载入分享方案，仅显示示例数据。';
-  choose((shared||initial||seed)?(mobile.matches?3:1):0);
+  if(shared)feedback.textContent=shared.piece?'正在改编「'+shared.title+'」。':'已载入分享方案，仅显示示例数据。';
+  choose((shared||initial||seed)?(mobile.matches?3:shared?.piece?0:1):0);
   setHash(shared?'design/'+designCode(c):c.b.key);box.showModal();box.scrollTop=0
 }
 $('make').onclick=()=>openStudio();

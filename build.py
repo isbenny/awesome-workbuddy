@@ -68,12 +68,14 @@ sources['LICENSE']=(root/'LICENSE').read_bytes()
 (root/'expert-sources.zip').write_bytes(experts.packed(sources))
 scene=landscape()
 (root/'skyline.png').write_bytes(png(scene.crop((230,0,540,112)).resize((930,336),0)))
-page=(root/'template.html').read_text()
-for file in ('pixels.js','studio.js','studio.css'):
+gallery=json.loads((root/'gallery.json').read_text())
+assert len({piece['id'] for piece in gallery})==len(gallery)
+page=(root/'template.html').read_text().replace('/*GALLERY*/[]',json.dumps(gallery,ensure_ascii=False).replace('<',r'\u003c'))
+for file in ('pixels.js','studio.js','studio.css','gallery.js','gallery.css','designer.js'):
     page=page.replace('/*'+file+'*/',(root/file).read_text())
 save('index.html',page.replace('ARTWORK_URI',uri(png(scene))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
 with zipfile.ZipFile(root/'offline.zip','w') as z:
-    for file in ['index.html','LICENSE']:
+    for file in ['index.html','LICENSE','start_studio.py']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 nav='　·　'.join(f'[{k} {counts[k]}](#{t})' for k,t in zip(kinds,types))
 readme=f"""# Awesome WorkBuddy · 全场景实用资源库
@@ -93,6 +95,14 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 {nav}
+
+## 作品广场与 AI 搭建师
+
+[**浏览 {len(gallery)} 件原创作品 →**](https://isbenny.github.io/awesome-workbuddy/#gallery)　·　[用 AI 搭建](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[提交作品](CONTRIBUTING.md)
+
+从 [服饰店退款观察站](https://isbenny.github.io/awesome-workbuddy/#piece/returns)、[多仓补货台](https://isbenny.github.io/awesome-workbuddy/#piece/parts) 或 [开发者求职手账](https://isbenny.github.io/awesome-workbuddy/#piece/interviews) 开始。每件作品配有虚构业务记录，可改编、收藏和分享。作品基于现有工作台模板，未计入资源总数。
+
+默认使用离线相似需求推荐。打开「需求 · AI」可切换浏览器 Qwen（实验性，需 WebGPU 并下载模型），也可使用离线包连接本机 Ollama。先看建议，再决定是否应用到工作台。详见 [使用说明](STUDIO.md)。
 
 ## 工作台搭建师
 
