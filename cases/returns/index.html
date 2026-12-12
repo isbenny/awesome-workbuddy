@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服饰店退款观察站实操教程 · Awesome WorkBuddy</title>
+<meta name="description" content="全店退款率低于 8%，哪些商品仍要复盘？全店用总退款额除以总支付额，提醒则看每一行。针织外套和防风夹克都超过阈值。先核对退款归属和尺码备注，再决定是否改商品页。"><link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/cases/returns/">
+<meta property="og:title" content="服饰店退款观察站实操教程"><meta property="og:type" content="article">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/cases/returns/"><meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:description" content="全店退款率低于 8%，哪些商品仍要复盘？全店用总退款额除以总支付额，提醒则看每一行。针织外套和防风夹克都超过阈值。先核对退款归属和尺码备注，再决定是否改商品页。">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><a href="https://isbenny.github.io/awesome-workbuddy/"><b>W</b> Awesome WorkBuddy</a><a href="https://isbenny.github.io/awesome-workbuddy/#gallery">作品广场</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">全部案例</a></header>
+<main><section class="hero"><small>服饰店退款观察站　/　虚构样表</small><h1>全店退款率低于 8%，哪些商品仍要复盘？</h1><p>全店用总退款额除以总支付额，提醒则看每一行。针织外套和防风夹克都超过阈值。先核对退款归属和尺码备注，再决定是否改商品页。</p></section>
+<section class="guide"><h2>试着改一条记录</h2><p>核对针织外套退款额，从 1,820 元改为 780 元。净成交应从 <b>¥87,270</b> 变为 <b>¥88,310</b>。</p>
+<div class="scroll"><table><thead><tr><th>商品</th><th>渠道</th><th>处理状态</th><th>支付额</th><th>退款额</th></tr></thead><tbody><tr><td data-label="商品" id="c0">针织外套</td><td data-label="渠道" id="c1">直播</td><td data-label="处理状态" id="c3">待复盘</td><td data-label="支付额" id="c4">15600</td><td data-label="退款额" id="c5">1820</td></tr></tbody></table></div>
+<form hidden id="demo"><div id="controls"></div><output aria-live="polite" id="out"></output></form>
+<noscript>启用 JavaScript 后可以调整数据和查看试算结果。</noscript></section>
+<section class="guide"><h2>在 WorkBuddy 中复现</h2>
+<ol><li>打开搭建师，核对预览中的指标和提醒规则，点「去 WorkBuddy 生成」并在客户端确认。</li>
+<li>回到搭建师，展开「生成后怎么验收」，复制虚构样表，用它替换生成页面里的演示记录。</li>
+<li>按上面的步骤修改一条记录，核对净成交。刷新页面后再检查一次。</li></ol>
+<div class="actions"><a class="btn" href="https://isbenny.github.io/awesome-workbuddy/#piece/returns">打开服饰店退款观察站 ↗</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">看其他案例</a></div>
+</section></main>
+<footer>由 <a href="https://github.com/isbenny">Benny</a> 维护 · 非官方社区项目　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">贡献案例</a></footer>
+<script>const catalog=[{board:{"key": "board-shop", "name": "电商运营工作台", "sector": "电商", "theme": 1, "formula": "shop", "desc": "按渠道核算净成交与退款率，找出高退款商品。", "keywords": ["电商", "店铺", "退款", "淘宝", "商品", "订单", "平台", "抖店", "拼多多", "跨境"], "fields": ["商品", "渠道", "统计日", "处理状态", "支付额", "退款额"], "states": ["待复盘", "跟进中", "已复盘"], "rule": "净成交=支付减退款；退款率按总额算，单行超10%预警。", "action": "查退款原因与商品页", "rows": [["针织外套", "直播", -5, 0, 15600, 1820], ["直筒牛仔裤", "商城", -4, 1, 8100, 460], ["棉质衬衫", "短视频", -3, 2, 12600, 780], ["防风夹克", "商城", -2, 0, 24100, 2600], ["连帽卫衣", "直播", -1, 1, 16900, 1110], ["通勤半裙", "直播", 0, 2, 17300, 560]]}}],piece={"id": "returns", "name": "服饰店退款观察站", "group": "生意经营", "author": "isbenny", "desc": "核对直播和商城的实收表现，单行退款率超过 8% 就列入复盘。", "code": "WB1/shop/pixel/1/top/tight/alerts/trend+ring+alerts/8", "rows": [["针织外套", "直播", -5, 0, 15600, 1820], ["直筒牛仔裤", "商城", -4, 1, 8100, 460], ["棉质衬衫", "短视频", -3, 2, 12600, 780], ["防风夹克", "商城", -2, 0, 24100, 2600], ["连帽卫衣", "直播", -1, 1, 16900, 1110], ["通勤半裙", "直播", 0, 2, 17300, 560]]},fixtures={"returns": ["全店退款率低于 8%，哪些商品仍要复盘？", "全店用总退款额除以总支付额，提醒则看每一行。针织外套和防风夹克都超过阈值。先核对退款归属和尺码备注，再决定是否改商品页。", 0, 5, 780, "核对针织外套退款额，从 1,820 元改为 780 元", 5, "¥87,270", "¥88,310"]};</script>
+<script src="../runtime.js"></script></body></html>

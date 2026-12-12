@@ -49,6 +49,12 @@ WB1/shop/pixel/1/top/tight/alerts/trend+ring+alerts/8
 
 视觉设计参考 [Apple 的材质与层次建议](https://developer.apple.com/design/human-interface-guidelines/materials) 和 [Webflow 的 2026 设计趋势](https://webflow.com/blog/web-design-trends-2026)。六个风格由本项目独立实现，未按热度排名。
 
+## 工作台验收
+
+[12 个实操案例](https://isbenny.github.io/awesome-workbuddy/cases/) 都有一个可修改的输入和对应的预期结果。点击「代入案例值」复核变化，再点「还原」回到初始状态。案例页使用虚构数据，刷新即还原。
+
+搭建师的「生成后怎么验收」适用于 12 个业务模板和自定义工作台。先点「去 WorkBuddy 生成」创建工作台，在空白副本里使用「复制样表」。再点「复制验收指令」，交给同一任务复核。需要复用时下载 Markdown 搭建说明。说明包含名称、字段、生成要求和原始虚构样例，不包含预览中编辑或粘贴的记录。超时和过期提醒随日期变化，跨日复测请重新复制样表。
+
 ## 试一次完整的搭建过程
 
 1. 输入「给电商团队看退款率，超过 8% 提醒，用橙色」，点「优化需求并预览」。本地规则匹配业务关键词、颜色、模块和部分阈值。核对结果，再选择要显示的模块。复杂要求可在补充栏中填写，或在 WorkBuddy 里继续说明。

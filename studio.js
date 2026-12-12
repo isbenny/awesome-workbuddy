@@ -362,7 +362,7 @@ function openStudio(initial,seed='',shared=null){
   let lastIdea=seed;
   question.value=seed;question.maxLength=300;question.placeholder='例如，做一个橙色电商运营台，退款率超过 8% 就提醒，加上看板。';
   question.setAttribute('aria-label','我的工作台需求');
-  const inspect=node('details','','inspect'),inspector=node('div','','inspectRow'),dataTools=node('details','','dataTools');
+  const proof=node('details','','proof'),inspect=node('details','','inspect'),inspector=node('div','','inspectRow'),dataTools=node('details','','dataTools');
   const chooser=node('div','','designSteps'),needs=node('div','','needs'),style=node('div','','styleEditor'),options=node('div','','options');
   const cards=node('div','','lookGrid'),guidance=node('div','','guidance'),summary=node('div','','designSummary');
   const sharing=node('div','','sharing'),message=node('small'),assistant=node('details','','consult');
@@ -522,6 +522,7 @@ function openStudio(initial,seed='',shared=null){
   function renderPreview(){
     const subset=rows.filter(r=>(!filter||r[3]===filter)&&r.join(' ').toLowerCase().includes(term.trim().toLowerCase()));
     const review=reviewRows(c,subset);
+    proof.replaceChildren(node('summary','生成后怎么验收'),proofControls(c));
     inspect.replaceChildren(node('summary',review.title),node('p',review.note));
     if(review.flags.length){
       const first=review.flags[0];
@@ -610,7 +611,7 @@ function openStudio(initial,seed='',shared=null){
   needs.append(...ai,carry,guidance,panel,nextButton('挑选页面风格',1),assistant,node('small','草稿与分享不含对话记录。补充到指令的文字会带入 WorkBuddy。'));
   left.append(chooser,needs,style,options,undo);
   dataTools.append(node('summary','编辑与筛选数据'),tools);syncView();
-  inspector.append(fold,inspect);preview.className='livePreview';
+  inspector.append(fold,inspect,proof);preview.className='livePreview';
   right.append(actions,tip,sharing,inspector,dataTools,form,preview,status,note);
   split.append(left,right);wrap.replaceChildren(split);settings();toolbar();renderPreview();
   if(seed)explain(result);

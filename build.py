@@ -4,7 +4,7 @@ import json, zipfile, base64, io, re
 
 from collections import Counter
 from artwork import landscape, png, uri
-import experts
+import experts, case_site
 root=Path(__file__).resolve().parent
 data=json.loads((root/'catalog.json').read_text())
 repo='https://github.com/isbenny/awesome-workbuddy'
@@ -70,21 +70,24 @@ scene=landscape()
 (root/'skyline.png').write_bytes(png(scene.crop((230,0,540,112)).resize((930,336),0)))
 gallery=json.loads((root/'gallery.json').read_text())
 assert len({piece['id'] for piece in gallery})==len(gallery)
-page=(root/'template.html').read_text().replace('/*GALLERY*/[]',json.dumps(gallery,ensure_ascii=False).replace('<',r'\u003c'))
-for file in ('pixels.js','studio.js','studio.css','gallery.js','gallery.css','designer.js'):
+fixtures=json.loads((root/'cases.json').read_text())
+assert set(fixtures)=={piece['id'] for piece in gallery}
+page=(root/'template.html').read_text().replace('/*CASES*/{}',json.dumps(fixtures,ensure_ascii=False).replace('<',r'\u003c')).replace('/*GALLERY*/[]',json.dumps(gallery,ensure_ascii=False).replace('<',r'\u003c'))
+for file in ('pixels.js','studio.js','studio.css','gallery.js','gallery.css','designer.js','checks.js'):
     page=page.replace('/*'+file+'*/',(root/file).read_text())
 save('index.html',page.replace('ARTWORK_URI',uri(png(scene))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
+case_site.build(root,gallery,fixtures,[a['board'] for a in data if a.get('board')])
 with zipfile.ZipFile(root/'offline.zip','w') as z:
     for file in ['index.html','LICENSE','start_studio.py']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 nav='　·　'.join(f'[{k} {counts[k]}](#{t})' for k,t in zip(kinds,types))
-readme=f"""# Awesome WorkBuddy · 全场景实用资源库
+readme=f"""# Awesome WorkBuddy · AI 工作台、智能体与 Skill
 
 <img align="right" width="38%" src="skyline.png" alt="夕阳下的像素城市与机器人">
 
-**选一个任务，带着样例打开 WorkBuddy。** 每份原创任务都附带虚构输入和验收参考。先看它能做什么，再决定要不要装成常用技能。
+**先改一条数据，再决定要不要搭这套工作台。** 在浏览器里试算库存、退款、回款和项目进度，满意后把配置带到 WorkBuddy。从需求描述到样表验收，全程都有示例。
 
-Community-built WorkBuddy tasks with sample inputs, expected results and offline tools.
+A community-built dashboard designer and task library for Tencent WorkBuddy, with local AI, editable examples, agent skills and offline tools.
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
@@ -95,6 +98,18 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 {nav}
+
+## 一分钟试一个案例
+
+[**12 个交互案例 →**](https://isbenny.github.io/awesome-workbuddy/cases/)　·　[Qwen 误判与修复实测](FIELD-TEST.md)　·　[工作台投稿]({repo}/issues/new?template=workbench.yml)
+
+| 你要判断什么 | 试一次 | 核对结果 |
+| --- | --- | --- |
+| [为什么库存只差 38 件却要补 45 件？](https://isbenny.github.io/awesome-workbuddy/cases/parts/) | 硬盘到货 20 件 | 总缺口 45 → 25 |
+| [全店退款率低于 8%，还有哪些款要复盘？](https://isbenny.github.io/awesome-workbuddy/cases/returns/) | 核对针织外套的退款 | 净成交 ¥87,270 → ¥88,310 |
+| [收到面试邀请的岗位占多少？](https://isbenny.github.io/awesome-workbuddy/cases/interviews/) | 补录一次面试 | 面试覆盖率 66.7% → 83.3% |
+
+案例使用虚构记录。搭建师的「生成后怎么验收」可以复制样表和验收指令，也可以下载 Markdown 搭建说明。
 
 ## 作品广场与 AI 搭建师
 

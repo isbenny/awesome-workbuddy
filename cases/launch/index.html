@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小程序上线作战室实操教程 · Awesome WorkBuddy</title>
+<meta name="description" content="任务已经开工，能计入上线完成率吗？只把验收通过的里程碑计入完成率。支付联调仍被阻塞，先确认负责人和依赖。门店验收后，更新对应任务的阶段。"><link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/cases/launch/">
+<meta property="og:title" content="小程序上线作战室实操教程"><meta property="og:type" content="article">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/cases/launch/"><meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:description" content="任务已经开工，能计入上线完成率吗？只把验收通过的里程碑计入完成率。支付联调仍被阻塞，先确认负责人和依赖。门店验收后，更新对应任务的阶段。">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><a href="https://isbenny.github.io/awesome-workbuddy/"><b>W</b> Awesome WorkBuddy</a><a href="https://isbenny.github.io/awesome-workbuddy/#gallery">作品广场</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">全部案例</a></header>
+<main><section class="hero"><small>小程序上线作战室　/　虚构样表</small><h1>任务已经开工，能计入上线完成率吗？</h1><p>只把验收通过的里程碑计入完成率。支付联调仍被阻塞，先确认负责人和依赖。门店验收后，更新对应任务的阶段。</p></section>
+<section class="guide"><h2>试着改一条记录</h2><p>把门店验收从进行中改为已验收。完成率应从 <b>16.7%</b> 变为 <b>33.3%</b>。</p>
+<div class="scroll"><table><thead><tr><th>里程碑</th><th>负责人</th><th>阶段</th><th>计划工时</th><th>已用工时</th></tr></thead><tbody><tr><td data-label="里程碑" id="c0">门店验收</td><td data-label="负责人" id="c1">小乔</td><td data-label="阶段" id="c3">进行中</td><td data-label="计划工时" id="c4">8</td><td data-label="已用工时" id="c5">5</td></tr></tbody></table></div>
+<form hidden id="demo"><div id="controls"></div><output aria-live="polite" id="out"></output></form>
+<noscript>启用 JavaScript 后可以调整数据和查看试算结果。</noscript></section>
+<section class="guide"><h2>在 WorkBuddy 中复现</h2>
+<ol><li>打开搭建师，核对预览中的指标和提醒规则，点「去 WorkBuddy 生成」并在客户端确认。</li>
+<li>回到搭建师，展开「生成后怎么验收」，复制虚构样表，用它替换生成页面里的演示记录。</li>
+<li>按上面的步骤修改一条记录，核对完成率。刷新页面后再检查一次。</li></ol>
+<div class="actions"><a class="btn" href="https://isbenny.github.io/awesome-workbuddy/#piece/launch">打开小程序上线作战室 ↗</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">看其他案例</a></div>
+</section></main>
+<footer>由 <a href="https://github.com/isbenny">Benny</a> 维护 · 非官方社区项目　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">贡献案例</a></footer>
+<script>const catalog=[{board:{"key": "board-project", "name": "项目管理工作台", "sector": "办公", "theme": 0, "formula": "progress", "desc": "按负责人看交付进度，定位延期和阻塞的里程碑。", "keywords": ["项目", "进度", "交付", "排期", "任务管理", "研发", "里程碑", "甘特"], "fields": ["里程碑", "负责人", "截止日", "阶段", "计划工时", "已用工时"], "states": ["待启动", "进行中", "阻塞", "已验收"], "rule": "逾期未验收、阻塞或超工时预警，按负责人汇总工时。", "action": "核对依赖和新交期", "rows": [["支付联调", "阿禾", -2, 2, 12, 14], ["门店验收", "小乔", 1, 1, 8, 5], ["隐私说明", "小乔", -1, 3, 4, 4], ["提审材料", "阿木", 2, 0, 8, 0], ["埋点核对", "阿禾", 0, 1, 6, 3], ["首版灰度", "阿木", 5, 0, 5, 0]]}}],piece={"id": "launch", "name": "小程序上线作战室", "group": "团队协作", "author": "isbenny", "desc": "把提审、联调和验收分给具体负责人，晨会上先过阻塞项。", "code": "WB1/progress/apple/0/top/normal/kanban/bars+ring+alerts+kanban/2", "rows": [["支付联调", "阿禾", -2, 2, 12, 14], ["门店验收", "小乔", 1, 1, 8, 5], ["隐私说明", "小乔", -1, 3, 4, 4], ["提审材料", "阿木", 2, 0, 8, 0], ["埋点核对", "阿禾", 0, 1, 6, 3], ["首版灰度", "阿木", 5, 0, 5, 0]]},fixtures={"launch": ["任务已经开工，能计入上线完成率吗？", "只把验收通过的里程碑计入完成率。支付联调仍被阻塞，先确认负责人和依赖。门店验收后，更新对应任务的阶段。", 1, 3, 3, "把门店验收从进行中改为已验收", 7, "16.7%", "33.3%"]};</script>
+<script src="../runtime.js"></script></body></html>

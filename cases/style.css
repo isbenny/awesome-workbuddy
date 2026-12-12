@@ -1,0 +1,32 @@
+*{box-sizing:border-box}body{font:16px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif;color:#252344;background:#f9f8f6;margin:0}
+header,main,footer{width:min(1020px,92%);margin:auto}
+header,.actions,#controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{padding:20px 0;font-size:14px}header a:first-child{margin-right:auto;color:#292345;font-weight:800;letter-spacing:-.4px}
+header b{display:inline-grid;place-items:center;background:#2a2648;color:#ffcb62;width:30px;height:30px;font:bold 22px monospace;box-shadow:2px 2px #9788ce;margin-right:6px}
+a{color:#543eb1;text-decoration:none}a:hover{text-decoration:underline}
+.hero{padding:32px 36px;background:linear-gradient(90deg,#252344 12%,#292650f4 46%,#28224260 88%),url('../skyline.png') right center/auto 100% no-repeat,#252344;color:white;border-radius:7px;box-shadow:0 4px #bbb4dc}
+.hero small{color:#ffd077;font-weight:650;letter-spacing:1px}h1{font-size:clamp(23px,3.1vw,35px);line-height:1.35;max-width:68%;margin:12px 0}
+.hero p{max-width:64%;color:#efecff;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
+.cards a,.guide{background:white;box-shadow:0 3px #dfddec;border:1px solid #dbd9e8;border-radius:8px;padding:22px}
+.cards a{display:flex;flex-direction:column;color:inherit}
+.cards a:hover{border-color:#5947a3;text-decoration:none}.cards small{color:#644ab2;font-weight:650}
+h2{font-size:19px;line-height:1.5;margin:0}.cards h2{margin:10px 0 16px;flex:1}
+.cards strong,output{font:700 21px/1.45 ui-monospace,monospace;color:#5034ac}
+.cards span{margin-top:14px;color:#56516f;font-size:14px}
+.guide{margin-top:20px}.guide p{margin:8px 0 16px}
+table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse;font-size:14px}.scroll{overflow:auto}td,th{padding:10px;border-bottom:1px solid #dddce9}th{background:#f4f3fa}
+form{margin-top:18px}input,select,.btn,button{font:inherit;font-size:15px;border-radius:5px;border:1px solid #cecbe0;background:white;padding:7px 12px;color:inherit}
+input,select{width:132px;margin-left:8px}button,.btn{cursor:pointer;font-weight:600}
+button:first-of-type,.btn{background:#5540af;color:white;border-color:#5540af;box-shadow:0 2px #302749}
+output{display:block;background:#f2efff;padding:13px 16px;margin-top:16px;font-size:18px}ol{padding-left:20px}li{margin-bottom:6px}
+footer{padding:24px 0;color:#686581;font-size:14px}
+@media(max-width:680px){.hero,.guide{padding:18px}.hero{background-position:70% center;background-image:linear-gradient(90deg,#26234afb,#282449ce),url('../skyline.png')}.hero p,h1{max-width:100%}header{gap:9px;font-size:12px}header a:first-child{width:100%}#controls label{width:100%}output{font-size:16px}.hero p{font-size:14px}}
+h1{text-wrap:balance}td.changed{color:#4f35b2;font-weight:750;background:#f1eeff}
+@media(max-width:600px){
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+td{padding:6px 9px;white-space:normal;border:0;background:#f6f6fa;border-radius:4px}
+td:first-child{grid-column:1/-1}
+td:before{content:attr(data-label);display:block;font-size:12px;font-weight:500;color:#5e5974}
+}

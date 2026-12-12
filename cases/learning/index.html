@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 课程进度册实操教程 · Awesome WorkBuddy</title>
+<meta name="description" content="不同课程课时不一样，如何汇总教学进度？汇总已上课时和计划课时，避免短课和长课权重一样。知识库搭建还有两节没上，补完课后还要确认结课状态。"><link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/cases/learning/">
+<meta property="og:title" content="AI 课程进度册实操教程"><meta property="og:type" content="article">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/cases/learning/"><meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:description" content="不同课程课时不一样，如何汇总教学进度？汇总已上课时和计划课时，避免短课和长课权重一样。知识库搭建还有两节没上，补完课后还要确认结课状态。">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><a href="https://isbenny.github.io/awesome-workbuddy/"><b>W</b> Awesome WorkBuddy</a><a href="https://isbenny.github.io/awesome-workbuddy/#gallery">作品广场</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">全部案例</a></header>
+<main><section class="hero"><small>AI 课程进度册　/　虚构样表</small><h1>不同课程课时不一样，如何汇总教学进度？</h1><p>汇总已上课时和计划课时，避免短课和长课权重一样。知识库搭建还有两节没上，补完课后还要确认结课状态。</p></section>
+<section class="guide"><h2>试着改一条记录</h2><p>知识库搭建补完两课时，已上课时改为 10。完成率应从 <b>58.3%</b> 变为 <b>62.5%</b>。</p>
+<div class="scroll"><table><thead><tr><th>课程</th><th>班级</th><th>状态</th><th>总课时</th><th>已上课时</th></tr></thead><tbody><tr><td data-label="课程" id="c0">知识库搭建</td><td data-label="班级" id="c1">实战班</td><td data-label="状态" id="c3">授课中</td><td data-label="总课时" id="c4">10</td><td data-label="已上课时" id="c5">8</td></tr></tbody></table></div>
+<form hidden id="demo"><div id="controls"></div><output aria-live="polite" id="out"></output></form>
+<noscript>启用 JavaScript 后可以调整数据和查看试算结果。</noscript></section>
+<section class="guide"><h2>在 WorkBuddy 中复现</h2>
+<ol><li>打开搭建师，核对预览中的指标和提醒规则，点「去 WorkBuddy 生成」并在客户端确认。</li>
+<li>回到搭建师，展开「生成后怎么验收」，复制虚构样表，用它替换生成页面里的演示记录。</li>
+<li>按上面的步骤修改一条记录，核对完成率。刷新页面后再检查一次。</li></ol>
+<div class="actions"><a class="btn" href="https://isbenny.github.io/awesome-workbuddy/#piece/learning">打开AI 课程进度册 ↗</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">看其他案例</a></div>
+</section></main>
+<footer>由 <a href="https://github.com/isbenny">Benny</a> 维护 · 非官方社区项目　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">贡献案例</a></footer>
+<script>const catalog=[{board:{"key": "board-courses", "name": "教学进度工作台", "sector": "教育", "theme": 2, "formula": "learn", "desc": "分班查看课程完成度和剩余课时，定位已到期未结课班级。", "keywords": ["教育", "教师", "老师", "学习", "班级", "课程", "课时", "教学", "培训", "备考"], "fields": ["课程", "班级", "截止日", "状态", "总课时", "已上课时"], "states": ["待开课", "授课中", "已结束"], "rule": "完成率=已上/总课时，到期未上完、课时超出或状态不符提醒。", "action": "核对补课安排", "rows": [["提示词基础", "入门班", -4, 2, 8, 8], ["工具调用", "实战班", 1, 1, 12, 8], ["知识库搭建", "实战班", -1, 1, 10, 8], ["表格自动化", "入门班", 5, 1, 8, 4], ["模型评测", "进阶班", 8, 0, 10, 0]]}}],piece={"id": "learning", "name": "AI 课程进度册", "group": "个人成长", "author": "isbenny", "desc": "按班级核对课时完成比例，找出需要补课和待确认结课的课程。", "code": "WB1/learn/bento/2/top/normal/graphs/bars+ring+alerts/2", "rows": [["提示词基础", "入门班", -4, 2, 8, 8], ["工具调用", "实战班", 1, 1, 12, 8], ["知识库搭建", "实战班", -1, 1, 10, 8], ["表格自动化", "入门班", 5, 1, 8, 4], ["模型评测", "进阶班", 8, 0, 10, 0]]},fixtures={"learning": ["不同课程课时不一样，如何汇总教学进度？", "汇总已上课时和计划课时，避免短课和长课权重一样。知识库搭建还有两节没上，补完课后还要确认结课状态。", 2, 5, 10, "知识库搭建补完两课时，已上课时改为 10", 5, "58.3%", "62.5%"]};</script>
+<script src="../runtime.js"></script></body></html>

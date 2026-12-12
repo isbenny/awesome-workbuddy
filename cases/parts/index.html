@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电脑配件多仓补货台实操教程 · Awesome WorkBuddy</title>
+<meta name="description" content="为什么总库存只差 38 件，却有 45 件补货缺口？目标 123 件，现有 85 件。南仓多出的 4 件电源和北仓多出的 3 件散热器不能抵掉其他配件的缺口。逐行补到目标需要 45 件，下单前还要核实在途数量。"><link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/cases/parts/">
+<meta property="og:title" content="电脑配件多仓补货台实操教程"><meta property="og:type" content="article">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/cases/parts/"><meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:description" content="为什么总库存只差 38 件，却有 45 件补货缺口？目标 123 件，现有 85 件。南仓多出的 4 件电源和北仓多出的 3 件散热器不能抵掉其他配件的缺口。逐行补到目标需要 45 件，下单前还要核实在途数量。">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><a href="https://isbenny.github.io/awesome-workbuddy/"><b>W</b> Awesome WorkBuddy</a><a href="https://isbenny.github.io/awesome-workbuddy/#gallery">作品广场</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">全部案例</a></header>
+<main><section class="hero"><small>电脑配件多仓补货台　/　虚构样表</small><h1>为什么总库存只差 38 件，却有 45 件补货缺口？</h1><p>目标 123 件，现有 85 件。南仓多出的 4 件电源和北仓多出的 3 件散热器不能抵掉其他配件的缺口。逐行补到目标需要 45 件，下单前还要核实在途数量。</p></section>
+<section class="guide"><h2>试着改一条记录</h2><p>中心仓固态硬盘到货，可用数从 12 改为 32。缺口应从 <b>45</b> 变为 <b>25</b>。</p>
+<div class="scroll"><table><thead><tr><th>SKU</th><th>仓库</th><th>采购状态</th><th>可用数</th><th>目标库存</th></tr></thead><tbody><tr><td data-label="SKU" id="c0">固态硬盘 2T</td><td data-label="仓库" id="c1">中心仓</td><td data-label="采购状态" id="c3">在途</td><td data-label="可用数" id="c4">12</td><td data-label="目标库存" id="c5">32</td></tr></tbody></table></div>
+<form hidden id="demo"><div id="controls"></div><output aria-live="polite" id="out"></output></form>
+<noscript>启用 JavaScript 后可以调整数据和查看试算结果。</noscript></section>
+<section class="guide"><h2>在 WorkBuddy 中复现</h2>
+<ol><li>打开搭建师，核对预览中的指标和提醒规则，点「去 WorkBuddy 生成」并在客户端确认。</li>
+<li>回到搭建师，展开「生成后怎么验收」，复制虚构样表，用它替换生成页面里的演示记录。</li>
+<li>按上面的步骤修改一条记录，核对缺口。刷新页面后再检查一次。</li></ol>
+<div class="actions"><a class="btn" href="https://isbenny.github.io/awesome-workbuddy/#piece/parts">打开电脑配件多仓补货台 ↗</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">看其他案例</a></div>
+</section></main>
+<footer>由 <a href="https://github.com/isbenny">Benny</a> 维护 · 非官方社区项目　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">贡献案例</a></footer>
+<script>const catalog=[{board:{"key": "board-stock", "name": "库存补货工作台", "sector": "仓储", "theme": 5, "formula": "stock", "desc": "分仓识别低库存，逐项计算补货缺口，避免跨仓抵消。", "keywords": ["进销存", "库存", "补货", "缺货", "仓库", "仓储", "库房", "货品", "SKU", "门店"], "fields": ["SKU", "仓库", "盘点日", "采购状态", "可用数", "目标库存"], "states": ["待核", "已下单", "在途", "到货"], "rule": "逐行补货=max(目标−可用,0)，缺口预警；在途单列。", "action": "核对在途数量后补货", "rows": [["固态硬盘 2T", "中心仓", 0, 2, 12, 32], ["内存 32G", "北仓", 0, 0, 9, 22], ["电源 750W", "南仓", 0, 3, 24, 20], ["固态硬盘 2T", "南仓", 0, 1, 6, 12], ["内存 32G", "中心仓", 0, 0, 16, 22], ["散热器", "北仓", 0, 3, 18, 15]]}}],piece={"id": "parts", "name": "电脑配件多仓补货台", "group": "生意经营", "author": "isbenny", "desc": "逐仓查看内存、硬盘和电源的缺口，采购下单前再核对在途货物。", "code": "WB1/stock/night/2/side/tight/graphs/bars+ring+alerts/2", "rows": [["固态硬盘 2T", "中心仓", 0, 2, 12, 32], ["内存 32G", "北仓", 0, 0, 9, 22], ["电源 750W", "南仓", 0, 3, 24, 20], ["固态硬盘 2T", "南仓", 0, 1, 6, 12], ["内存 32G", "中心仓", 0, 0, 16, 22], ["散热器", "北仓", 0, 3, 18, 15]]},fixtures={"parts": ["为什么总库存只差 38 件，却有 45 件补货缺口？", "目标 123 件，现有 85 件。南仓多出的 4 件电源和北仓多出的 3 件散热器不能抵掉其他配件的缺口。逐行补到目标需要 45 件，下单前还要核实在途数量。", 0, 4, 32, "中心仓固态硬盘到货，可用数从 12 改为 32", 5, "45", "25"]};</script>
+<script src="../runtime.js"></script></body></html>

@@ -1,0 +1,31 @@
+name: 分享工作台
+description: 推荐可以复现的场景，附上可公开使用的虚构样表
+title: "[工作台] "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: 公开预览或改编链接
+      description: 在搭建师中点「保存与分享」，复制分享链接。先在新窗口检查可以打开。
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: 这套工作台帮谁做什么决定？
+      placeholder: 例如，仓库主管每周核对各仓补货缺口。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 如何验证结果？
+      description: 只用虚构数据，给出一条修改和预期结果。不要提交个人信息、真实订单或密钥。
+    validations:
+      required: true
+  - type: input
+    id: attribution
+    attributes:
+      label: 作者、来源和可复用范围
+    validations:
+      required: true

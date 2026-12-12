@@ -51,7 +51,10 @@ function paintGallery(){
     const title=control(p.name,()=>openPiece(p),'plain');
     const h=node('h3');h.append(title);
     head.append(label,mark);
-    foot.append(node('small',(p.author==='isbenny'?'原创':'社区')+' · @'+p.author),link,remix);
+    const study=node('a','实操案例');
+    study.href='https://isbenny.github.io/awesome-workbuddy/cases/'+p.id+'/';
+    study.setAttribute('aria-label',p.name+'实操案例');
+    foot.append(node('small',(p.author==='isbenny'?'原创':'社区')+' · @'+p.author),study,link,remix);
     card.append(preview,head,h,node('p',p.desc),foot);return card
   }));
   $('noPieces').hidden=!!list.length

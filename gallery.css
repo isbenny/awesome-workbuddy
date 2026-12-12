@@ -63,3 +63,12 @@
 }
 .modelConsent{display:flex;align-items:center;gap:6px;font-size:12px;margin-block:8px;color:var(--ink)}
 .modelConsent input{flex:none;margin:0}
+.galleryBanner .caseLink{color:#fff;text-underline-offset:4px;font-weight:600;font-size:14px;padding:7px}
+.work .spread>a{font-size:13px;margin-right:6px;text-decoration:none}
+.work .spread>a:hover{text-decoration:underline}
+.studio .proofBox{background:white;border:1px solid var(--line);padding:14px;margin-top:6px;border-radius:8px;font-size:14px}
+.studio .proofBox p{font-size:14px;margin:6px 0}
+.studio .proofBox small{display:block;margin-top:8px}
+.studio .proofBox button{min-height:34px;font-size:13px;padding:6px 9px}
+@media(max-width:560px){.inspectRow{gap:4px 10px}.inspectRow summary{font-size:12px}.galleryBanner .caseLink{font-size:12px;padding:3px}.galleryBanner .actions{gap:6px}}
+@media(max-width:398px){.work .spread:last-child small{font-size:11px}.work .spread:last-child button{padding:5px 7px}.work .spread>a{margin-right:1px;font-size:12px}}

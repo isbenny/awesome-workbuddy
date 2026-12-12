@@ -45,7 +45,7 @@ validate_bundle('expert','expert-sources.zip')
 pieces=json.loads((root/'gallery.json').read_text())
 assert json.loads(page.split('const pieces=',1)[1].split(';\n',1)[0])==pieces
 gallery_links={'gallery'}|{'piece/'+p['id'] for p in pieces}
-for page_name in ['README.md','TASKS.md','IMPORT.md','CHANGELOG.md','STUDIO.md']:
+for page_name in ['README.md','TASKS.md','IMPORT.md','CHANGELOG.md','STUDIO.md','FIELD-TEST.md']:
     for target in re.findall(r'\]\(([^)]+)\)',(root/page_name).read_text()):
         if target.startswith('https://isbenny.github.io/awesome-workbuddy/#'):
             assert target.split('#')[-1] in ids | gallery_links | set('agents import try builder boards tools study life create office business dev'.split()),target
@@ -55,3 +55,12 @@ for page_name in ['README.md','TASKS.md','IMPORT.md','CHANGELOG.md','STUDIO.md']
         assert file.is_file(),file
         if anchor:assert 'id="'+anchor+'"' in file.read_text() or anchor=='今天要办什么',target
 print(len(ids),'unique resources, offline version and documentation links validated')
+
+import xml.etree.ElementTree as ET
+urls=[e.text for e in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
+assert len(set(urls))==len(pieces)+2
+for url in urls:
+    assert url.startswith('https://isbenny.github.io/awesome-workbuddy/')
+    dest=root/url.removeprefix('https://isbenny.github.io/awesome-workbuddy/')/'index.html'
+    assert f'rel="canonical" href="{url}"' in dest.read_text()
+print(len(urls),'canonical pages verified')

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维修中心交接班实操教程 · Awesome WorkBuddy</title>
+<meta name="description" content="维修交班时，等配件的工单算不算超时？未结单时要核对约定日期和已耗工时。WX-1002 已使用 52 小时，超过 48 小时的承诺。结单后它退出当前超时队列，历史耗时仍保留。"><link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/cases/repair/">
+<meta property="og:title" content="维修中心交接班实操教程"><meta property="og:type" content="article">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/cases/repair/"><meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:description" content="维修交班时，等配件的工单算不算超时？未结单时要核对约定日期和已耗工时。WX-1002 已使用 52 小时，超过 48 小时的承诺。结单后它退出当前超时队列，历史耗时仍保留。">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><a href="https://isbenny.github.io/awesome-workbuddy/"><b>W</b> Awesome WorkBuddy</a><a href="https://isbenny.github.io/awesome-workbuddy/#gallery">作品广场</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">全部案例</a></header>
+<main><section class="hero"><small>维修中心交接班　/　虚构样表</small><h1>维修交班时，等配件的工单算不算超时？</h1><p>未结单时要核对约定日期和已耗工时。WX-1002 已使用 52 小时，超过 48 小时的承诺。结单后它退出当前超时队列，历史耗时仍保留。</p></section>
+<section class="guide"><h2>试着改一条记录</h2><p>核对维修完成后把 WX-1002 标记为已结单。超时应从 <b>1</b> 变为 <b>0</b>。</p>
+<div class="scroll"><table><thead><tr><th>工单号</th><th>渠道</th><th>进度</th><th>时限小时</th><th>已耗小时</th></tr></thead><tbody><tr><td data-label="工单号" id="c0">WX-1002</td><td data-label="渠道" id="c1">门店</td><td data-label="进度" id="c3">待配件</td><td data-label="时限小时" id="c4">48</td><td data-label="已耗小时" id="c5">52</td></tr></tbody></table></div>
+<form hidden id="demo"><div id="controls"></div><output aria-live="polite" id="out"></output></form>
+<noscript>启用 JavaScript 后可以调整数据和查看试算结果。</noscript></section>
+<section class="guide"><h2>在 WorkBuddy 中复现</h2>
+<ol><li>打开搭建师，核对预览中的指标和提醒规则，点「去 WorkBuddy 生成」并在客户端确认。</li>
+<li>回到搭建师，展开「生成后怎么验收」，复制虚构样表，用它替换生成页面里的演示记录。</li>
+<li>按上面的步骤修改一条记录，核对超时。刷新页面后再检查一次。</li></ol>
+<div class="actions"><a class="btn" href="https://isbenny.github.io/awesome-workbuddy/#piece/repair">打开维修中心交接班 ↗</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">看其他案例</a></div>
+</section></main>
+<footer>由 <a href="https://github.com/isbenny">Benny</a> 维护 · 非官方社区项目　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">贡献案例</a></footer>
+<script>const catalog=[{board:{"key": "board-service", "name": "售后工单工作台", "sector": "售后", "theme": 1, "formula": "service", "desc": "按渠道核对响应时限，圈出超时和待处理的维修单。", "keywords": ["售后", "客服", "工单", "维修", "返修", "投诉", "响应", "SN", "SLA"], "fields": ["工单号", "渠道", "承诺日", "进度", "时限小时", "已耗小时"], "states": ["新建", "处理中", "待配件", "已结单"], "rule": "未结单且过期或耗时超限预警；统计结单率。", "action": "确认剩余时限及负责人", "rows": [["WX-1002", "门店", -1, 2, 48, 52], ["WX-1003", "快递", 1, 1, 72, 36], ["WX-1004", "门店", 0, 0, 24, 1], ["WX-1005", "上门", -2, 3, 12, 10], ["WX-1006", "快递", 1, 2, 48, 36]]}}],piece={"id": "repair", "name": "维修中心交接班", "group": "团队协作", "author": "isbenny", "desc": "交班前找出超时工单，逐单核实哪些还在等待配件。", "code": "WB1/service/classic/1/top/tight/kanban/kanban+ring+alerts/2", "rows": [["WX-1002", "门店", -1, 2, 48, 52], ["WX-1003", "快递", 1, 1, 72, 36], ["WX-1004", "门店", 0, 0, 24, 1], ["WX-1005", "上门", -2, 3, 12, 10], ["WX-1006", "快递", 1, 2, 48, 36]]},fixtures={"repair": ["维修交班时，等配件的工单算不算超时？", "未结单时要核对约定日期和已耗工时。WX-1002 已使用 52 小时，超过 48 小时的承诺。结单后它退出当前超时队列，历史耗时仍保留。", 0, 3, 3, "核对维修完成后把 WX-1002 标记为已结单", 5, "1", "0"]};</script>
+<script src="../runtime.js"></script></body></html>

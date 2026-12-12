@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="description" content="搜索 WorkBuddy 智能体、工作台和技能，按行业试用真实任务样例。用虚构样例一键打开 WorkBuddy，支持本地技能安装、收藏与离线试算。">
-<title>Awesome WorkBuddy · 智能体与实用资源库</title>
+<title>Awesome WorkBuddy · AI 工作台搭建师、智能体与 Skill 案例库</title>
+<link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/">
+<meta property="og:title" content="Awesome WorkBuddy · AI 工作台搭建师与中文案例库">
+<meta property="og:description" content="预览可改编的工作台，试算业务样表，在 WorkBuddy 生成并验收。">
+<meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/">
 <style>
 :root{--accent:#5442b6;--ink:#252342;--muted:#605f77;--line:#dedcec;--tint:#edeaff;--paper:#f9f8f5}
 *{box-sizing:border-box}
@@ -526,6 +531,15 @@ svg{shape-rendering:crispEdges}
 }
 .modelConsent{display:flex;align-items:center;gap:6px;font-size:12px;margin-block:8px;color:var(--ink)}
 .modelConsent input{flex:none;margin:0}
+.galleryBanner .caseLink{color:#fff;text-underline-offset:4px;font-weight:600;font-size:14px;padding:7px}
+.work .spread>a{font-size:13px;margin-right:6px;text-decoration:none}
+.work .spread>a:hover{text-decoration:underline}
+.studio .proofBox{background:white;border:1px solid var(--line);padding:14px;margin-top:6px;border-radius:8px;font-size:14px}
+.studio .proofBox p{font-size:14px;margin:6px 0}
+.studio .proofBox small{display:block;margin-top:8px}
+.studio .proofBox button{min-height:34px;font-size:13px;padding:6px 9px}
+@media(max-width:560px){.inspectRow{gap:4px 10px}.inspectRow summary{font-size:12px}.galleryBanner .caseLink{font-size:12px;padding:3px}.galleryBanner .actions{gap:6px}}
+@media(max-width:398px){.work .spread:last-child small{font-size:11px}.work .spread:last-child button{padding:5px 7px}.work .spread>a{margin-right:1px;font-size:12px}}
 
 </style></head>
 <body>
@@ -545,7 +559,7 @@ svg{shape-rendering:crispEdges}
 <div class="galleryBanner">
 <h1>工作台<span>作品广场</span></h1>
 <p>挑一套喜欢的设计，换成自己的业务和风格。</p>
-<div class="actions"><button id="fromZero" class="launch" data-icon="spark">用 AI 搭建</button><button id="submitPiece" aria-expanded="false" aria-controls="pitch">投稿作品</button></div>
+<div class="actions"><button id="fromZero" class="launch" data-icon="spark">用 AI 搭建</button><a class="caseLink" href="https://isbenny.github.io/awesome-workbuddy/cases/">实操案例</a><button id="submitPiece" aria-expanded="false" aria-controls="pitch">投稿作品</button></div>
 </div>
 <div id="pitch" hidden>打开作品或从零搭建，选择「保存与分享 → 投稿到 GitHub」。补充适用场景和虚构的验收样例，确认后提交。审核通过的作品会标注作者。<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">查看投稿说明</a></div>
 <div class="spread explore"><div class="actions" id="pieceGroups"></div>
@@ -558,7 +572,7 @@ svg{shape-rendering:crispEdges}
 <section id="refine" hidden><div class="filters" id="themes"></div><div class="filters"><select id="sector" aria-label="领域"></select><select id="mode" aria-label="使用方式"></select><select id="origin" aria-label="来源"><option value="">全部来源</option><option value="own">本库原创</option><option value="community">社区资源</option><option value="official">官方文档</option></select></div></section>
 <section id="grid" aria-label="资源列表"></section><div id="empty" hidden><span></span><button id="again">查看全部资源</button></div>
 <button id="more" hidden>查看更多</button>
-<footer class="spread"><span>由 Benny 整理 · 非腾讯官方 · 收藏仅保存在本机</span><a href="https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md">导入与卸载说明</a></footer></main>
+<footer class="spread"><a href="https://isbenny.github.io/awesome-workbuddy/cases/">工作台实操案例与样表</a><span>由 Benny 整理 · 非腾讯官方 · 收藏仅保存在本机</span><a href="https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md">导入与卸载说明</a></footer></main>
 <div id="handoff" class="handoff" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="box" aria-labelledby="title"><div class="spread dialogHead"><div><small id="label"></small><h2 id="title"></h2></div><button class="plain" id="close" aria-label="关闭" data-icon="close"></button></div><div id="detail"></div></dialog>
@@ -6689,6 +6703,51 @@ function launch(a,own=false){
   return go
 }
 const pieces=[{"id": "launch", "name": "小程序上线作战室", "group": "团队协作", "author": "isbenny", "desc": "把提审、联调和验收分给具体负责人，晨会上先过阻塞项。", "code": "WB1/progress/apple/0/top/normal/kanban/bars+ring+alerts+kanban/2", "rows": [["支付联调", "阿禾", -2, 2, 12, 14], ["门店验收", "小乔", 1, 1, 8, 5], ["隐私说明", "小乔", -1, 3, 4, 4], ["提审材料", "阿木", 2, 0, 8, 0], ["埋点核对", "阿禾", 0, 1, 6, 3], ["首版灰度", "阿木", 5, 0, 5, 0]]}, {"id": "returns", "name": "服饰店退款观察站", "group": "生意经营", "author": "isbenny", "desc": "核对直播和商城的实收表现，单行退款率超过 8% 就列入复盘。", "code": "WB1/shop/pixel/1/top/tight/alerts/trend+ring+alerts/8", "rows": [["针织外套", "直播", -5, 0, 15600, 1820], ["直筒牛仔裤", "商城", -4, 1, 8100, 460], ["棉质衬衫", "短视频", -3, 2, 12600, 780], ["防风夹克", "商城", -2, 0, 24100, 2600], ["连帽卫衣", "直播", -1, 1, 16900, 1110], ["通勤半裙", "直播", 0, 2, 17300, 560]]}, {"id": "creator", "name": "短视频选题放映室", "group": "内容创作", "author": "isbenny", "desc": "沿着选题、制作、待审和发布四个阶段追稿，对照已发布内容的互动率。", "code": "WB1/content/bento/4/top/normal/graphs/bars+ring+alerts+kanban/2", "rows": [["三分钟看懂本地模型", "视频号", -4, 3, 18300, 825], ["我的桌面改造", "小红书", -3, 3, 9400, 551], ["表格自动化实录", "抖音", -2, 3, 21200, 930], ["拍摄现场花絮", "小红书", -1, 2, 0, 0], ["新手避坑清单", "抖音", 2, 1, 0, 0], ["周末直播预告", "视频号", 3, 0, 0, 0]]}, {"id": "parts", "name": "电脑配件多仓补货台", "group": "生意经营", "author": "isbenny", "desc": "逐仓查看内存、硬盘和电源的缺口，采购下单前再核对在途货物。", "code": "WB1/stock/night/2/side/tight/graphs/bars+ring+alerts/2", "rows": [["固态硬盘 2T", "中心仓", 0, 2, 12, 32], ["内存 32G", "北仓", 0, 0, 9, 22], ["电源 750W", "南仓", 0, 3, 24, 20], ["固态硬盘 2T", "南仓", 0, 1, 6, 12], ["内存 32G", "中心仓", 0, 0, 16, 22], ["散热器", "北仓", 0, 3, 18, 15]]}, {"id": "interviews", "name": "开发者求职手账", "group": "个人成长", "author": "isbenny", "desc": "记录每场面试的准备时间，安排下一次回访，避免投完简历就忘。", "code": "WB1/jobs/paper/5/none/roomy/kanban/bars+ring+kanban+alerts/2", "rows": [["AI 应用开发", "官网", -2, 1, 2, 6], ["前端工程师", "内推", 1, 1, 1, 4], ["Python 工具开发", "社群", -1, 0, 0, 1], ["Agent 工程师", "官网", 3, 0, 0, 2], ["全栈工程师", "内推", -4, 2, 3, 9], ["云平台运维", "社群", -5, 3, 1, 2]]}, {"id": "receivables", "name": "外包项目尾款核对台", "group": "生意经营", "author": "isbenny", "desc": "按合同分开看应收和实收，标出逾期尾款与多收款项。", "code": "WB1/due/classic/3/side/normal/alerts/bars+ring+alerts/2", "rows": [["CX-001", "企业官网", -8, 1, 21000, 16000], ["CX-002", "预约小程序", 3, 0, 26000, 18000], ["CX-003", "数据迁移", -1, 2, 9000, 9200], ["CX-004", "企业官网", -5, 3, 12000, 12000], ["CX-005", "设备管理", 5, 0, 30000, 24000]]}, {"id": "club", "name": "跑团活动筹备清单", "group": "个人成长", "author": "isbenny", "desc": "安排报名、物资和照片交付，比较每个待办的预计时间与实际用时。", "code": "WB1/daily/pixel/4/side/normal/kanban/bars+ring+kanban+alerts/2", "rows": [["确认报名人数", "高", -1, 2, 20, 20], ["分组排班", "高", 0, 1, 40, 30], ["号码布分装", "中", 1, 0, 60, 0], ["制作集合地图", "中", -1, 1, 30, 38], ["建立照片相册", "低", 2, 0, 20, 0], ["租借帐篷", "高", -2, 2, 35, 30]]}, {"id": "leads", "name": "企业 AI 商机跟进台", "group": "团队协作", "author": "isbenny", "desc": "区分初谈、报价与结案，筛出今天需要回访的部署需求。", "code": "WB1/deal/apple/4/side/normal/alerts/bars+kanban+alerts/2", "rows": [["设计公司知识库", "小南", -1, 1, 46000, 0], ["门店智能客服", "小北", 0, 0, 19000, 0], ["园区本地算力", "小西", 3, 1, 68000, 0], ["仓库对账助手", "小北", -3, 2, 23000, 21500], ["校园机房更新", "小南", -4, 3, 52000, 0]]}, {"id": "media", "name": "多渠道广告复盘板", "group": "内容创作", "author": "isbenny", "desc": "对照广告费与归因成交额，先排查 ROAS 低于 2.5 倍的投放计划。", "code": "WB1/ads/night/4/top/tight/graphs/trend+ring+alerts/2.5", "rows": [["春季新品", "短视频", -4, 1, 2000, 6300], ["店铺引流", "搜索", -3, 0, 3100, 7100], ["老客召回", "信息流", -2, 1, 2300, 7350], ["节日专场", "短视频", -1, 2, 4800, 8000], ["品牌专区", "搜索", 0, 0, 3600, 9900]]}, {"id": "repair", "name": "维修中心交接班", "group": "团队协作", "author": "isbenny", "desc": "交班前找出超时工单，逐单核实哪些还在等待配件。", "code": "WB1/service/classic/1/top/tight/kanban/kanban+ring+alerts/2", "rows": [["WX-1002", "门店", -1, 2, 48, 52], ["WX-1003", "快递", 1, 1, 72, 36], ["WX-1004", "门店", 0, 0, 24, 1], ["WX-1005", "上门", -2, 3, 12, 10], ["WX-1006", "快递", 1, 2, 48, 36]]}, {"id": "learning", "name": "AI 课程进度册", "group": "个人成长", "author": "isbenny", "desc": "按班级核对课时完成比例，找出需要补课和待确认结课的课程。", "code": "WB1/learn/bento/2/top/normal/graphs/bars+ring+alerts/2", "rows": [["提示词基础", "入门班", -4, 2, 8, 8], ["工具调用", "实战班", 1, 1, 12, 8], ["知识库搭建", "实战班", -1, 1, 10, 8], ["表格自动化", "入门班", 5, 1, 8, 4], ["模型评测", "进阶班", 8, 0, 10, 0]]}, {"id": "books", "name": "独立工作室收支簿", "group": "生意经营", "author": "isbenny", "desc": "核实服务费、订阅和素材采购，分开查看已入账流水与待核金额。", "code": "WB1/cash/paper/3/top/normal/ledger/trend+ring+alerts/2", "rows": [["设计服务费", "项目", -5, 2, 12600, 0], ["素材授权", "内容", -4, 2, 0, 500], ["工具月费", "订阅", -3, 2, 0, 168], ["咨询服务费", "项目", -2, 1, 3200, 0], ["场地租用", "办公", -1, 0, 0, 1200], ["客户培训", "项目", 0, 2, 4600, 0]]}];
+const fixtures={"parts": ["为什么总库存只差 38 件，却有 45 件补货缺口？", "目标 123 件，现有 85 件。南仓多出的 4 件电源和北仓多出的 3 件散热器不能抵掉其他配件的缺口。逐行补到目标需要 45 件，下单前还要核实在途数量。", 0, 4, 32, "中心仓固态硬盘到货，可用数从 12 改为 32", 5, "45", "25"], "returns": ["全店退款率低于 8%，哪些商品仍要复盘？", "全店用总退款额除以总支付额，提醒则看每一行。针织外套和防风夹克都超过阈值。先核对退款归属和尺码备注，再决定是否改商品页。", 0, 5, 780, "核对针织外套退款额，从 1,820 元改为 780 元", 5, "¥87,270", "¥88,310"], "interviews": ["投出去的六份简历，有几份进了面试？", "同一岗位即使面了三轮，也只计一次面试覆盖。录用和已结束的岗位仍保留面试经历，准备时间单独累计。", 2, 4, 1, "给 Python 工具开发岗位补录一轮面试", 7, "66.7%", "83.3%"], "launch": ["任务已经开工，能计入上线完成率吗？", "只把验收通过的里程碑计入完成率。支付联调仍被阻塞，先确认负责人和依赖。门店验收后，更新对应任务的阶段。", 1, 3, 3, "把门店验收从进行中改为已验收", 7, "16.7%", "33.3%"], "creator": ["一条短视频通过审核后，发布队列怎么变？", "已发布稿件才参与播放量和互动率计算。发布当天尚无播放量时需要复核数据，不能把它当成真实的零互动。", 3, 3, 3, "把拍摄现场花絮从待审移到已发布", 1, "3", "2"], "receivables": ["合同多收 200 元，能抵掉其他项目的尾款吗？", "每份合同分开计算未收和超收。数据迁移项目多收的 200 元单列，先核对付款凭证，再更新企业官网的尾款。", 0, 5, 21000, "企业官网 CX-001 收齐余款，实收改为 21,000 元", 5, "¥19,000", "¥14,000"], "club": ["活动前还有哪些筹备事项没有完成？", "核对分组排班、集合地图和号码布分装。已经耗时的任务不一定完成，只有标记完成才从待办中退出。", 1, 3, 2, "确认分组排班已完成", 7, "33.3%", "50.0%"], "leads": ["团队报了五个商机，为什么成交率是 50%？", "五个商机里只有两个结案，分别是成交和失单。先用已结案数做分母，再看还需要回访的项目。", 1, 3, 3, "把门店智能客服从初谈改为失单", 7, "50.0%", "33.3%"], "media": ["投放计划的 ROAS 降到 2.5 倍以下，先查哪两条？", "逐条核对店铺引流和节日专场。总 ROAS 用总归因成交额除以总广告费，不能用各计划的平均值代替，也不代表利润。", 1, 5, 8000, "补齐店铺引流的归因订单，成交额改为 8,000 元", 7, "2", "1"], "repair": ["维修交班时，等配件的工单算不算超时？", "未结单时要核对约定日期和已耗工时。WX-1002 已使用 52 小时，超过 48 小时的承诺。结单后它退出当前超时队列，历史耗时仍保留。", 0, 3, 3, "核对维修完成后把 WX-1002 标记为已结单", 5, "1", "0"], "learning": ["不同课程课时不一样，如何汇总教学进度？", "汇总已上课时和计划课时，避免短课和长课权重一样。知识库搭建还有两节没上，补完课后还要确认结课状态。", 2, 5, 10, "知识库搭建补完两课时，已上课时改为 10", 5, "58.3%", "62.5%"], "books": ["咨询费还没入账，工作室应该怎样看净流入？", "把待核金额单列，净流入只使用已入账收入和支出。核对咨询费到账凭证后，再修改核算状态。", 3, 3, 2, "将 3,200 元咨询服务费改为已入账", 5, "¥16,532", "¥19,732"]};
+// Fixed synthetic input only. Trial records, AI chat and private notes are never test fixtures.
+function buildProof(c){
+  const b=c.b, example=fixtures[c.piece];
+  const rows=sampleRows(b),baseline=analyze(c,rows);
+  const fallback={
+    progress:[0,3,b.states.length-1,7],daily:[0,3,b.states.length-1,7],
+    ads:[0,4,0,7],shop:[0,5,0,5],stock:[0,4,rows[0][5],5],
+    content:[0,3,0,1],service:[0,3,b.states.length-1,3],jobs:[0,4,0,7],
+    cash:[0,3,0,5],due:[0,5,rows[0][4],5],deal:[0,3,3,1],learn:[0,5,0,5],custom:[0,5,rows[0][4],5]
+  };
+  const [r,col,value,k]=example?[...example.slice(2,5),example[6]]:fallback[b.formula];
+  const updated=rows.map(row=>[...row]);
+  updated[r][col]=col===3?b.states[value]:value;
+  const outcome=analyze(c,updated);
+  const change='把「'+rows[r][0]+'」的'+b.fields[col]+'从 '+rows[r][col]+' 改为 '+updated[r][col];
+  const summary=stats=>stats.kpis[k-1]+' '+stats.kpis[k]+(c.alerts?'，提醒 '+stats.flags.length+' 条':'');
+  return {rows,updated,change,before:summary(baseline),after:summary(outcome),key:baseline.kpis[k-1],initial:String(baseline.kpis[k]),result:String(outcome.kpis[k]),r,col}
+}
+function acceptanceText(c,proof){
+  const input=[c.b.fields,...proof.rows].map(r=>r.join('\t')).join('\n');
+  return ['请核对刚刚生成的「'+(c.title||c.b.name)+'」。使用空白测试副本，不读取、修改真实记录，不联网。',
+    '用以下虚构 TSV 替换演示数据，先检查表头和日期。',input,
+    '原始结果应为'+proof.before+'。'+proof.change+'，结果应为'+proof.after+'。',
+    '检查按状态筛选能否联动图表，导出 CSV 后核对数量和金额。刷新后复查变更是否保留。',
+    '逐项写出预期和实测结果。无法操作时列出手动验证步骤，不要声称测试已通过。'].join('\n\n')
+}
+function proofControls(c){
+  const proof=buildProof(c),box=node('div','','proofBox');
+  box.append(node('b','用虚构数据验收'),node('p','先在 WorkBuddy 生成工作台，再用空白副本核对以下结果。'),
+    node('p','1. 用样表替换演示数据，预期'+proof.before+'。'),
+    node('p','2. '+proof.change+'，预期'+proof.after+'。'));
+  const data=[c.b.fields,...proof.rows].map(r=>r.join('\t')).join('\n');
+  const full=acceptanceText(c,proof);
+  const group=node('div','','actions');
+  group.append(copyControl('复制样表',data),copyControl('复制验收指令',full));
+  const file=control('下载搭建说明',()=>{
+    const blob=new Blob(['# WorkBuddy 工作台搭建说明\n\n## 生成指令\n\n',directive(c),'\n\n## 验收指令\n\n',full,'\n'],{type:'text/markdown;charset=utf-8'});
+    const link=node('a');link.href=URL.createObjectURL(blob);link.download=c.b.key+'-workbuddy.md';
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+  });
+  group.append(file);box.append(group,node('small','说明包含当前名称、配置、补充要求和虚构样表，不含试填记录。'));
+  return box
+}
+
 // Offline nearest-example matching. The corpus is public and never learns from user input.
 const intents={
   progress:'研发版本迭代需求延期任务卡住上线排期里程碑交付|项目分工谁负责多少工时哪个环节堵住了|产品发版开发测试上线验收进度',
@@ -7312,7 +7371,7 @@ function openStudio(initial,seed='',shared=null){
   let lastIdea=seed;
   question.value=seed;question.maxLength=300;question.placeholder='例如，做一个橙色电商运营台，退款率超过 8% 就提醒，加上看板。';
   question.setAttribute('aria-label','我的工作台需求');
-  const inspect=node('details','','inspect'),inspector=node('div','','inspectRow'),dataTools=node('details','','dataTools');
+  const proof=node('details','','proof'),inspect=node('details','','inspect'),inspector=node('div','','inspectRow'),dataTools=node('details','','dataTools');
   const chooser=node('div','','designSteps'),needs=node('div','','needs'),style=node('div','','styleEditor'),options=node('div','','options');
   const cards=node('div','','lookGrid'),guidance=node('div','','guidance'),summary=node('div','','designSummary');
   const sharing=node('div','','sharing'),message=node('small'),assistant=node('details','','consult');
@@ -7472,6 +7531,7 @@ function openStudio(initial,seed='',shared=null){
   function renderPreview(){
     const subset=rows.filter(r=>(!filter||r[3]===filter)&&r.join(' ').toLowerCase().includes(term.trim().toLowerCase()));
     const review=reviewRows(c,subset);
+    proof.replaceChildren(node('summary','生成后怎么验收'),proofControls(c));
     inspect.replaceChildren(node('summary',review.title),node('p',review.note));
     if(review.flags.length){
       const first=review.flags[0];
@@ -7560,7 +7620,7 @@ function openStudio(initial,seed='',shared=null){
   needs.append(...ai,carry,guidance,panel,nextButton('挑选页面风格',1),assistant,node('small','草稿与分享不含对话记录。补充到指令的文字会带入 WorkBuddy。'));
   left.append(chooser,needs,style,options,undo);
   dataTools.append(node('summary','编辑与筛选数据'),tools);syncView();
-  inspector.append(fold,inspect);preview.className='livePreview';
+  inspector.append(fold,inspect,proof);preview.className='livePreview';
   right.append(actions,tip,sharing,inspector,dataTools,form,preview,status,note);
   split.append(left,right);wrap.replaceChildren(split);settings();toolbar();renderPreview();
   if(seed)explain(result);
@@ -7628,7 +7688,10 @@ function paintGallery(){
     const title=control(p.name,()=>openPiece(p),'plain');
     const h=node('h3');h.append(title);
     head.append(label,mark);
-    foot.append(node('small',(p.author==='isbenny'?'原创':'社区')+' · @'+p.author),link,remix);
+    const study=node('a','实操案例');
+    study.href='https://isbenny.github.io/awesome-workbuddy/cases/'+p.id+'/';
+    study.setAttribute('aria-label',p.name+'实操案例');
+    foot.append(node('small',(p.author==='isbenny'?'原创':'社区')+' · @'+p.author),study,link,remix);
     card.append(preview,head,h,node('p',p.desc),foot);return card
   }));
   $('noPieces').hidden=!!list.length

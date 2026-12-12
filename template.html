@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="description" content="搜索 WorkBuddy 智能体、工作台和技能，按行业试用真实任务样例。用虚构样例一键打开 WorkBuddy，支持本地技能安装、收藏与离线试算。">
-<title>Awesome WorkBuddy · 智能体与实用资源库</title>
+<title>Awesome WorkBuddy · AI 工作台搭建师、智能体与 Skill 案例库</title>
+<link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/">
+<meta property="og:title" content="Awesome WorkBuddy · AI 工作台搭建师与中文案例库">
+<meta property="og:description" content="预览可改编的工作台，试算业务样表，在 WorkBuddy 生成并验收。">
+<meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/">
 <style>
 :root{--accent:#5442b6;--ink:#252342;--muted:#605f77;--line:#dedcec;--tint:#edeaff;--paper:#f9f8f5}
 *{box-sizing:border-box}
@@ -154,7 +159,7 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 <div class="galleryBanner">
 <h1>工作台<span>作品广场</span></h1>
 <p>挑一套喜欢的设计，换成自己的业务和风格。</p>
-<div class="actions"><button id="fromZero" class="launch" data-icon="spark">用 AI 搭建</button><button id="submitPiece" aria-expanded="false" aria-controls="pitch">投稿作品</button></div>
+<div class="actions"><button id="fromZero" class="launch" data-icon="spark">用 AI 搭建</button><a class="caseLink" href="https://isbenny.github.io/awesome-workbuddy/cases/">实操案例</a><button id="submitPiece" aria-expanded="false" aria-controls="pitch">投稿作品</button></div>
 </div>
 <div id="pitch" hidden>打开作品或从零搭建，选择「保存与分享 → 投稿到 GitHub」。补充适用场景和虚构的验收样例，确认后提交。审核通过的作品会标注作者。<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">查看投稿说明</a></div>
 <div class="spread explore"><div class="actions" id="pieceGroups"></div>
@@ -167,7 +172,7 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 <section id="refine" hidden><div class="filters" id="themes"></div><div class="filters"><select id="sector" aria-label="领域"></select><select id="mode" aria-label="使用方式"></select><select id="origin" aria-label="来源"><option value="">全部来源</option><option value="own">本库原创</option><option value="community">社区资源</option><option value="official">官方文档</option></select></div></section>
 <section id="grid" aria-label="资源列表"></section><div id="empty" hidden><span></span><button id="again">查看全部资源</button></div>
 <button id="more" hidden>查看更多</button>
-<footer class="spread"><span>由 Benny 整理 · 非腾讯官方 · 收藏仅保存在本机</span><a href="https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md">导入与卸载说明</a></footer></main>
+<footer class="spread"><a href="https://isbenny.github.io/awesome-workbuddy/cases/">工作台实操案例与样表</a><span>由 Benny 整理 · 非腾讯官方 · 收藏仅保存在本机</span><a href="https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md">导入与卸载说明</a></footer></main>
 <div id="handoff" class="handoff" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="box" aria-labelledby="title"><div class="spread dialogHead"><div><small id="label"></small><h2 id="title"></h2></div><button class="plain" id="close" aria-label="关闭" data-icon="close"></button></div><div id="detail"></div></dialog>
@@ -206,6 +211,8 @@ function launch(a,own=false){
   return go
 }
 const pieces=/*GALLERY*/[];
+const fixtures=/*CASES*/{};
+/*checks.js*/
 /*designer.js*/
 /*studio.js*/
 /*gallery.js*/

@@ -230,3 +230,24 @@ for(const [idea,scene] of [['请做像素风，退款率超过8%提醒','shop'],
   if(scene==='shop'){assert.equal(fixed.limit,8);assert.equal(fixed.look,'pixel')}
 }
 console.log('OK • explicit metrics take precedence over conflicting model classifications');
+
+const fixtures=JSON.parse(fs.readFileSync('cases.json','utf8'));
+const checks=fs.readFileSync('checks.js','utf8');
+const proofKit=vm.runInNewContext(studio.slice(0,studio.indexOf('function control('))+checks.slice(0,checks.indexOf('function proofControls('))+';({buildProof,acceptanceText})',{catalog:data,fixtures});
+for(const p of gallery){
+  const c=ai.pieceConfig(p),e=proofKit.buildProof(c),test=fixtures[p.id];
+  assert.equal(e.initial,test[7],p.id+' before');
+  assert.equal(e.result,test[8],p.id+' after');
+  assert.notEqual(e.initial,e.result);
+  assert.equal(h.parseData(c.b,e.updated.map(r=>r.join('\t')).join('\n')).length,e.rows.length);
+  assert.ok(fs.readFileSync('cases/'+p.id+'/index.html','utf8').includes(e.key+'应从'));
+  const old=c.extra;c.extra='private-test-note';
+  const acceptance=proofKit.acceptanceText(c,e);
+  assert.ok(acceptance.includes(e.after)&&!acceptance.includes(c.extra));c.extra=old;
+}
+for(const b of [...h.boardList,h.flexible]){
+  const c=h.boardConfig(b),p=proofKit.buildProof(c);
+  assert.notEqual(p.initial,p.result);
+  assert.equal(h.parseData(b,p.updated.map(r=>r.join('\t')).join('\n')).length,p.rows.length);
+}
+console.log('OK • validated 12 case pages and 13 builder acceptance scenarios');

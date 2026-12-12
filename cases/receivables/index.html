@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外包项目尾款核对台实操教程 · Awesome WorkBuddy</title>
+<meta name="description" content="合同多收 200 元，能抵掉其他项目的尾款吗？每份合同分开计算未收和超收。数据迁移项目多收的 200 元单列，先核对付款凭证，再更新企业官网的尾款。"><link rel="canonical" href="https://isbenny.github.io/awesome-workbuddy/cases/receivables/">
+<meta property="og:title" content="外包项目尾款核对台实操教程"><meta property="og:type" content="article">
+<meta property="og:url" content="https://isbenny.github.io/awesome-workbuddy/cases/receivables/"><meta property="og:image" content="https://isbenny.github.io/awesome-workbuddy/skyline.png">
+<meta property="og:description" content="合同多收 200 元，能抵掉其他项目的尾款吗？每份合同分开计算未收和超收。数据迁移项目多收的 200 元单列，先核对付款凭证，再更新企业官网的尾款。">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><a href="https://isbenny.github.io/awesome-workbuddy/"><b>W</b> Awesome WorkBuddy</a><a href="https://isbenny.github.io/awesome-workbuddy/#gallery">作品广场</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">全部案例</a></header>
+<main><section class="hero"><small>外包项目尾款核对台　/　虚构样表</small><h1>合同多收 200 元，能抵掉其他项目的尾款吗？</h1><p>每份合同分开计算未收和超收。数据迁移项目多收的 200 元单列，先核对付款凭证，再更新企业官网的尾款。</p></section>
+<section class="guide"><h2>试着改一条记录</h2><p>企业官网 CX-001 收齐余款，实收改为 21,000 元。未收应从 <b>¥19,000</b> 变为 <b>¥14,000</b>。</p>
+<div class="scroll"><table><thead><tr><th>合同号</th><th>项目</th><th>跟进状态</th><th>应收</th><th>实收</th></tr></thead><tbody><tr><td data-label="合同号" id="c0">CX-001</td><td data-label="项目" id="c1">企业官网</td><td data-label="跟进状态" id="c3">已提醒</td><td data-label="应收" id="c4">21000</td><td data-label="实收" id="c5">16000</td></tr></tbody></table></div>
+<form hidden id="demo"><div id="controls"></div><output aria-live="polite" id="out"></output></form>
+<noscript>启用 JavaScript 后可以调整数据和查看试算结果。</noscript></section>
+<section class="guide"><h2>在 WorkBuddy 中复现</h2>
+<ol><li>打开搭建师，核对预览中的指标和提醒规则，点「去 WorkBuddy 生成」并在客户端确认。</li>
+<li>回到搭建师，展开「生成后怎么验收」，复制虚构样表，用它替换生成页面里的演示记录。</li>
+<li>按上面的步骤修改一条记录，核对未收。刷新页面后再检查一次。</li></ol>
+<div class="actions"><a class="btn" href="https://isbenny.github.io/awesome-workbuddy/#piece/receivables">打开外包项目尾款核对台 ↗</a><a href="https://isbenny.github.io/awesome-workbuddy/cases/">看其他案例</a></div>
+</section></main>
+<footer>由 <a href="https://github.com/isbenny">Benny</a> 维护 · 非官方社区项目　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">贡献案例</a></footer>
+<script>const catalog=[{board:{"key": "board-receipts", "name": "合同回款工作台", "sector": "财务", "theme": 3, "formula": "due", "desc": "按合同到期日标出逾期未收款项，分别显示余额与超收。", "keywords": ["合同", "回款", "应收", "欠款", "账龄", "催款", "收款", "账期"], "fields": ["合同号", "项目", "到期日", "跟进状态", "应收", "实收"], "states": ["未联系", "已提醒", "核对中", "已确认"], "rule": "逐单余额=max(应收−实收,0)，逾期有余额或超收提醒。", "action": "核对流水与下次跟进日", "rows": [["CX-001", "企业官网", -8, 1, 21000, 16000], ["CX-002", "预约小程序", 3, 0, 26000, 18000], ["CX-003", "数据迁移", -1, 2, 9000, 9200], ["CX-004", "企业官网", -5, 3, 12000, 12000], ["CX-005", "设备管理", 5, 0, 30000, 24000]]}}],piece={"id": "receivables", "name": "外包项目尾款核对台", "group": "生意经营", "author": "isbenny", "desc": "按合同分开看应收和实收，标出逾期尾款与多收款项。", "code": "WB1/due/classic/3/side/normal/alerts/bars+ring+alerts/2", "rows": [["CX-001", "企业官网", -8, 1, 21000, 16000], ["CX-002", "预约小程序", 3, 0, 26000, 18000], ["CX-003", "数据迁移", -1, 2, 9000, 9200], ["CX-004", "企业官网", -5, 3, 12000, 12000], ["CX-005", "设备管理", 5, 0, 30000, 24000]]},fixtures={"receivables": ["合同多收 200 元，能抵掉其他项目的尾款吗？", "每份合同分开计算未收和超收。数据迁移项目多收的 200 元单列，先核对付款凭证，再更新企业官网的尾款。", 0, 5, 21000, "企业官网 CX-001 收齐余款，实收改为 21,000 元", 5, "¥19,000", "¥14,000"]};</script>
+<script src="../runtime.js"></script></body></html>
