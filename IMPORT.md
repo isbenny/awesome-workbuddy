@@ -2,16 +2,20 @@
 
 [打开技能选择器](https://isbenny.github.io/awesome-workbuddy/#import) · [下载全部分包](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip) · [查看任务样例](TASKS.md)
 
-## 把任务带进 WorkBuddy 窗口
+## 搭建工作台
+
+[工作台专区](https://isbenny.github.io/awesome-workbuddy/#boards) 里的黄色按钮只用于预填搭建指令。点击「预览与定制」调整配置，在客户端确认生成。该指令包含名称、字段、模板配置、手动补充的要求。它不会附带试填记录。详情见 [工作台搭建师](STUDIO.md)。
+
+## 把普通任务带进 WorkBuddy 窗口
 
 1. 在桌面浏览器打开 [可体验任务](https://isbenny.github.io/awesome-workbuddy/#try)。点任务标题可先看虚构输入、验收参考和完整指令。
 2. 选 **用样例体验 → 在 WorkBuddy 中体验**，或直接点列表里的黄色按钮。允许系统打开已安装的 WorkBuddy，检查新任务输入框中的指令和样例。确认内容后自行发送。
 3. 想处理自己的任务时，点 **换我的资料 → 带到 WorkBuddy**。只传预置任务要求，不传网页里的试算数据、搜索词或本地文件。到客户端后再按需提供脱敏材料。
 4. 若设备未安装客户端、打开了空窗口、指令截断或跳转被拦截，直接用旁边的复制按钮，在新任务里粘贴核对。移动端优先复制。网页无法读取客户端是否成功接收或运行。
 
-按钮参考 [实践案例与客户指南](https://www.workbuddy.cn/space/d/ZljbYQzFpALFLcPwKPlct1) 的桌面任务链接方式。使用固定的 `workbuddy://task?action=start&prompt=…`，参数只来自本库公开任务。链接内容可能进入系统历史记录，请勿把个人材料写入链接。2026-12-12 在 macOS 的 Chrome 和 WorkBuddy 5.12.3 观察到「用户访谈分析师」预填成功。该链接依赖客户端版本和浏览器设置，尚未接入开放平台的第三方签名分享服务。
+按钮参考 [实践案例与客户指南](https://www.workbuddy.cn/space/d/ZljbYQzFpALFLcPwKPlct1) 的桌面任务链接方式。使用固定的 `workbuddy://task?action=start&prompt=…`，普通任务参数来自本库公开任务，工作台搭建师另含用户配置。链接内容可能进入系统历史记录，请勿把个人材料写入链接。2026-12-12 在 macOS 的 Chrome 和 WorkBuddy 5.12.3 观察到「用户访谈分析师」预填成功。该链接依赖客户端版本和浏览器设置，尚未接入开放平台的第三方签名分享服务。
 
-**体验只预填任务。** 要长期复用，请安装 Skill。工作台技能用于搭建同款工具，离线试算可以在网页直接完成。连接器演练只使用虚构材料，账号授权和专家创建需在客户端完成。
+**体验只预填任务。** 要长期复用，请安装 Skill。小工具技能用于搭建同款工具，离线试算可以在网页直接完成。连接器演练只使用虚构材料，账号授权和专家创建需在客户端完成。
 
 ## 想在哪里使用角色？
 

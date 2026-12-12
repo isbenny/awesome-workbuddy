@@ -67,7 +67,7 @@ for(const [op,expected,exception] of [
 }
 const functions=js.slice(js.indexOf('function demoText'),js.indexOf('function launch('));
 const {taskURL,demoText,sourceKind}=vm.runInNewContext(functions+';({taskURL,demoText,sourceKind})');
-const demos=data.filter(a=>a.prompt);
+const demos=data.filter(a=>a.prompt&&!a.board);
 for(const a of demos){
   assert.ok(a.sample && a.check);
   for(const own of [true,false]){
@@ -92,3 +92,53 @@ for(const ids of Object.values(kits)){
   for(const id of ids)assert.ok(items.some(a=>a.id===id),id);
 }
 console.log('OK • 6 new tools,',demos.length*2,'desktop links,',Object.keys(kits).length,'starter kits');
+
+const studio=fs.readFileSync('studio.js','utf8');
+assert.ok(js.includes(studio));
+const h=vm.runInNewContext(studio.slice(0,studio.indexOf('function control('))+
+  ';({boardList,flexible,boardConfig,parseData,dayKey,boardURL,matchIdea,sampleRows,analyze,directive,exportData})',{catalog:data});
+assert.equal(h.boardList.length,12);
+assert.ok(data.filter(a=>a.kind==='工作台').every(a=>a.board&&!a.link&&!a.calc));
+for(const b of [...h.boardList,h.flexible]){
+  const cfg=h.boardConfig(b);
+  const rows=h.sampleRows(b);
+  const tsv=[b.fields,...rows].map(r=>r.join('\t')).join('\n');
+  assert.equal(JSON.stringify(h.parseData(b,tsv)),JSON.stringify(rows));
+  const stats=h.analyze(cfg,rows);
+  assert.equal(stats.kpis.length,8);
+  assert.equal(stats.counts.reduce((n,v)=>n+v,0),rows.length);
+  assert.ok(!/NaN|Infinity/.test(JSON.stringify(h.analyze(cfg,[]))));
+  const href=h.boardURL(cfg),u=new URL(href);
+  assert.ok(href.length<=2048,b.name);
+  assert.equal(u.protocol,'workbuddy:');
+  assert.equal(u.hostname,'task');
+  assert.equal(u.searchParams.get('action'),'start');
+  assert.equal(u.searchParams.get('prompt'),h.directive(cfg));
+  assert.ok(b.fields.every(f=>h.directive(cfg).includes(f)));
+  assert.ok(!href.includes(encodeURIComponent(rows[0][0])));
+  assert.throws(()=>h.parseData(b,tsv+'\nbroken'));
+  assert.throws(()=>h.parseData(b,tsv.replace(rows[0][2],'2026-02-30')));
+}
+const example=h.matchIdea('给电商团队做橙色退款看板，退款率超过 8% 提醒，不要排行').c;
+assert.equal(example.b.formula,'shop');assert.equal(example.limit,8);assert.equal(example.theme,1);
+assert.ok(!example.bars&&example.kanban);
+assert.ok(h.directive(example).includes('8%'));
+const pair=h.parseData(example.b,'A\t直播\t2026-12-12\t待复盘\t1000\t90\nB\t商城\t2026-12-12\t已复盘\t2000\t30');
+assert.equal(h.analyze(example,pair).kpis[7],'4.0%');
+assert.equal(h.analyze(example,pair).flags.length,1);
+pair[0][5]=60;
+assert.equal(h.analyze(example,pair).flags.length,0);
+assert.equal(h.analyze(example,pair).kpis[5],'¥2,910');
+assert.ok(h.exportData(example.b,[['=2+2']]).includes("'=2+2"));
+const expected={stock:[5,'46'],cash:[5,'¥24,271'],due:[7,'¥200'],ads:[5,'2.51×'],deal:[7,'50.0%'],content:[7,'5.8%'],service:[5,2],jobs:[7,'66.7%'],learn:[5,'62.0%'],daily:[7,'33.3%'],progress:[7,'33.3%']};
+for(const [key,[index,value]] of Object.entries(expected)){
+  const b=h.boardList.find(o=>o.formula===key);
+  assert.equal(h.analyze(h.boardConfig(b),h.sampleRows(b)).kpis[index],value,key)
+}
+const free=h.matchIdea('做一个「志愿服务」看板，按社区分组').c;
+assert.equal(free.title,'志愿服务');assert.equal(free.b.fields[1],'社区');
+assert.ok(h.directive(free).includes('社区'));
+assert.equal(h.flexible.fields[1],'负责人');
+const sprites=vm.runInNewContext(js.slice(js.indexOf('const sprites='),js.indexOf('function icon('))+';sprites');
+for(const row of Object.values(sprites))assert.match(row,/^[a-f0-9]{3}( [a-f0-9]{3}){11}$/);
+console.log('OK • workbench previews, editable thresholds, business metrics, TSV, CSV, protocol URLs and',Object.keys(sprites).length,'pixel sprites');

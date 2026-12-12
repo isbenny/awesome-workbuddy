@@ -8,13 +8,19 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**240 个条目**　·　117 个体验任务　·　111 份可导入 Skill（含 50 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+**260 个条目**　·　137 个体验任务　·　119 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
-[工作台 32](#boards)　·　[解决方案 57](#solutions)　·　[智能体 60](#agents)　·　[Skill 48](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 17](#guide)
+[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 48](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 19](#guide)
+
+## 工作台搭建师
+
+[**说出需求，预览效果 →**](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[浏览工作台](https://isbenny.github.io/awesome-workbuddy/#boards)　·　[设计依据和数据口径](STUDIO.md)
+
+试着输入「给运营做一个橙色的电商退款看板，退款率超过 8% 提醒」。检查匹配的字段、指标和提醒条件，调整配色和模块，用虚构数据试算，再点 **去 WorkBuddy 生成**。页面只预填生成指令，需在客户端确认发送。原先的 18 个计算器移到 [小工具](https://isbenny.github.io/awesome-workbuddy/#tools)，外部案例保留在解决方案与入门栏目。
 
 ## 先试一遍
 
@@ -79,7 +85,28 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 
 <a id="boards"></a>
 
-## 工作台 · 32
+## 工作台 · 12
+
+| 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
+| --- | --- | --- | --- |
+| <a id="board-project"></a>[**项目管理工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-project) | 办公 | 预览与生成 | 按负责人看交付进度，定位延期和阻塞的里程碑。 |
+| <a id="board-shop"></a>[**电商运营工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-shop) | 电商 | 预览与生成 | 按渠道核算净成交与退款率，找出高退款商品。 |
+| <a id="board-daily"></a>[**个人日程工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-daily) | 个人效率 | 预览与生成 | 整理今天的任务、优先级和时间预算，标出超时事项。 |
+| <a id="board-finance"></a>[**财务收支工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-finance) | 财务 | 预览与生成 | 区分已入账和待核流水，按项目查看净流入和待核金额。 |
+| <a id="board-crm"></a>[**客户跟进工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-crm) | 销售 | 预览与生成 | 跟踪销售商机、预计金额和下次联系，优先处理逾期线索。 |
+| <a id="board-stock"></a>[**库存补货工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-stock) | 仓储 | 预览与生成 | 分仓识别低库存，逐项计算补货缺口，避免跨仓抵消。 |
+| <a id="board-content"></a>[**内容排期工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-content) | 运营 | 预览与生成 | 集中管理选题、脚本和发布时间，比较各平台互动率。 |
+| <a id="board-service"></a>[**售后工单工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-service) | 售后 | 预览与生成 | 按渠道核对响应时限，圈出超时和待处理的维修单。 |
+| <a id="board-jobs"></a>[**求职投递工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-jobs) | 求职 | 预览与生成 | 跟踪投递、面试轮次和回访日，按渠道复盘求职进度。 |
+| <a id="board-receipts"></a>[**合同回款工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-receipts) | 财务 | 预览与生成 | 按合同到期日标出逾期未收款项，分别显示余额与超收。 |
+| <a id="board-media"></a>[**广告投放工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-media) | 电商 | 预览与生成 | 核对渠道花费与归因成交额，按整体投入计算 ROAS。 |
+| <a id="board-courses"></a>[**教学进度工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-courses) | 教育 | 预览与生成 | 分班查看课程完成度和剩余课时，定位已到期未结课班级。 |
+
+[返回任务入口](#今天要办什么)
+
+<a id="tools"></a>
+
+## 小工具 · 18
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -101,26 +128,12 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 | <a id="print-sheets"></a>[**印刷拼版用纸量**](TASKS.md#print-sheets) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#print-sheets) | 设计 | 离线试用 | 按份数和每张拼数估算用纸与空位，不含损耗。 |
 | <a id="battery-time"></a>[**拍摄存储时长**](TASKS.md#battery-time) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#battery-time) | 视频 | 离线试用 | 按可用容量和视频码率，估算可录制的完整分钟数。 |
 | <a id="class-attend"></a>[**课程出勤核对**](TASKS.md#class-attend) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#class-attend) | 培训 | 离线试用 | 按应到和实到人数核算缺席人数与出勤率。 |
-| <a id="r52"></a>[**店铺经营数据台**](https://developer.cloud.tencent.com/article/2738641) | 电商 | 社区案例 | 对照广告产出和利润口径，避免把成交当利润。 |
-| <a id="r53"></a>[**财税人员工作台**](https://developer.cloud.tencent.com/article/2731651) | 财务 | 社区案例 | 项目跟进、节点提醒和复盘，原作者在文内提供体验链接。 |
-| <a id="r54"></a>[**数学教师工作台**](https://developer.cloud.tencent.com/article/2738637) | 教育 | 社区案例 | 看成绩、作业和试卷分析如何在一个本地页面组织。 |
-| <a id="r55"></a>[**招聘流程与金数据**](https://developer.cloud.tencent.com/article/2731002) | 人事 | 社区案例 | 参考招聘表单与工作台的衔接方式，先用虚构人员测试。 |
-| <a id="r56"></a>[**个人工作管理系统**](https://developer.cloud.tencent.com/article/2729196) | 办公 | 社区案例 | 从个人任务开始，整理日常管理需求。 |
-| <a id="r57"></a>[**个人目标打卡**](https://developer.cloud.tencent.com/article/2720607) | 办公 | 社区案例 | 参考模板选取、需求描述和移动端布局。 |
-| <a id="r108"></a>[**灵感广场做同款**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Ispiration) | 使用入门 | 官方指南 | 搜索公开案例、收藏并在客户端发起复用。 |
-| <a id="r113"></a>[**分享 HTML 和 CSV 轻应用**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library/Lightweight-Publish) | 独立开发 | 官方指南 | 将本地页面发布成可分享的工作台，先换用演示数据。 |
-| <a id="r139"></a>[**六级备考网页**](https://developer.cloud.tencent.com/article/2739224) | 英语 | 社区案例 | 把零散复习时间放进自己的学习工具。 |
-| <a id="r141"></a>[**校园体测数据台**](https://developer.cloud.tencent.com/article/2749532) | 教育 | 社区案例 | 参考离线单页和测试思路，仅使用模拟记录。 |
-| <a id="r149"></a>[**多门店评价汇总**](https://developer.cloud.tencent.com/article/2754999) | 餐饮 | 社区案例 | 参考门店评价如何分类，使用获授权的评价数据。 |
-| <a id="r158"></a>[**房产数据看板**](https://developer.cloud.tencent.com/article/2674977) | 房产 | 社区案例 | 参考从需求到看板的搭建步骤。 |
-| <a id="r170"></a>[**小团队自建财务系统复盘**](https://developer.cloud.tencent.com/article/2730744) | 自由职业 | 社区案例 | 从作者经历了解自建工具时常见的数据问题。 |
-| <a id="r171"></a>[**教师个人信息管理**](https://developer.cloud.tencent.com/article/2755970) | 教育 | 社区案例 | 参考如何设计个人信息管家，使用虚构材料。 |
 
 [返回任务入口](#今天要办什么)
 
 <a id="solutions"></a>
 
-## 解决方案 · 57
+## 解决方案 · 69
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -143,6 +156,12 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 | <a id="r39"></a>[**表格数据可视化**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Three) | 财务 | 官方指南 | 给表格选合适的图表并检查统计口径。 |
 | <a id="r40"></a>[**自媒体运营实操**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Four) | 运营 | 官方指南 | 拆解内容制作流程，发布前人工审核。 |
 | <a id="r41"></a>[**每日简报**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Five) | 运营 | 官方指南 | 从主题、来源到定时简报，先用预览验证。 |
+| <a id="r52"></a>[**店铺经营数据台**](https://developer.cloud.tencent.com/article/2738641) | 电商 | 社区案例 | 对照广告产出和利润口径，避免把成交当利润。 |
+| <a id="r53"></a>[**财税人员工作台**](https://developer.cloud.tencent.com/article/2731651) | 财务 | 社区案例 | 项目跟进、节点提醒和复盘，原作者在文内提供体验链接。 |
+| <a id="r54"></a>[**数学教师工作台**](https://developer.cloud.tencent.com/article/2738637) | 教育 | 社区案例 | 看成绩、作业和试卷分析如何在一个本地页面组织。 |
+| <a id="r55"></a>[**招聘流程与金数据**](https://developer.cloud.tencent.com/article/2731002) | 人事 | 社区案例 | 参考招聘表单与工作台的衔接方式，先用虚构人员测试。 |
+| <a id="r56"></a>[**个人工作管理系统**](https://developer.cloud.tencent.com/article/2729196) | 办公 | 社区案例 | 从个人任务开始，整理日常管理需求。 |
+| <a id="r57"></a>[**个人目标打卡**](https://developer.cloud.tencent.com/article/2720607) | 办公 | 社区案例 | 参考模板选取、需求描述和移动端布局。 |
 | <a id="r59"></a>[**销售周报**](https://developer.cloud.tencent.com/article/2752377) | 销售 | 社区案例 | 将零散订单记录整理为周报。 |
 | <a id="r60"></a>[**跨境电商月度对账**](https://developer.cloud.tencent.com/article/2743270) | 电商 | 社区案例 | 按订单定位多渠道成本差异。 |
 | <a id="r61"></a>[**摩托车制造协同**](https://developer.cloud.tencent.com/article/2770068) | 制造 | 社区案例 | 了解制造企业怎样拆分跨环节的工作。 |
@@ -160,17 +179,21 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 | <a id="r130"></a>[**在外继续电脑上的任务**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Six) | 个人效率 | 官方指南 | 学习手机端延续桌面任务的流程。 |
 | <a id="r137"></a>[**家庭旅行攻略**](https://developer.cloud.tencent.com/article/2725753) | 旅行 | 社区案例 | 把出行偏好整理成按天安排，出发前自行核实营业时间。 |
 | <a id="r138"></a>[**摩旅路书整理**](https://developer.cloud.tencent.com/article/2715312) | 旅行 | 社区案例 | 参考如何将分散需求组织成路书草稿。 |
+| <a id="r139"></a>[**六级备考网页**](https://developer.cloud.tencent.com/article/2739224) | 英语 | 社区案例 | 把零散复习时间放进自己的学习工具。 |
 | <a id="r140"></a>[**运动记录整理**](https://developer.cloud.tencent.com/article/2725201) | 运动 | 社区案例 | 了解个人运动数据导出的过程，代码与账号权限需自行核查。 |
+| <a id="r141"></a>[**校园体测数据台**](https://developer.cloud.tencent.com/article/2749532) | 教育 | 社区案例 | 参考离线单页和测试思路，仅使用模拟记录。 |
 | <a id="r143"></a>[**从备课到家校沟通**](https://developer.cloud.tencent.com/article/2765743) | 教育 | 社区案例 | 参考教案、课堂材料与沟通稿的衔接。 |
 | <a id="r144"></a>[**文献调研流程**](https://developer.cloud.tencent.com/article/2703110) | 科研 | 社区案例 | 从检索到论文草稿，引用逐条回原文复查。 |
 | <a id="r146"></a>[**文章变手绘讲解视频**](https://developer.cloud.tencent.com/article/2802884) | 视频 | 社区案例 | 从有权使用的文章拆出白板画面与旁白。 |
 | <a id="r147"></a>[**口播稿整理成剪映字幕**](https://developer.cloud.tencent.com/article/2726999) | 视频 | 社区案例 | 跟着示例制作 SRT，核对时间轴。 |
 | <a id="r148"></a>[**原创歌曲到竖屏 MV**](https://developer.cloud.tencent.com/article/2719497) | 音乐 | 社区案例 | 了解 Suno 与视频制作的衔接和外部服务依赖。 |
+| <a id="r149"></a>[**多门店评价汇总**](https://developer.cloud.tencent.com/article/2754999) | 餐饮 | 社区案例 | 参考门店评价如何分类，使用获授权的评价数据。 |
 | <a id="r150"></a>[**餐饮门店入门**](https://developer.cloud.tencent.com/article/2703656) | 餐饮 | 社区案例 | 从门店岗位日常工作中寻找自动化切入点。 |
 | <a id="r152"></a>[**小说写作中的留白**](https://developer.cloud.tencent.com/article/2750801) | 写作 | 社区案例 | 明确哪些情节信息暂时不应写出。 |
 | <a id="r153"></a>[**聚会老照片整理**](https://developer.cloud.tencent.com/article/2741811) | 摄影 | 社区案例 | 从多个文件夹筛选回忆素材，先用副本。 |
 | <a id="r154"></a>[**照片批量处理流程**](https://developer.cloud.tencent.com/article/2751986) | 摄影 | 社区案例 | 压缩、方向校正、去重与归档，保留原片。 |
 | <a id="r157"></a>[**多语种调研与报表**](https://developer.cloud.tencent.com/article/2736537) | 外贸 | 社区案例 | 比较多语言资料并组织调研结果。 |
+| <a id="r158"></a>[**房产数据看板**](https://developer.cloud.tencent.com/article/2674977) | 房产 | 社区案例 | 参考从需求到看板的搭建步骤。 |
 | <a id="r159"></a>[**经纪人数据整理**](https://developer.cloud.tencent.com/article/2751109) | 房产 | 社区案例 | 拆分三类反复发生的数据任务。 |
 | <a id="r160"></a>[**Obsidian 双链实操**](https://developer.cloud.tencent.com/article/2703147) | 知识管理 | 社区案例 | 把本地笔记与任务关联。 |
 | <a id="r161"></a>[**三层笔记架构**](https://developer.cloud.tencent.com/article/2762769) | 知识管理 | 社区案例 | 从未归类笔记到可维护的主题目录。 |
@@ -181,12 +204,14 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 | <a id="r166"></a>[**法律资料整理案例**](https://developer.cloud.tencent.com/article/2713479) | 法务 | 社区案例 | 了解检索和文书草稿流程，结论由专业人员核实。 |
 | <a id="r167"></a>[**小团队案件协作**](https://developer.cloud.tencent.com/article/2688031) | 法务 | 社区案例 | 按项目管理文件、进度和协作权限。 |
 | <a id="r168"></a>[**个人自媒体工作流**](https://developer.cloud.tencent.com/article/2710544) | 运营 | 社区案例 | 把选题、撰稿、复盘串起来。 |
+| <a id="r170"></a>[**小团队自建财务系统复盘**](https://developer.cloud.tencent.com/article/2730744) | 自由职业 | 社区案例 | 从作者经历了解自建工具时常见的数据问题。 |
+| <a id="r171"></a>[**教师个人信息管理**](https://developer.cloud.tencent.com/article/2755970) | 教育 | 社区案例 | 参考如何设计个人信息管家，使用虚构材料。 |
 
 [返回任务入口](#今天要办什么)
 
 <a id="agents"></a>
 
-## 智能体 · 60
+## 智能体 · 68
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -240,6 +265,14 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 | <a id="agent-cost"></a>[**Agent 用量复盘员**](TASKS.md#agent-cost) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#agent-cost) | 研发 | 角色技能 | 按任务统计调用次数、重试消耗和成功成本，保留失败开销。 |
 | <a id="museum-guide"></a>[**展览讲解编排师**](TASKS.md#museum-guide) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#museum-guide) | 文旅 | 角色技能 | 把展签变成限时讲解路线，标出转场和未证实的故事。 |
 | <a id="repair-queue"></a>[**维修预约排程员**](TASKS.md#repair-queue) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#repair-queue) | 汽修 | 角色技能 | 对照工位和到店窗口排出预约草案，提前识别时间冲突。 |
+| <a id="board-architect"></a>[**工作台搭建师**](TASKS.md#board-architect) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#board-architect) | 研发 | 角色技能 | 把一句需求整理成字段、指标、界面和可执行的搭建指令。 |
+| <a id="board-review"></a>[**工作台验收员**](TASKS.md#board-review) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#board-review) | 研发 | 角色技能 | 按业务规则设计测试数据和预期值，找出只有展示的按钮。 |
+| <a id="metric-spec"></a>[**经营指标设计师**](TASKS.md#metric-spec) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#metric-spec) | 办公 | 角色技能 | 把模糊的经营目标拆成能复算的指标卡和异常提示。 |
+| <a id="erp-map"></a>[**进销存字段映射师**](TASKS.md#erp-map) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#erp-map) | 仓储 | 角色技能 | 把多张仓库表对齐为统一的商品、仓库和数量字段。 |
+| <a id="shop-profit"></a>[**电商毛利复盘师**](TASKS.md#shop-profit) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#shop-profit) | 电商 | 角色技能 | 从实付、退款、货品成本和投放拆解每个渠道的贡献。 |
+| <a id="crm-today"></a>[**销售晨会助手**](TASKS.md#crm-today) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#crm-today) | 销售 | 角色技能 | 从联系记录排出今日跟进清单，写好每条跟进的理由。 |
+| <a id="project-block"></a>[**项目阻塞排查员**](TASKS.md#project-block) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#project-block) | 办公 | 角色技能 | 核对前置任务、并行条件与交付日，定位最早延误点。 |
+| <a id="cash-match"></a>[**收款流水核对员**](TASKS.md#cash-match) · [体验角色](https://isbenny.github.io/awesome-workbuddy/#cash-match) | 财务 | 角色技能 | 按单号和金额拆分多笔回款，找出未匹配与重复流水。 |
 | <a id="r28"></a>[**专家配置与示例包**](https://open.workbuddy.cn/docs/expert) | 研发 | 官方指南 | 从页面末尾取设计专家模板，对照配置文件和角色定义。 |
 | <a id="r29"></a>[**专家团分工与示例包**](https://open.workbuddy.cn/docs/expert-team) | 研发 | 官方指南 | 查看多角色分工、协作依赖和官方模板文件。 |
 | <a id="r33"></a>[**评测工具**](https://open.workbuddy.cn/docs/evaluation) | 研发 | 官方指南 | 开发者验证智能体输出时的评测入口。 |
@@ -360,7 +393,7 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 
 <a id="guide"></a>
 
-## 入门 · 17
+## 入门 · 19
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -370,8 +403,10 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 | <a id="r98"></a>[**统信 UOS 安装**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Installation-UOS-Guide) | 使用入门 | 官方指南 | 先对照芯片架构选择安装包。 |
 | <a id="r99"></a>[**银河麒麟安装**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Installation-Kylin-Guide) | 使用入门 | 官方指南 | 了解桌面系统版本与安装步骤。 |
 | <a id="r100"></a>[**云电脑和本机怎么选**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Cloud-Computer) | 使用入门 | 官方指南 | 比较运行位置和跨设备访问条件。 |
+| <a id="r108"></a>[**灵感广场做同款**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Ispiration) | 使用入门 | 官方指南 | 搜索公开案例、收藏并在客户端发起复用。 |
 | <a id="r110"></a>[**资料库起步**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library) | 知识管理 | 官方指南 | 把文件放进可供任务引用的资料库。 |
 | <a id="r111"></a>[**整理资料与可见范围**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library/Content-Management) | 知识管理 | 官方指南 | 分清个人和团队的文件空间。 |
+| <a id="r113"></a>[**分享 HTML 和 CSV 轻应用**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library/Lightweight-Publish) | 独立开发 | 官方指南 | 将本地页面发布成可分享的工作台，先换用演示数据。 |
 | <a id="r123"></a>[**定时任务设置**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Automation-Guide) | 个人效率 | 官方指南 | 先预览一次再选择重复周期。 |
 | <a id="r125"></a>[**个性化设置**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Setting) | 使用入门 | 官方指南 | 查找语言、界面与账号配置。 |
 | <a id="r126"></a>[**任务权限与文件范围**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Permission-Modes) | 使用入门 | 官方指南 | 在处理资料前核对工作区和访问权限。 |

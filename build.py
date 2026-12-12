@@ -9,8 +9,15 @@ root=Path(__file__).resolve().parent
 data=json.loads((root/'catalog.json').read_text())
 repo='https://github.com/isbenny/awesome-workbuddy'
 base=repo+'/raw/refs/heads/main/'
-kinds=['工作台','解决方案','智能体','Skill','连接器','应用','入门']
-types=['boards','solutions','agents','skills','connectors','apps','guide']
+kinds=['工作台','小工具','解决方案','智能体','Skill','连接器','应用','入门']
+types=['boards','tools','solutions','agents','skills','connectors','apps','guide']
+for board in json.loads((root/'boards.json').read_text()):
+    assert len(board['fields'])==6 and all(len(row)==6 for row in board['rows'])
+    data.append(dict(kind='工作台',key=board['key'],name=board['name'],sector=board['sector'],
+        mode='预览与生成',desc=board['desc'],board=board,link='',
+        prompt='生成可离线运行的'+board['name']+'，包含'+ '、'.join(board['fields'])+'。'+board['rule'],
+        sample=' '.join(board['rows'][0][:2])+'，'+board['fields'][4]+'和'+board['fields'][5]+'分别为'+'、'.join(board['rows'][0][4:])+'。',
+        check='修改记录后，指标、图表和提醒应同步更新。'))
 counts=Counter(a['kind'] for a in data)
 assert set(counts)==set(kinds) and len({a['name'] for a in data})==len(data)
 def save(name,s):
@@ -43,7 +50,7 @@ for i,a in enumerate(data,1):
     assert not a['link'] or a['link'].startswith('https://')
     assert a['prompt'] or a['link']
     a['id']=a.get('key') or a.get('calc') or a.get('slug') or f'r{i:02}'
-    if a['prompt'] and not a['link']:
+    if a['prompt'] and not a['link'] and not a.get('board'):
         assert a['check'] and a['sample']
         make_skill(a)
     a['tags']=[g for g,v in groups.items() if a['sector'] in v]
@@ -61,7 +68,10 @@ sources['LICENSE']=(root/'LICENSE').read_bytes()
 (root/'expert-sources.zip').write_bytes(experts.packed(sources))
 scene=landscape()
 (root/'skyline.png').write_bytes(png(scene.crop((230,0,540,112)).resize((930,336),0)))
-save('index.html',(root/'template.html').read_text().replace('ARTWORK_URI',uri(png(scene))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
+page=(root/'template.html').read_text()
+for file in ('pixels.js','studio.js','studio.css'):
+    page=page.replace('/*'+file+'*/',(root/file).read_text())
+save('index.html',page.replace('ARTWORK_URI',uri(png(scene))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
 with zipfile.ZipFile(root/'offline.zip','w') as z:
     for file in ['index.html','LICENSE']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
@@ -83,6 +93,12 @@ Community-built WorkBuddy tasks with sample inputs, expected results and offline
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 {nav}
+
+## 工作台搭建师
+
+[**说出需求，预览效果 →**](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[浏览工作台](https://isbenny.github.io/awesome-workbuddy/#boards)　·　[设计依据和数据口径](STUDIO.md)
+
+试着输入「给运营做一个橙色的电商退款看板，退款率超过 8% 提醒」。检查匹配的字段、指标和提醒条件，调整配色和模块，用虚构数据试算，再点 **去 WorkBuddy 生成**。页面只预填生成指令，需在客户端确认发送。原先的 18 个计算器移到 [小工具](https://isbenny.github.io/awesome-workbuddy/#tools)，外部案例保留在解决方案与入门栏目。
 
 ## 先试一遍
 
@@ -158,13 +174,14 @@ for kind,tag in zip(kinds,types):
         url=a['link']
         title=a['name']
         act=f'[**{title}**]('+('TASKS.md#'+idx if a['prompt'] else url)+')'
-        if a.get('expert'):act+=f' · [体验角色](https://isbenny.github.io/awesome-workbuddy/#{idx})'
+        if a.get('board'):act=f'[**{title} · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#{idx})'
+        elif a.get('expert'):act+=f' · [体验角色](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         elif a['prompt'] and 'calc' not in a:act+=f' · [体验](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         if 'slug' in a:act+=f' · [ZIP]({url}) · [源码]({idx}.md)'
         elif 'calc' in a:act+=f' · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         elif a['prompt'] and url:act+=f' · [配置]({url})'
         readme+=f"""| <a id="{idx}"></a>{act} | {a['sector']} | {a['mode']} | {a['desc']} |\n"""
-        if a['prompt']:
+        if a['prompt'] and not a.get('board'):
             link=f' · [打开体验](https://isbenny.github.io/awesome-workbuddy/#{idx})'+(f' · [配置或下载]({url})' if url else '')
             detail+=f"""
 <a id="{idx}"></a>
