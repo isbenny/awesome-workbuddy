@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>WorkBuddy 企业实用资源库 · Benny</title>
+<meta name="referrer" content="no-referrer"><title>WorkBuddy 全场景实用资源库 · Benny</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"PingFang SC",sans-serif;color:#152e30;background:#f5f7f5}
 main,header{max-width:1190px;margin:auto;padding:0 28px}header,nav,.spread{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
@@ -29,6 +29,16 @@ table{width:100%;text-align:left;border-collapse:collapse;margin:12px 0;font-siz
 th,td{padding:7px;border-bottom:1px solid #dfe5e3;overflow-wrap:anywhere}tr.warn{color:#984305;background:#fff7ed}
 .btn{display:inline-block;text-decoration:none}#status{color:#00624a}
 @media(max-width:700px){main,header{padding-inline:14px}.hero{padding:24px 18px}.hero svg{opacity:.13}nav button{padding:6px 10px}dialog{padding:16px}header b{font-size:16px}.card{padding:16px}nav{gap:2px}.hero p{font-size:14px}}
+#themes{margin:18px 0 10px}#themes button{border-radius:30px;padding:6px 15px}
+#import{background:#c5f38d;color:#103d37;font-weight:700;border:none;padding:14px 20px;font-size:16px}
+#q{max-width:min(490px,60%)}nav{margin:10px 0 14px;border-bottom:1px solid #d7e1db;padding-bottom:10px}
+.card .spread{width:100%;gap:6px}.badge{color:#126045;background:#e5f6ea;border-radius:6px;padding:1px 7px;font-size:12px}
+.pick{max-height:32vh;overflow:auto;margin:14px 0;border-block:1px solid #d7e1db}.pickrow{padding:8px 0;border-bottom:1px solid #e4ebe7}
+.pickrow label{cursor:pointer;display:block}.pickrow input{width:auto;accent-color:#07634f}summary{cursor:pointer;color:#07634f;font-size:14px}
+.installer{background:#f2f7f4;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px}.installer p{margin:0 0 10px}
+.result{white-space:pre-wrap;overflow-wrap:anywhere}.result:not(:empty){margin-top:12px}
+button:disabled{cursor:default;opacity:.55}#detail input[type=search]{margin-bottom:10px}
+@media(max-width:850px){#q{max-width:100%}#import{margin-top:10px;font-size:14px;padding:9px 15px}.hero svg{opacity:.12}#themes button{font-size:13px;padding:5px 9px}select{max-width:100%}.installer a{display:inline-block}}
 </style>
 <header><b>Awesome WorkBuddy</b><div><a href="https://github.com/isbenny/awesome-workbuddy">GitHub ↗</a>　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">推荐资源</a></div></header>
 <main><section class="hero">
@@ -37,38 +47,58 @@ th,td{padding:7px;border-bottom:1px solid #dfe5e3;overflow-wrap:anywhere}tr.warn
 <use href="#layer" y="75" opacity=".4"/><use href="#layer" y="43" opacity=".7"/><use href="#layer" y="11"/><path d="m148 140 62-30 61 30-62 30Z" fill="#c5f38d"/><path d="m210 110 64-31 61 30-64 31Z" fill="#4abd85"/>
 </svg>
 <small id="edition"></small><h1>今天要解决什么问题？</h1>
-<p>按行业找工作台，带着样例试一遍，再交给 WorkBuddy 改造。</p>
-<input placeholder="搜索任务、行业或工具，如 报价、工单、MCP" aria-label="搜索资源" type="search" id="q"></section>
+<p>学习、生活、创作和工作。先试一遍，再把常用任务带进 WorkBuddy。</p>
+<input placeholder="搜索任务，如 配速、简历、视频、报价、MCP" aria-label="搜索资源" type="search" id="q"> <button id="import">导入技能</button></section>
+<div class="filters" id="themes" aria-label="按兴趣和岗位查找"></div>
 <nav id="nav" aria-label="资源分类"></nav>
-<div class="spread"><div class="filters"><select id="sector" aria-label="行业"></select><select id="mode" aria-label="使用方式"></select><button id="clear">重置</button></div><small id="total" aria-live="polite"></small></div>
+<div class="spread"><div class="filters"><select id="sector" aria-label="领域"></select><select id="mode" aria-label="使用方式"></select><button id="only">仅看可导入</button><button id="clear">重置</button></div><small id="total" aria-live="polite"></small></div>
 <section id="grid"></section><footer>由 Benny 整理 · 非腾讯官方 · 2026.12.12　｜　试算仅在当前页面进行，关闭即清除。外链与下载需要联网，请用虚构资料验证权限。</footer></main>
 <dialog id="box" aria-labelledby="title"><div class="spread"><small id="label"></small><button id="close">关闭 ×</button></div><h2 id="title"></h2><div id="detail"></div></dialog>
 <script>
 const catalog=/*CATALOG*/[];
 const $=id=>document.getElementById(id);
 const node=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
-let kind='全部';
+const themes={study:'学习求职',life:'生活兴趣',create:'内容创作',office:'职场办公',business:'行业经营',dev:'开发入门'};
+const ids=['pace','resume-fit','shot-list','trip','word-dialogue','reading','price','kitchen','mock-interview','paper-map','clips','run-splits','quiz','travel-window','stock','menu-gap','story-ledger','garden-log'];
+const rank=a=>ids.includes(a.id)?ids.indexOf(a.id):a.pack?100:200;
+const ordered=[...catalog].sort((a,b)=>rank(a)-rank(b));
+let kind='全部',theme='',onlyPack=false;
+const packs=ordered.filter(a=>a.pack);
 $('edition').textContent='WORKBUDDY   /   '+catalog.length+' RESOURCES';
-for (const [key,t] of [['sector','全部行业与岗位'],['mode','全部使用方式']]){
-  $(key).add(new Option(t,''));
-  for(const x of new Set(catalog.map(a=>a[key])))$(key).add(new Option(x,x));
-  $(key).onchange=render;
+$('import').textContent='导入技能 · '+packs.length;
+const setHash=h=>{if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))};
+function reset(){
+  kind='全部';theme='';onlyPack=false;$('q').value=$('sector').value=$('mode').value='';
 }
-for(const x of ['全部','工作台','解决方案','智能体','Skill','连接器','应用']){
+for (const [key,t] of [['sector','全部领域'],['mode','全部使用方式']]){
+  $(key).add(new Option(t,''));
+  for(const x of [...new Set(catalog.map(a=>a[key]))].sort((a,b)=>a.localeCompare(b,'zh-CN')))$(key).add(new Option(x,x));
+  $(key).onchange=()=>{if(key==='sector')theme='';render()};
+}
+for(const [key,title] of Object.entries(themes)){
+  const b=node('button',title);b.dataset.key=key;b.onclick=()=>{const prev=theme;reset();theme=prev===key?'':key;setHash(theme);render()};$('themes').append(b)
+}
+for(const x of ['全部','工作台','解决方案','智能体','Skill','连接器','应用','入门']){
   const b=node('button',x);b.onclick=()=>{kind=x;render()};$('nav').append(b)
 }
 $('q').oninput=render;
-$('clear').onclick=()=>{kind='全部';$('q').value=$('sector').value=$('mode').value='';render()};
+$('clear').onclick=()=>{reset();setHash('');render()};
+$('only').onclick=()=>{onlyPack=!onlyPack;render()};
 $('close').onclick=()=>$('box').close();
 function render(){
-  for(const b of $('nav').children){let on=b.textContent===kind;b.className=on?'selected':'';b.setAttribute('aria-pressed',on)}
+  for(const b of [...$('nav').children,...$('themes').children,$('only')]){
+    const on=b.id==='only'?onlyPack:b.dataset.key?b.dataset.key===theme:b.textContent===kind;
+    b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)
+  }
   const terms=$('q').value.trim().toLowerCase().split(/\s+/);
-  const list=catalog.filter(a=>(kind==='全部'||kind===a.kind)&&['mode','sector'].every(k=>!$(k).value||a[k]===$(k).value)&&terms.every(t=>Object.values(a).join(' ').toLowerCase().includes(t)));
-  $('grid').replaceChildren();$('total').textContent='找到 '+list.length+' 条资源';
+  const list=ordered.filter(a=>(!onlyPack||a.pack)&&(!theme||a.tags.includes(themes[theme]))&&(kind==='全部'||kind===a.kind)&&['mode','sector'].every(k=>!$(k).value||a[k]===$(k).value)&&terms.every(t=>[a.kind,a.name,a.sector,a.desc,a.mode,a.prompt,a.sample,a.check,...a.tags,a.pack?.name].join(' ').toLowerCase().includes(t)));
+  $('grid').replaceChildren();$('total').textContent='找到 '+list.length+' 条 · '+list.filter(a=>a.pack).length+' 条可导入';
   for(const a of list){
     const card=node('button','','card');
-    card.append(node('small',a.sector+'　/　'+a.kind),node('b',a.name),node('span',a.desc),node('em',a.mode+'　↗'));
-    card.onclick=()=>openItem(a);$('grid').append(card)
+    const top=node('div','','spread');top.append(node('small',a.sector+'　/　'+a.kind));
+    if(a.pack)top.append(node('small',a.calc?'可导入搭建指令':'可导入','badge'));
+    card.append(top,node('b',a.name),node('span',a.desc),node('em',a.mode+'　↗'));
+    card.onclick=()=>{setHash(a.id);openItem(a)};$('grid').append(card)
   }
   if(!list.length)$('grid').append(node('p','没有匹配结果，试试重置筛选或换个关键词。'))
 }
@@ -80,6 +110,16 @@ function amount(s,money){
 function assess(op,x,y){
   const d=y-x,abs=Math.abs(d),cash=(abs/100).toFixed(2);
   switch(op){
+    case 'pace':{
+      if(!x||!y)return ['缺距离或用时',true];
+      const sec=Math.round(y*1000/x);
+      return [Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' / 公里',false]
+    }
+    case 'reading':return !x?['已完成',false]:y?['每天 '+Math.ceil(x/y)+' 页',false]:['请调整天数',true];
+    case 'trip':return [!d?'刚好用完':(d>0?'超支 ':'剩余 ')+cash,d>0];
+    case 'quiz':return x>y?['正确数超出总数',true]:!y?['尚未练习',true]:[(x*100/y).toFixed(1)+'% · 错 '+(y-x)+' 题',false];
+    case 'clips':return !y?['请确认语速',true]:[Math.ceil(x*60/y)+' 秒',false];
+    case 'kitchen':return !y?['请确认人数',true]:[(BigInt(x)*BigInt(y)).toString()+' 克',false];
     case 'price':return [!d?'持平':(d>0?'涨价 ':'降价 ')+cash,d>0];
     case 'stock':return [!d?'一致':(d>0?'多收 ':'短收 ')+abs,!!d];
     case 'bill':return [!d?'结清':(d>0?'多收 ':'待收 ')+cash,!!d];
@@ -89,7 +129,7 @@ function assess(op,x,y){
   }
 }
 function calculate(a,raw){
-  const header=a.sample.split('\n')[0],money=['price','bill','ads'].includes(a.calc);
+  const header=a.sample.split('\n')[0],money=['price','bill','ads','trip'].includes(a.calc);
   const rows=raw.split(/\r?\n/).map((line,i)=>({n:i+1,line,c:(line.includes('\t')?line.split('\t'):line.trim().split(/ +/)).map(s=>s.trim())})).filter(r=>r.line.trim());
   if(rows.length&&rows[0].c.join(' ')===header)rows.shift();
   const cnt=new Map();
@@ -120,9 +160,101 @@ function workbench(a,wrap){
   area.oninput=flag.onchange=draw;
   wrap.append(node('b',a.sample.split('\n')[0]),node('p','按上面顺序粘贴三列，用制表符或空格隔开，可省去表头。金额最多两位小数，数量与天数用非负整数，缺值填 -。'),area,line,out);draw()
 }
+async function writeSkills(dir,items){
+  if(dir.name!=='skills')throw Error('请选择 WorkBuddy 下名为 skills 的目录，不要选择上级文件夹。');
+  const result=[];
+  for(const {pack} of items){
+    const {name,body}=pack;
+    if(!/^[a-z0-9-]{1,63}$/.test(name)||!body.startsWith('---\nname: "'+name+'"\n'))throw Error('技能标识校验失败');
+    try{
+      try{
+        await dir.getDirectoryHandle(name);
+        result.push('同名跳过　'+name);continue;
+      }catch(e){if(e.name!=='NotFoundError')throw e}
+      const folder=await dir.getDirectoryHandle(name,{create:true});
+      try{
+        await folder.getFileHandle('SKILL.md');
+        result.push('同名跳过　'+name);continue;
+      }catch(e){if(e.name!=='NotFoundError')throw e}
+      const file=await folder.getFileHandle('SKILL.md',{create:true});
+      if((await file.getFile()).size){result.push('同名跳过　'+name);continue}
+      const writer=await file.createWritable();
+      try{await writer.write(body);await writer.close()}catch(e){await writer.abort().catch(()=>{});throw e}
+      if(await (await file.getFile()).text()!==body)throw Error('校验失败');
+      result.push('已写入　'+name)
+    }catch(e){result.push('未完成　'+name+' · '+e.name+'，请检查目录并改用 ZIP')}
+  }
+  return result
+}
+function installControls(getItems){
+  const section=node('section','','installer');
+  const button=node('button','一键导入到本机','primary'),msg=node('div','','result');
+  msg.setAttribute('role','status');
+  const guide=node('a','导入与卸载说明 ↗');
+  guide.href='https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md';guide.target='_blank';guide.rel='noopener noreferrer';
+  section.append(node('p','选择 WorkBuddy 的技能目录（用户主目录下的 .workbuddy/skills）。仅写入所选技能的 SKILL.md，同名跳过。权限由浏览器确认，客户端识别后才可使用。'),button,'　',guide,msg);
+  if(typeof window.showDirectoryPicker!=='function'){
+    button.disabled=true;msg.textContent='当前环境不支持目录授权。请用桌面 Chrome 或 Edge 打开，或下载单个 ZIP 后在 WorkBuddy 的「添加技能 → 上传技能」中导入。'
+  }
+  button.onclick=async()=>{
+    const list=getItems();
+    if(!list.length){msg.textContent='请先勾选要导入的技能。';return}
+    button.disabled=true;
+    try{
+      const dir=await window.showDirectoryPicker({mode:'readwrite'});
+      const results=await writeSkills(dir,list);
+      msg.textContent=results.join('\n')+'\n到 WorkBuddy 的「已安装」核对。若没有显示，请重启客户端或改为上传单个 ZIP。'
+    }catch(e){msg.textContent=e.name==='AbortError'?'已取消选择。':e.name==='Error'?e.message:'未获写入权限，可使用单包 ZIP 手动上传。'}
+    finally{button.disabled=false}
+  };
+  return section
+}
+function zipButton(a){
+  const b=node('button','下载单包 ZIP');
+  b.onclick=()=>{
+    const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(a.pack.b64),c=>c.charCodeAt(0))],{type:'application/zip'}));
+    const link=node('a');link.download=a.pack.name+'.zip';link.href=u;link.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
+  };return b
+}
+function showPacks(){
+  $('title').textContent='选择要导入的技能';$('label').textContent='本库原创 · 不含脚本';
+  const wrap=$('detail'),choose=node('div','', 'pick'),status=node('b'),find=node('input'),selected=new Set();
+  find.type='search';find.placeholder='筛选技能，如 旅行、求职、英语';find.setAttribute('aria-label','筛选技能');
+  const group=node('div','','filters');
+  const update=()=>{status.textContent='已选 '+selected.size+' 项'};
+  const refresh=()=>{
+    choose.replaceChildren();
+    for(const a of packs.filter(a=>[a.name,a.sector,...a.tags,a.desc,a.pack.name].join(' ').toLowerCase().includes(find.value.trim().toLowerCase()))){
+      const row=node('div','', 'pickrow'),label=node('label'),check=node('input'),details=node('details');check.type='checkbox';check.checked=selected.has(a);
+      check.onchange=()=>{if(check.checked)selected.add(a);else selected.delete(a);update()};
+      label.append(check,' '+a.sector+' · '+a.name+(a.calc?'（搭建指令）':''));
+      details.append(node('summary','查看内容'),node('pre',a.pack.body),zipButton(a));row.append(label,details);choose.append(row)
+    }
+    if(!choose.children.length)choose.append(node('p','未找到技能，请换个关键词。'));
+    update()
+  };
+  for(const title of ['全部',...Object.values(themes)]){
+    const b=node('button',title);b.onclick=()=>{find.value=title==='全部'?'':title;refresh()};group.append(b)
+  }
+  find.oninput=refresh;
+  const clear=node('button','清空选择');clear.onclick=()=>{selected.clear();refresh()};
+  const download=node('a','下载全部分包 ↗');download.href='https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip';
+  const bar=node('div','','spread');bar.append(status,clear,download);
+  wrap.replaceChildren(node('p','勾选后一次写入。筛选时保留已选项。也可以展开查看每份内容、下载单个 ZIP。全部分包需先解压外层。'),find,group,choose,bar,installControls(()=>[...selected]));
+  refresh();$('box').showModal();$('box').scrollTop=0
+}
+$('import').onclick=()=>{setHash('import');showPacks()};
 function openItem(a){
   $('label').textContent=[a.kind,a.sector,a.mode].join('　/　');$('title').textContent=a.name;
   const wrap=$('detail');wrap.replaceChildren(node('p',a.desc));
+  if(a.pack){
+    const details=node('details');
+    const panel=installControls(()=>[a]);
+    const install=panel.querySelector('button');install.textContent=a.calc?'一键导入搭建指令':'一键导入此技能';
+    install.after(' ',zipButton(a));
+    details.append(node('summary','查看 SKILL.md 原文'),node('pre',a.pack.body));
+    wrap.append(details,panel)
+  }
   if(a.calc)workbench(a,wrap);
   if(a.prompt){
     const text=a.prompt+'\n\n以下是虚构样例，请仅用样例演练，不调用外部服务。\n'+a.sample;
@@ -130,20 +262,23 @@ function openItem(a){
     copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent=' 已复制'}catch{window.getSelection().selectAllChildren(pre);msg.textContent=' 已选中，请手动复制'}};
     wrap.append(node('h3',a.calc?'让 WorkBuddy 做同款':'在 WorkBuddy 新任务中试用'),pre,copy,msg,node('p','验收参考　'+a.check))
   }
-  if(a.link){
-    const link=node('a',a.slug?'下载 Skill ZIP ↗':a.prompt?'官方配置指南 ↗':'查看原文 ↗','btn');
+  if(a.link&&!a.pack){
+    const link=node('a',a.prompt?'官方配置指南 ↗':'查看原文 ↗','btn');
     link.href=a.link;link.rel='noopener noreferrer';link.target='_blank';
-    if(a.slug)wrap.append(node('p','仅含指令，尚未在客户端导入验收。检查内容后在技能管理中上传单个 ZIP。'));
+
     wrap.append(link)
   }
   $('box').showModal();$('box').scrollTop=0
 }
 render();
 function route(){
+  const id=location.hash.slice(1);
+  if(id==='import'&&!$('box').open){showPacks();return}
+  if(Object.hasOwn(themes,id)){reset();theme=id;render();return}
   const item=catalog.find(a=>'#'+a.id===location.hash);
   if(item&&!$('box').open)openItem(item);
 }
-$('box').addEventListener('close',()=>{if(location.hash&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)});
+$('box').addEventListener('close',()=>{if(location.hash)setHash(theme)});
 window.addEventListener('hashchange',route);
 route();
 </script></html>

@@ -1,47 +1,89 @@
 """Regenerate the GitHub index, offline directory and WorkBuddy skill bundles."""
 from pathlib import Path
-import json, zipfile, html, re
-from urllib.parse import quote
+import json, zipfile, base64, io, re
+
 from collections import Counter
 root=Path(__file__).resolve().parent
 data=json.loads((root/'catalog.json').read_text())
 repo='https://github.com/isbenny/awesome-workbuddy'
 base=repo+'/raw/refs/heads/main/'
-kinds=['工作台','解决方案','智能体','Skill','连接器','应用']
-types=['boards','solutions','agents','skills','connectors','apps']
+kinds=['工作台','解决方案','智能体','Skill','连接器','应用','入门']
+types=['boards','solutions','agents','skills','connectors','apps','guide']
 counts=Counter(a['kind'] for a in data)
 assert set(counts)==set(kinds) and len({a['name'] for a in data})==len(data)
 def save(name,s):
     (root/name).write_text(s,encoding='utf-8')
+groups={
+ '学习求职':'学习 英语 教育 求职 科研 知识管理'.split(),
+ '生活兴趣':'运动 旅行 生活 音乐 摄影 公益 个人效率'.split(),
+ '内容创作':'视频 写作 设计 运营 音乐 摄影'.split(),
+ '职场办公':'人事 办公 法务 财务 销售 售后 个人效率 知识管理'.split(),
+ '行业经营':'物流 电商 房产 农业 餐饮 制造 外贸 仓储 工程 采购 自由职业'.split(),
+ '开发入门':'独立开发 研发 使用入门'.split()
+}
 def make_skill(a):
-    slug=a['slug']
+    slug=a.get('slug','wb-'+a['id'])
     assert re.fullmatch('[a-z0-9-]+',slug)
-    fields=dict(name=slug,display_name=a['name'],display_name_en=a['en'],description=a['name']+'。'+a['desc'],description_zh=a['desc'],description_en=a['ed'],version='1.0.0',author='isbenny')
-    body='---\n'+''.join(k+': '+json.dumps(v,ensure_ascii=False)+'\n' for k,v in fields.items())+'---\n\n# '+a['name']+'\n\n'+a['prompt']+'\n\n缺少原始材料时先询问。以下案例仅供自测，不能混进用户结果。\n\n## 自测\n\n'+a['sample']+'\n\n预期行为　'+a['check']+'\n'
-    save(slug+'.md',body)
-    with zipfile.ZipFile(root/(slug+'.zip'),'w') as z:
+    label='搭建'+a['name']+'工作台' if 'calc' in a else a['name']
+    labels=['Supplier comparison','Material check','Shipping check','Returns review','Onboarding','Quiz analysis','Project report','Content review','Sales questions','Stock lookup','Acceptance tests','Policy lookup']
+    en=dict(zip([f'r{i:02}' for i in range(7,19)],labels)).get(a['id'],a['id'].replace('-',' ').title())
+    fields=dict(name=slug,display_name=label,display_name_en=a.get('en',en),description=label+'。'+a['desc'],description_zh=a['desc'],description_en=a.get('ed',('Build a local tool for ' if 'calc' in a else 'Use for ')+en.lower()+' with user-provided inputs.'),version='1.0.0',author='isbenny')
+    body='---\n'+''.join(k+': '+json.dumps(v,ensure_ascii=False)+'\n' for k,v in fields.items())+'---\n\n# '+label+'\n\n'+a['prompt']+'\n\n缺少原始材料时先询问。以下案例仅供自测，不能混进用户结果。\n\n## 自测\n\n'+a['sample']+'\n\n预期行为　'+a['check']+'\n'
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w') as z:
         z.writestr(zipfile.ZipInfo(slug+'/SKILL.md'),body.encode())
-    a['link']=base+slug+'.zip'
+    a['pack']={'name':slug,'body':body,'b64':base64.b64encode(buf.getvalue()).decode()}
+    if 'slug' in a:
+        save(slug+'.md',body)
+        (root/(slug+'.zip')).write_bytes(buf.getvalue())
+        a['link']=base+slug+'.zip'
 for i,a in enumerate(data,1):
     assert not a['link'] or a['link'].startswith('https://')
     assert a['prompt'] or a['link']
-    a['id']=a.get('calc',a.get('slug',f'r{i:02}'))
-    if 'slug' in a:make_skill(a)
+    a['id']=a.get('key') or a.get('calc') or a.get('slug') or f'r{i:02}'
+    if a['prompt'] and not a['link']:
+        assert a['check'] and a['sample']
+        make_skill(a)
+    a['tags']=[g for g,v in groups.items() if a['sector'] in v]
+    assert a['tags'],a['sector']
 assert len(set(a['id'] for a in data))==len(data)
+packs=[a for a in data if a.get('pack')]
+with zipfile.ZipFile(root/'workbuddy-skills.zip','w') as z:
+    for a in packs:
+        z.writestr(zipfile.ZipInfo(a['pack']['name']+'.zip'),base64.b64decode(a['pack']['b64']),compress_type=zipfile.ZIP_DEFLATED)
+    z.writestr(zipfile.ZipInfo('LICENSE'),(root/'LICENSE').read_bytes())
 save('index.html',(root/'template.html').read_text().replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
 with zipfile.ZipFile(root/'offline.zip','w') as z:
     for file in ['index.html','LICENSE']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 nav='　·　'.join(f'[{k} {counts[k]}](#{t})' for k,t in zip(kinds,types))
-readme=f"""# Awesome WorkBuddy · 企业实用资源库
+readme=f"""# Awesome WorkBuddy · 全场景实用资源库
 
-**核对报价、盘点到货、追踪商机，或给团队搭一套工作台。** 先挑任务，再选用现成工具、复制指令，或跟着原作者搭建。
+**从第一份简历到第一场马拉松，从视频分镜到门店备货。** 按兴趣和行业找工作台、技能、智能体、应用和实操案例。
+
+A community collection for Tencent WorkBuddy. Search by task, try offline tools and import instruction-only skills.
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
-**{len(data)} 个条目**　{len(set(a['sector'] for a in data))} 个行业与岗位方向　·　2026-12-12　·　中文社区整理，非腾讯官方
+**{len(data)} 个条目**　·　{len(packs)} 份原创技能　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+
+[**选择技能并导入**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 {nav}
+
+## 从兴趣和岗位开始
+
+[学习求职](https://isbenny.github.io/awesome-workbuddy/#study) · [生活兴趣](https://isbenny.github.io/awesome-workbuddy/#life) · [内容创作](https://isbenny.github.io/awesome-workbuddy/#create) · [职场办公](https://isbenny.github.io/awesome-workbuddy/#office) · [行业经营](https://isbenny.github.io/awesome-workbuddy/#business) · [开发入门](https://isbenny.github.io/awesome-workbuddy/#dev)
+
+| 我想… | 立即体验 | 可导入的技能 |
+| --- | --- | --- |
+| 找工作、准备面试 | [简历与 JD 对照](https://isbenny.github.io/awesome-workbuddy/#resume-fit) | [模拟面试官](#mock-interview) |
+| 备考、阅读、写论文 | [阅读排期](https://isbenny.github.io/awesome-workbuddy/#reading) · [正确率](#quiz) | [论文证据矩阵](#paper-map) · [英语陪练](#word-dialogue) |
+| 跑步、出游、备餐 | [配速换算](https://isbenny.github.io/awesome-workbuddy/#pace) · [旅行预算](#trip) · [用量换算](#kitchen) | [跑步分段复盘](#run-splits) · [转场检查](#travel-window) |
+| 拍视频、写小说 | [口播时长](https://isbenny.github.io/awesome-workbuddy/#clips) | [分镜表](#shot-list) · [小说校对](#story-ledger) |
+| 管理门店或独立接单 | [备货缺口](#menu-gap) · [农事记录](#garden-log) | [外贸询盘](#export-terms) · [范围变更](#freelance-scope) |
+
+**导入说明**　桌面 Chrome / Edge 允许时，可选择本机 WorkBuddy 的 skills 目录写入所选技能。只添加纯文本 SKILL.md，同名跳过。其他环境可下载单包，在 WorkBuddy 里上传。工作台导入的是搭建指令，现成工具可直接在网页运行。第三方项目、社区文章和需要账号的连接器单列，不自动安装。
 
 ## 今天要办什么？
 
@@ -59,7 +101,7 @@ readme=f"""# Awesome WorkBuddy · 企业实用资源库
 
 1. 打开在线版，或解压离线版并用浏览器打开 `index.html`，点击 **供应商调价核对**。无需登录、安装或上传文件。
 2. 用自带数据试算。GPU01 从 399 降到 369，GPU02 涨了 15，GPU03 缺报价。可复制 Excel 三列替换样表，导出 JSON。
-3. 想按企业需求改造，复制卡片里的指令与样例到 WorkBuddy。先核对样例结果，再换脱敏数据。需要对齐不同顺序的两张 Excel 表，可用 [DeskBits](https://github.com/isbenny/deskbits)。
+3. 想按自己的需求改造，复制卡片里的指令与样例到 WorkBuddy。先核对样例结果，再换脱敏数据。需要对齐不同顺序的两张 Excel 表，可用 [DeskBits](https://github.com/isbenny/deskbits)。
 
 > **怎么选**　「离线试用」是本库编写的独立网页工具。「复制指令」可用于新任务。「技能包」提供源码与 ZIP。「授权后用」依赖相应服务。「官方指南」和「社区案例」链接原文，原作者未必提供下载。智能体指令适合先在对话里验证，完整专家发布格式见官方指南。
 
@@ -67,15 +109,16 @@ readme=f"""# Awesome WorkBuddy · 企业实用资源库
 detail='# 任务卡 · 输入、指令与验收\n\n[返回目录](README.md)\n\n'
 for kind,tag in zip(kinds,types):
     readme+=f'<a id="{tag}"></a>\n\n## {kind} · {counts[kind]}\n\n'
-    if kind=='Skill':readme+='先看源码，再在 WorkBuddy 的技能管理中选择「添加技能 → 上传技能」，选择单个 ZIP。三个包只含指令，无脚本。已检查压缩结构和字段，尚未在客户端导入验收。\n\n'
+    if kind=='Skill':readme+='先看源码，再在 WorkBuddy 的技能管理中选择「添加技能 → 上传技能」，选择单个 ZIP。本库的技能包只含指令，无脚本。已检查压缩结构和字段，尚未在客户端导入验收。\n\n'
     if kind=='连接器':readme+='在连接器管理中按需开启所选服务。仅用测试资料，先确认账号实际权限。六个场景共用官方配置指南，样例可先在不接服务的情况下演练。\n\n'
-    readme+='| 任务与入口 | 行业 / 岗位 | 使用方式 | 你能找到什么 |\n| --- | --- | --- | --- |\n'
-    for a in data:
+    readme+='| 任务与入口 | 领域 | 使用方式 | 你能找到什么 |\n| --- | --- | --- | --- |\n'
+    for a in sorted(data,key=lambda x:0 if x.get('pack') else 1):
         if a['kind']!=kind:continue
         idx=a['id']
         url=a['link']
         title=a['name']
         act=f'[**{title}**]('+('TASKS.md#'+idx if a['prompt'] else url)+')'
+        if 'pack' in a:act+=f' · [导入](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         if 'slug' in a:act+=f' · [ZIP]({url}) · [源码]({idx}.md)'
         elif 'calc' in a:act+=f' · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         elif a['prompt'] and url:act+=f' · [配置]({url})'
