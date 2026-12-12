@@ -223,3 +223,10 @@ const changed=ai.applyModel(shop,'保留阈值，换像素风，把明细放前�
 assert.equal(changed.theme,shop.theme);
 assert.equal(changed.limit,8);assert.equal(changed.look,'pixel');
 assert.equal(changed.b.formula,'shop');assert.equal(changed.first,'ledger');
+
+for(const [idea,scene] of [['请做像素风，退款率超过8%提醒','shop'],['核对应收和尾款','due'],['按库存缺口补货','stock'],['按渠道看广告费','ads']]){
+  const fixed=ai.applyModel(initial,idea,{...response,scene:'progress'});
+  assert.equal(fixed.b.formula,scene);
+  if(scene==='shop'){assert.equal(fixed.limit,8);assert.equal(fixed.look,'pixel')}
+}
+console.log('OK • explicit metrics take precedence over conflicting model classifications');

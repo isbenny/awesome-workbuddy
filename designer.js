@@ -29,13 +29,26 @@ function nearestIdea(text){
   const top=scores[0],other=scores.find(v=>v.id!==top.id);
   return top.hits>=2&&top.score>=0.09&&top.score>other.score*1.1?top.id:null
 }
+// A concrete business metric must outrank an unrelated scene proposed by a small model.
+function clearScene(text){
+  const signals=[
+    ['shop',/退款率|退款额|退货率|净成交/],['ads',/ROAS|广告费|广告投放|归因成交/i],
+    ['due',/回款|应收|欠款|尾款/],['stock',/补货|目标库存|库存缺口|盘点|在途数量/],
+    ['jobs',/投简历|求职|面试轮次|面试进度/],['learn',/课时|消课/],
+    ['cash',/收支|净流入|记账/],['service',/售后工单|工单超时|维修工单/],
+    ['content',/选题|互动率|播放量/],['progress',/里程碑|项目工时|阻塞项/],
+    ['deal',/商机|结案成交率|跟进金额/],['daily',/个人日程|每日待办|时间管理/]
+  ];
+  const hits=signals.filter(([,re])=>re.test(text));
+  return hits.length===1?hits[0][0]:null
+}
 function localSuggestion(text,current){
-  const id=nearestIdea(text);
+  const metric=clearScene(text),id=metric||nearestIdea(text);
   const changing=/换成|改为|切换到|重新做|我想做|给我做|做个|改做/.test(text);
   const edit=/换色|导航|风格|紧凑|优先|放前面|隐藏|去掉|关闭|阈值|改成|调成|再加/.test(text);
   let result=matchIdea(text,current.b,current);
   const inferred=boardList.find(b=>b.formula===id);
-  if(inferred&&(!result.matched||current.b.formula==='custom'||changing)){
+  if(inferred&&(metric||!result.matched||current.b.formula==='custom'||changing)){
     const base=current.b.key===inferred.key?current:boardConfig(inferred);
     result=matchIdea(text,inferred,base,inferred)
   }else if(current.b.formula!=='custom'&&edit&&!changing&&!inferred){
@@ -62,11 +75,15 @@ function applyModel(c,text,out){
   for(const [key,values] of Object.entries(modelFields))if(!values.includes(out[key]))throw Error('模型返回了不支持的设计选项');
   if(typeof out.suggestion!=='string'||typeof out.limit!=='number'||!Number.isFinite(out.limit))throw Error('缺少有效建议');
   const editing=c.b.formula!=='custom'&&/保留|只改|不变|别动|不要改|换成|换个|换为|换像素|放前面|优先|置顶|去掉|隐藏|更换/.test(text);
-  const other=nearestIdea(text);
-  const id=out.scene==='keep'||(editing&&!other&&!/模板|场景|业务/.test(text))?c.b.formula:out.scene;
+  const metric=clearScene(text),matched=matchIdea(text,c.b,c);
+  const inferred=metric||(matched.matched?matched.c.b.formula:nearestIdea(text));
+  const id=inferred||((out.scene==='keep'||editing||c.b.formula!=='custom')?c.b.formula:out.scene);
   const board=[...boardList,flexible].find(b=>b.formula===id);
   const next=board.key===c.b.key?{...c,b:{...c.b,fields:[...c.b.fields]}}:boardConfig(board);
-  const narrow=editing&&c.b.key===board.key;
+  const narrow=c.b.key===board.key&&(editing||c.b.formula!=='custom');
+  if(out.scene!=='keep'&&id!==out.scene){
+    return matchIdea(text,next.b,next,next.b).c
+  }
   if(out.look!=='keep'&&out.look!==next.look&&(!narrow||/风|样式|像素|苹果|暗色|深色|apple|bento|拼贴|纸感/i.test(text)))next.look=out.look;
   if(out.color!=='keep'&&(!narrow||/配色|蓝|橙|青|绿|紫|金|红|主色/.test(text)))next.theme=modelFields.color.indexOf(out.color)-1;
   if(out.nav!=='keep'&&(!narrow||/导航|栏|菜单/.test(text)))next.nav=out.nav;
@@ -115,7 +132,10 @@ async function webInference(){
         const {CreateMLCEngine,prebuiltAppConfig}=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm');
         engine=await CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f32_1-MLC',{
           appConfig:{...prebuiltAppConfig,cacheBackend:'indexeddb'},
-          initProgressCallback:r=>self.postMessage({progress:r.text==='Start to fetch params'?'正在下载模型权重…':r.text})
+          initProgressCallback:r=>{
+            const percent=r.text.match(/(\d+)% completed/);
+            self.postMessage({progress:percent?'模型下载 '+percent[1]+'%':r.text==='Start to fetch params'?'正在下载模型权重…':r.text})
+          }
         })
       }
       self.postMessage({progress:'Qwen 正在推理…'});
@@ -198,7 +218,8 @@ function createAssistant({box,read,apply,question,feedback,go,rememberIdea}){
         const messages=modelMessages(c,text,turns);
         const out=mode==='browser'?await web.ask(messages,ctrl.signal,v=>feedback.textContent=v):await askLocal(mode,messages,ctrl.signal);
         if(ctrl.signal.aborted)return;
-        next=applyModel(c,text,out);note=out.suggestion.slice(0,120)
+        next=applyModel(c,text,out);
+        note=out.scene!=='keep'&&out.scene!==next.b.formula?'模型判断与需求冲突，已按业务条件匹配。建议'+next.b.action+'。':out.suggestion.slice(0,120)
       }
       if(stamp!==snapshot(read())||question.value.trim()!==text){feedback.textContent='配置或需求已变化，请重新生成建议。';return}
       feedback.textContent='';
