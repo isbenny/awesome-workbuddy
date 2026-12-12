@@ -3,6 +3,8 @@ from pathlib import Path
 import json, zipfile, base64, io, re
 
 from collections import Counter
+from artwork import landscape, png, uri
+import experts
 root=Path(__file__).resolve().parent
 data=json.loads((root/'catalog.json').read_text())
 repo='https://github.com/isbenny/awesome-workbuddy'
@@ -52,7 +54,12 @@ with zipfile.ZipFile(root/'workbuddy-skills.zip','w') as z:
     for a in packs:
         z.writestr(zipfile.ZipInfo(a['pack']['name']+'.zip'),base64.b64decode(a['pack']['b64']),compress_type=zipfile.ZIP_DEFLATED)
     z.writestr(zipfile.ZipInfo('LICENSE'),(root/'LICENSE').read_bytes())
-save('index.html',(root/'template.html').read_text().replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
+roles=[a for a in packs if a['kind']=='智能体']
+sources=dict(experts.create(a,i,repo) for i,a in enumerate(roles))
+assert len(sources)==len(roles)
+sources['LICENSE']=(root/'LICENSE').read_bytes()
+(root/'expert-sources.zip').write_bytes(experts.packed(sources))
+save('index.html',(root/'template.html').read_text().replace('ARTWORK_URI',uri(png(landscape()))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
 with zipfile.ZipFile(root/'offline.zip','w') as z:
     for file in ['index.html','LICENSE']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
@@ -65,11 +72,25 @@ A community collection for Tencent WorkBuddy. Search by task, try offline tools 
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
-**{len(data)} 个条目**　·　{len(packs)} 份原创技能　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+**{len(data)} 个条目**　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
 
 [**选择技能并导入**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
+[**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
+
 {nav}
+
+## 这次想找谁？
+
+| 场景 | 选择一个角色 | 试试这样问 |
+| --- | --- | --- |
+| 学习与求职 | [项目模拟面试官](https://isbenny.github.io/awesome-workbuddy/#mock-interview) | 项目按 SKU 对齐不同报价表，能针对这个方案问我一个问题吗？ |
+| AI 开发 | [Agent 开发教练](https://isbenny.github.io/awesome-workbuddy/#agent-coach) | 查库存时收到空结果或查询超时，应该设计哪些测试？ |
+| 内容创作 | [短视频编导](https://isbenny.github.io/awesome-workbuddy/#script-director) | 只有一段屏幕录制，怎样在 15 秒里演示批量导入？ |
+| 周末生活 | [旅行规划师](https://isbenny.github.io/awesome-workbuddy/#trip-planner) | 当天往返，帮我安排两个景点，留出午餐和雨天备选。 |
+| 经营分析 | [店铺复盘分析师](https://isbenny.github.io/awesome-workbuddy/#shop-review) | 访客增加了，订单却少了，怎么核对两个周期的差异？ |
+
+角色可作为 Skill 导入。想在「我的专家」中使用，进入详情复制专家配置，按客户端引导创建。开发模板供自行修改和提交审核，不是技能上传包。详情见 [导入说明](IMPORT.md)。
 
 ## 从兴趣和岗位开始
 
@@ -118,7 +139,8 @@ for kind,tag in zip(kinds,types):
         url=a['link']
         title=a['name']
         act=f'[**{title}**]('+('TASKS.md#'+idx if a['prompt'] else url)+')'
-        if 'pack' in a:act+=f' · [导入](https://isbenny.github.io/awesome-workbuddy/#{idx})'
+        if a.get('expert'):act+=f' · [角色详情](https://isbenny.github.io/awesome-workbuddy/#{idx})'
+        elif 'pack' in a:act+=f' · [导入](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         if 'slug' in a:act+=f' · [ZIP]({url}) · [源码]({idx}.md)'
         elif 'calc' in a:act+=f' · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#{idx})'
         elif a['prompt'] and url:act+=f' · [配置]({url})'

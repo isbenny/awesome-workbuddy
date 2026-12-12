@@ -1,106 +1,240 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>WorkBuddy 全场景实用资源库 · Benny</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="搜索 WorkBuddy 智能体、工作台和技能，按行业试用真实任务样例。支持本地导入、收藏与离线使用。">
+<title>Awesome WorkBuddy · 智能体与实用资源库</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"PingFang SC",sans-serif;color:#152e30;background:#f5f7f5}
-main,header{max-width:1190px;margin:auto;padding:0 28px}header,nav,.spread{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
-header{padding-block:23px;font-size:14px}b{font-weight:680}a{color:#006453;text-underline-offset:4px}
-header b{font-size:18px;letter-spacing:-.5px}header b:before{content:"";width:17px;height:17px;display:inline-block;margin-right:10px;background:linear-gradient(135deg,#00785a 45%,transparent 45% 55%,#00785a 55%);border-radius:4px}
-.hero{background:#103d37;color:white;border-radius:20px;padding:34px 40px;position:relative;overflow:hidden;isolation:isolate}
-.hero svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:#b5fa8a}
-.hero small{color:#ccf691;letter-spacing:2px;font:600 12px ui-monospace,monospace}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.25;letter-spacing:-1px;margin:12px 0}
-.hero p{color:#d3e6db;margin:0 0 24px}
-input,button,textarea,select,.btn{font:inherit;color:inherit;border:1px solid #d7e1db;background:white;border-radius:10px;padding:9px 13px}
-button,select,.btn{cursor:pointer}button:hover,select:hover,.btn:hover{border-color:#008361}
-input{width:100%;max-width:580px;color:#142f2c;padding:14px 19px;border:none;font-size:16px}
-nav{justify-content:start;gap:6px;margin:22px 0 16px}nav button{background:none;border-color:transparent}
-.selected,.primary{background:#07634f;color:white;border-color:#07634f}
-.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select{font-size:14px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;margin:16px 0}
-.card{background:white;border:1px solid #dee5e0;border-radius:15px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:start}
-.card:hover{box-shadow:0 5px 18px #103d370d;transform:translateY(-2px)}.card b{font-size:20px;line-height:1.35}
-.card span{color:#526461;font-size:14px;flex:1}.card em{font-size:13px;font-weight:600;color:#007354;font-style:normal}
-small,footer{font-size:13px;color:#546c65}footer{padding:24px 0 40px}
-dialog{max-width:760px;width:94%;border:none;border-radius:18px;padding:26px;color:inherit;max-height:90vh}
-dialog::backdrop{background:#02231f90}h2{margin:10px 0 6px}textarea{width:100%;min-height:145px;font-family:ui-monospace,monospace}
-pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ef;padding:16px;border-radius:10px}
-table{width:100%;text-align:left;border-collapse:collapse;margin:12px 0;font-size:14px}
-th,td{padding:7px;border-bottom:1px solid #dfe5e3;overflow-wrap:anywhere}tr.warn{color:#984305;background:#fff7ed}
-.btn{display:inline-block;text-decoration:none}#status{color:#00624a}
-@media(max-width:700px){main,header{padding-inline:14px}.hero{padding:24px 18px}.hero svg{opacity:.13}nav button{padding:6px 10px}dialog{padding:16px}header b{font-size:16px}.card{padding:16px}nav{gap:2px}.hero p{font-size:14px}}
-#themes{margin:18px 0 10px}#themes button{border-radius:30px;padding:6px 15px}
-#import{background:#c5f38d;color:#103d37;font-weight:700;border:none;padding:14px 20px;font-size:16px}
-#q{max-width:min(490px,60%)}nav{margin:10px 0 14px;border-bottom:1px solid #d7e1db;padding-bottom:10px}
-.card .spread{width:100%;gap:6px}.badge{color:#126045;background:#e5f6ea;border-radius:6px;padding:1px 7px;font-size:12px}
-.pick{max-height:32vh;overflow:auto;margin:14px 0;border-block:1px solid #d7e1db}.pickrow{padding:8px 0;border-bottom:1px solid #e4ebe7}
-.pickrow label{cursor:pointer;display:block}.pickrow input{width:auto;accent-color:#07634f}summary{cursor:pointer;color:#07634f;font-size:14px}
-.installer{background:#f2f7f4;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px}.installer p{margin:0 0 10px}
-.result{white-space:pre-wrap;overflow-wrap:anywhere}.result:not(:empty){margin-top:12px}
-button:disabled{cursor:default;opacity:.55}#detail input[type=search]{margin-bottom:10px}
-@media(max-width:850px){#q{max-width:100%}#import{margin-top:10px;font-size:14px;padding:9px 15px}.hero svg{opacity:.12}#themes button{font-size:13px;padding:5px 9px}select{max-width:100%}.installer a{display:inline-block}}
-</style>
-<header><b>Awesome WorkBuddy</b><div><a href="https://github.com/isbenny/awesome-workbuddy">GitHub ↗</a>　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">推荐资源</a></div></header>
-<main><section class="hero">
-<svg viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
-<defs><path id="sheet" d="M30 128 214 38l181 90-181 90Z"/><g id="layer"><use href="#sheet" fill="#103d37"/><path d="M88 100l181 90M148 70l180 91M90 157l184-89M151 187l184-89" opacity=".5"/></g></defs>
-<use href="#layer" y="75" opacity=".4"/><use href="#layer" y="43" opacity=".7"/><use href="#layer" y="11"/><path d="m148 140 62-30 61 30-62 30Z" fill="#c5f38d"/><path d="m210 110 64-31 61 30-64 31Z" fill="#4abd85"/>
-</svg>
-<small id="edition"></small><h1>今天要解决什么问题？</h1>
-<p>学习、生活、创作和工作。先试一遍，再把常用任务带进 WorkBuddy。</p>
-<input placeholder="搜索任务，如 配速、简历、视频、报价、MCP" aria-label="搜索资源" type="search" id="q"> <button id="import">导入技能</button></section>
-<div class="filters" id="themes" aria-label="按兴趣和岗位查找"></div>
+:root{--green:#00735c;--ink:#142f30;--muted:#56696c;--line:#dde6e4;--tint:#e5f6ef;--paper:#f6f9f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main,.top{width:min(1180px,91%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+.flex,.top,.spread,nav,.filters,.actions,.tab,.mark,.btn,button,.logo,.search,.meta,.brand{display:flex;align-items:center;gap:9px}
+.spread,.top{justify-content:space-between}.filters,.actions,.spread{flex-wrap:wrap}
+a{color:var(--green);text-underline-offset:3px}button,input,select,textarea,.btn{font:inherit;color:inherit}
+button,select,.btn{cursor:pointer;border:1px solid var(--line);background:white;min-height:40px;padding:7px 14px;border-radius:10px;justify-content:center;transition:background .16s,color .16s,border-color .16s}
+button,.btn{font-weight:550;font-size:14px;text-decoration:none}
+button:hover,.btn:hover,select:hover{background:#f0f7f5;border-color:#a9cac1}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #2383ae;outline-offset:3px}
+svg{width:18px;height:18px;flex:none}
+.top{height:72px}.logo{text-decoration:none;color:var(--ink);letter-spacing:-.8px;font-size:21px;font-weight:750;line-height:1.15}
+.logo svg{width:35px;height:35px}.logo span{color:var(--green)}
+.top .actions{gap:14px}.top .btn,.plain{border:0;background:none;padding-inline:8px}
+.top .btn:hover,.plain:hover{color:var(--green);background:#ebf6f2}
+.primary,.primary:hover{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#005d48}
+.hero{position:relative;isolation:isolate;margin-top:24px;border:1px solid #cde6dc;border-radius:20px;overflow:hidden;padding:32px 42px;background:#e0f6eb}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url('ARTWORK_URI') center right/100% 100% no-repeat;image-rendering:pixelated}
+.hero:after{background:linear-gradient(90deg,#e0f6eb 0%,#e0f6eb 28%,#e0f6ebed 40%,#e0f6eb85 50%,transparent 63%)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.05vw,42px);letter-spacing:-1.55px;line-height:1.3}
+h1 span{color:#00715b} .hero p{margin:6px 0 20px;color:#355958}
+.search{max-width:510px;width:52%;padding:0 15px;height:54px;border-radius:12px;background:white;border:1px solid #c2ddd5;box-shadow:0 4px 10px #1854460b;gap:12px}
+.search:focus-within{box-shadow:0 0 0 3px #1383683b;border-color:var(--green)}
+.search input{width:100%;background:none;border:0;outline:none;min-width:0;font-size:16px}
+.search svg{color:var(--green);width:22px;height:22px}kbd{background:#f6f9f7;border:1px solid var(--line);border-radius:5px;padding:1px 8px;color:#536869}
+.hot{margin-top:11px;gap:12px;font-size:13px;color:#44655d;flex-wrap:wrap}.hot button{background:none;border:none;padding:0;color:#18564c;min-height:26px;font-size:13px}.hot button:hover{text-decoration:underline}
+nav{margin-top:15px;border-bottom:1px solid var(--line);gap:26px;overflow:auto;scrollbar-width:thin}
+.tab{position:relative;flex:none;border:none;border-radius:0;background:none;font-size:15px;min-height:60px;font-weight:550;padding:0 3px;color:#4e6060}
+.tab.selected,.tab:hover{color:var(--green);background:none}.tab.selected{font-weight:700}
+.tab.selected:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--green);border-radius:5px}
+.heading{margin:24px 0 16px}.heading h2{font-size:22px;letter-spacing:-.5px}.heading small{font-size:14px;color:var(--muted)}
+.heading .filters{gap:10px}
+#only{border:0;background:none;color:#475c5b;font-weight:500;padding-left:0}
+#only:before{content:'';width:32px;height:18px;border-radius:11px;background:radial-gradient(circle 7px at 9px center,#fff 95%,transparent),#829592}
+#only.selected:before{background:radial-gradient(circle 7px at 23px center,#fff 95%,transparent),var(--green)}
+#refine{padding:16px;margin:-2px 0 18px;background:white;border:1px solid var(--line);border-radius:14px}
+#themes{margin-bottom:12px}#themes button{border-radius:25px;padding:6px 13px}
+.selected:not(.tab):not(#only),.light{background:var(--tint);border-color:transparent;color:#00664f}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:20px 21px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .18s,border-color .18s;box-shadow:0 2px 3px #0b433505}
+.card:hover{border-color:#a1c9bc;box-shadow:0 5px 19px #0d43380a}
+.brand{gap:14px;align-items:center;padding-right:23px}
+.portrait,.tile{width:54px;height:54px;border-radius:14px;image-rendering:pixelated;flex-shrink:0}
+.tile{display:grid;place-items:center}.tile svg{height:27px;width:27px}
+.card h3{font-size:18px;line-height:1.4;letter-spacing:-.3px;overflow-wrap:anywhere}
+.card h3 button{display:inline;text-align:left;padding:0;border:0;min-height:0;background:none;color:inherit;font:inherit}
+.card h3 button:after{content:'';position:absolute;inset:0;border-radius:16px}
+.card h3 button:hover{color:var(--green)}
+.card p{font-size:14px;line-height:1.7;color:#516464;flex:1}
+.meta{font-size:13px;color:var(--muted);margin-top:3px;gap:7px;flex-wrap:wrap}
+.meta i{width:3px;height:3px;border-radius:50%;background:#8eaaa4}
+.mark{position:absolute;right:8px;top:10px;min-height:40px;width:40px;background:none;border:none;color:#849790}
+.mark.active{color:var(--green)}.mark.active svg{fill:currentColor}.mark:hover{background:#eff8f5}
+.card .spread{padding-top:12px;border-top:1px solid #edf1f0;gap:5px}
+.card .spread>*{position:relative;z-index:1}
+.card .btn,.card .spread button{font-size:13px;min-height:36px;padding:6px 11px;gap:6px;border-radius:8px}
+.card .spread .plain{color:#48615d;padding-left:0}.card .spread .plain:hover{color:var(--green);background:none}
+.card .light{background:#e6f6ef;color:#00644f}.card .light:hover{background:#c9efdf}.card .spread svg{width:16px;height:16px}
+#more{margin:24px auto;padding:10px 30px}footer{font-size:13px;color:var(--muted);padding:28px 0 40px}
+#empty{padding:60px 10px;text-align:center}#empty button{margin:14px auto}
+dialog{padding:0;border:0;border-radius:20px;color:var(--ink);width:min(700px,94%);max-height:90dvh;box-shadow:0 16px 60px #012a2730}
+body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:#04252466;backdrop-filter:blur(4px)}
+.dialogHead{padding:16px 24px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+#label,small{color:var(--muted);font-size:13px}#title{font-size:21px}#close{width:40px;padding:0}#detail{padding:22px 24px;overflow-wrap:anywhere}
+#detail>*+*{margin-top:16px}#detail>p{color:#415a5a}#detail .btn{display:inline-flex}
+pre{font:14px/1.75 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f7f5;padding:15px;border-radius:10px;max-height:310px;overflow:auto}
+input[type=search]:not(#q),textarea{width:100%;background:white;border:1px solid #bfcfcc;padding:11px;border-radius:10px;font:16px/1.6 system-ui}
+textarea{min-height:160px}.installer{padding:16px;border:1px solid #c7e6d8;background:#f1faf6;border-radius:14px;font-size:14px}
+.installer p{margin-bottom:12px}.installer button,.installer a{display:inline-flex;margin:3px 4px 3px 0}.installer a{font-size:13px}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:170px;overflow:auto}.result:not(:empty){padding-top:10px;font-weight:600}
+.pick{max-height:33vh;overflow:auto;border-block:1px solid var(--line)}.pickrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.pickrow label{display:block;cursor:pointer}.pickrow summary{margin-left:26px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);vertical-align:middle}
+summary{cursor:pointer;color:var(--green);font-size:14px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tr.warn{color:#913c10;background:#fff6ea}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#173f38;color:white;border-radius:12px;padding:12px 22px;max-width:92%;width:max-content;z-index:3}
+[hidden]{display:none!important}
+@media(max-width:1030px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:18px}.hero{padding:26px}.top .actions{gap:5px}.hero:before{background-size:auto 100%;background-position:85% center}.hero:after{background:linear-gradient(90deg,#e0f6eb 38%,transparent 76%)}}
+@media(max-width:760px){
+.top{height:62px}.top .words,.top .contribute,kbd{display:none}.top .btn,.top button{width:40px;padding:0}.logo{font-size:17px;gap:6px}.logo svg{width:28px;height:28px}.hero{margin-top:15px;padding:20px}
+.hero:before{background-size:620px 142px;background-position:right -60px top;background-repeat:no-repeat}
+.hero:after{background:linear-gradient(0deg,#e0f6eb 39%,transparent 62%),linear-gradient(90deg,#e0f6eb 37%,transparent 70%)}
+h1{font-size:26px;letter-spacing:-1px}.hero p{max-width:64%;font-size:13px;margin:6px 0 16px}.search{height:46px;width:100%}
+.hot{gap:10px;margin-top:8px}.tab{min-height:50px;font-size:14px;gap:6px}nav{margin-top:8px;gap:14px}
+.heading{margin:14px 0;gap:7px}.heading h2{font-size:19px}.heading small{font-size:12px}.heading .flex{gap:6px}
+.heading .filters{gap:3px}.heading button{font-size:13px;padding:5px 9px}.heading #only{padding-right:5px}
+#grid{gap:13px}.card{padding:17px;gap:12px}.card .spread button,.card .btn{min-height:42px}#detail,.dialogHead{padding:16px}
+.filters{gap:6px}.filters select{max-width:100%}.pick{max-height:30vh}#only:before{margin-right:-4px}}
+@media(max-width:650px){#grid{grid-template-columns:1fr}.top .actions{gap:0}.top button.primary{width:36px;min-height:36px}.hero p{max-width:68%}.heading small{display:block}.heading>.flex{display:block}.hero h1{max-width:75%}}
+@media(max-width:440px){h1{font-size:23px}.hero:before{background-position:right -54px top -4px}.hero{padding:18px 15px}.hot button:last-child{display:none}.hero p{max-width:68%}.logo{font-size:16px}.top .btn,.top button{width:34px}}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(max-width:370px){.hero h1{font-size:20px;letter-spacing:-.8px;max-width:none}.hero p{font-size:12px;max-width:67%}.hero:before{background-size:530px 120px;background-position:right -49px top 2px}.logo{font-size:14px}.logo svg{width:24px}.top .btn,.top button{width:30px}.heading .filters{gap:4px}.heading>.flex{display:flex;align-items:baseline}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="top">
+<a class="logo" href="./" aria-label="Awesome WorkBuddy 首页"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#00735c"/><path fill="#b8f7c5" d="M6 10h5v10h4v-6h6v6h4V10h5v12h-3v4h-7v-5h-4v5H9v-4H6z"/></svg><b>Awesome <span>WorkBuddy</span></b></a>
+<div class="actions"><a class="btn contribute" href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">提交资源</a><a class="btn" aria-label="GitHub 仓库" href="https://github.com/isbenny/awesome-workbuddy" data-icon="github"><span class="words">GitHub</span></a>
+<button class="plain" id="saved" data-icon="bookmark" aria-label="我的收藏"><span class="words">我的收藏</span></button>
+<button id="import" class="primary" data-icon="download" aria-label="批量导入"><span class="words">批量导入</span></button>
+</div></div></header>
+<main>
+<section class="hero"><h1>WorkBuddy <span>资源库</span></h1><p id="edition">发现实用的智能体、技能与工作台</p>
+<label class="search" data-icon="search"><input type="search" id="q" placeholder="搜智能体、工作台、技能或具体任务" aria-label="搜索资源"><kbd>/</kbd></label>
+<div class="flex hot"><span>热门</span><button>模拟面试</button><button>短视频</button><button>跑步</button><button>MCP</button></div></section>
 <nav id="nav" aria-label="资源分类"></nav>
-<div class="spread"><div class="filters"><select id="sector" aria-label="领域"></select><select id="mode" aria-label="使用方式"></select><button id="only">仅看可导入</button><button id="clear">重置</button></div><small id="total" aria-live="polite"></small></div>
-<section id="grid"></section><footer>由 Benny 整理 · 非腾讯官方 · 2026.12.12　｜　试算仅在当前页面进行，关闭即清除。外链与下载需要联网，请用虚构资料验证权限。</footer></main>
-<dialog id="box" aria-labelledby="title"><div class="spread"><small id="label"></small><button id="close">关闭 ×</button></div><h2 id="title"></h2><div id="detail"></div></dialog>
+<div class="spread heading"><div class="flex"><h2 id="sectionName">精选资源</h2><small id="total" aria-live="polite"></small></div>
+<div class="filters"><button id="only">仅看可导入</button><button id="filter" data-icon="filter" aria-expanded="false" aria-controls="refine">筛选</button><button class="plain" id="clear" hidden>重置</button></div></div>
+<section id="refine" hidden><div class="filters" id="themes"></div><div class="filters"><select id="sector" aria-label="领域"></select><select id="mode" aria-label="使用方式"></select></div></section>
+<section id="grid" aria-label="资源列表"></section><div id="empty" hidden><span></span><button id="again">查看全部资源</button></div>
+<button id="more" hidden>查看更多</button>
+<footer class="spread"><span>由 Benny 整理 · 非腾讯官方 · 收藏仅保存在本机</span><a href="https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md">导入与卸载说明 ↗</a></footer></main>
+<div id="toast" role="status" hidden></div>
+<dialog id="box" aria-labelledby="title"><div class="spread dialogHead"><div><small id="label"></small><h2 id="title"></h2></div><button class="plain" id="close" aria-label="关闭" data-icon="close"></button></div><div id="detail"></div></dialog>
 <script>
 const catalog=/*CATALOG*/[];
 const $=id=>document.getElementById(id);
 const node=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
-const themes={study:'学习求职',life:'生活兴趣',create:'内容创作',office:'职场办公',business:'行业经营',dev:'开发入门'};
-const ids=['pace','resume-fit','shot-list','trip','word-dialogue','reading','price','kitchen','mock-interview','paper-map','clips','run-splits','quiz','travel-window','stock','menu-gap','story-ledger','garden-log'];
-const rank=a=>ids.includes(a.id)?ids.indexOf(a.id):a.pack?100:200;
-const ordered=[...catalog].sort((a,b)=>rank(a)-rank(b));
-let kind='全部',theme='',onlyPack=false;
-const packs=ordered.filter(a=>a.pack);
-$('edition').textContent='WORKBUDDY   /   '+catalog.length+' RESOURCES';
-$('import').textContent='导入技能 · '+packs.length;
-const setHash=h=>{if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))};
-function reset(){
-  kind='全部';theme='';onlyPack=false;$('q').value=$('sector').value=$('mode').value='';
+const symbols={
+  search:'M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+  github:'M9 22v-3c-4 1-4-2-6-3M15 22v-4a3 3 0 0 0-1-2c4-.4 7-2 7-7 0-1.3-.5-2.6-1.5-3.6.2-1.1.3-2.3-.3-3.4-1.4.1-2.6.5-4 1.5a14 14 0 0 0-6.4 0C7.5 2.5 6 2 4.8 2c-.6 1.3-.5 2.4-.3 3.4C3.5 6.4 3 7.7 3 9c0 5 3 6.6 7 7a3 3 0 0 0-1 2v4',
+  bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  bot:'M12 3v4M9 3h3M6 7h12q2 0 2 2v9q0 2-2 2H6q-2 0-2-2V9q0-2 2-2M2 12v4m20-4v4M9 12v3m6-3v3',
+  desk:'M3 4h18v13H3zM12 17v4m-4 0h8M3 8h18',
+  spark:'M10 3l2.4 6.6L19 12l-6.6 2.4L10 21l-2.4-6.6L1 12l6.6-2.4zM19 2v6M16 5h6M20 17v4m-2-2h4',
+  layers:'M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+  plug:'M6 8h12v5a6 6 0 0 1-12 0zM9 3v5m6-5v5m-3 11v3',
+  app:'M3 3h8v8H3zM13 13h8v8h-8zM3 13h8v8H3zM17 2l5 5-5 5-5-5z',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  right:'M9 6l6 6-6 6', arrow:'M6 18 18 6M7 6h11v11',close:'M6 6l12 12M6 18 18 6',
+  filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  time:'M21 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 8v5l4 2M10 2h4',
+  pen:'M4 20l2-6L17 3l4 4-11 11zM14 6l4 4M14 20h7',
+  video:'M3 5h13v14H3zM16 10l6-4v12l-6-4z',mountain:'M2 20 10 4l5 9 3-5 5 12zM7 10l3 2 2-2',
+  case:'M2 7h20v13H2zM8 7V4h8v3M2 11l10 3 10-3m-10 2v3',
+  chart:'M4 3v17h17M8 15v-4m5 4V6m5 9V9',
+  code:'M8 7 3 12l5 5M16 7l5 5-5 5M14 3l-4 18',
+  text:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',
+  plane:'M3 13 20 4l-6 17-3-7zM11 14l9-10'
+};
+function icon(key){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+  p.setAttribute('d',symbols[key]);svg.append(p);return svg
 }
-for (const [key,t] of [['sector','全部领域'],['mode','全部使用方式']]){
+document.querySelectorAll('[data-icon]').forEach(el=>el.prepend(icon(el.dataset.icon)));
+const themes={study:'学习求职',life:'生活兴趣',create:'内容创作',office:'职场办公',business:'行业经营',dev:'开发入门'};
+const tabs={'全部':['all','grid'],'智能体':['agents','bot'],'工作台':['boards','desk'],'Skill':['skills','spark'],'解决方案':['solutions','layers'],'连接器':['connectors','plug'],'应用':['apps','app'],'入门':['guide','book']};
+const ids=['mock-interview','script-director','agent-coach','pace','resume-fit','trip-planner','word-dialogue','shop-review','run-splits','reading','shot-list','price','rag-review','research-guide','photo-editor','code-mentor','kitchen','story-ledger','event-producer','menu-gap','garden-log'];
+const rank=a=>ids.includes(a.id)?ids.indexOf(a.id):a.expert?50:a.pack?100:200;
+const ordered=[...catalog].sort((a,b)=>rank(a)-rank(b)),packs=ordered.filter(a=>a.pack);
+let kind='全部',theme='',onlyPack=false,starred=false,limit=18,found=[],saved=new Set(),timer;
+try{saved=new Set(JSON.parse(localStorage.getItem('wb-stars')||'[]'))}catch{}
+function notify(text){clearTimeout(timer);$('toast').textContent=text;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,4500)}
+$('edition').textContent=catalog.length+' 条资源，涵盖 '+new Set(catalog.map(a=>a.sector)).size+' 个领域。先用样例试一遍，再选需要的技能。';
+function setHash(h){if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}
+const rootHash=()=>starred?'saved':theme|| (kind==='全部'?'':tabs[kind][0]);
+function reset(){kind='全部';theme='';onlyPack=false;starred=false;$('q').value=$('sector').value=$('mode').value=''}
+function start(){reset();setHash('');render()}
+$('again').onclick=$('clear').onclick=start;
+for(const [key,t] of [['sector','全部领域'],['mode','全部使用方式']]){
   $(key).add(new Option(t,''));
   for(const x of [...new Set(catalog.map(a=>a[key]))].sort((a,b)=>a.localeCompare(b,'zh-CN')))$(key).add(new Option(x,x));
-  $(key).onchange=()=>{if(key==='sector')theme='';render()};
+  $(key).onchange=()=>{if(key==='sector')theme='';setHash(rootHash());render()}
 }
 for(const [key,title] of Object.entries(themes)){
-  const b=node('button',title);b.dataset.key=key;b.onclick=()=>{const prev=theme;reset();theme=prev===key?'':key;setHash(theme);render()};$('themes').append(b)
+  const b=node('button',title);b.dataset.key=key;b.onclick=()=>{theme=theme===key?'':key;$('sector').value='';setHash(rootHash());render()};$('themes').append(b)
 }
-for(const x of ['全部','工作台','解决方案','智能体','Skill','连接器','应用','入门']){
-  const b=node('button',x);b.onclick=()=>{kind=x;render()};$('nav').append(b)
+for(const [x,[anchor,sym]] of Object.entries(tabs)){
+  const b=node('button',x,'tab');b.dataset.key=x;b.prepend(icon(sym));b.onclick=()=>{kind=x;setHash(rootHash());render()};$('nav').append(b)
 }
-$('q').oninput=render;
-$('clear').onclick=()=>{reset();setHash('');render()};
+$('q').oninput=()=>render();
+document.onkeydown=e=>{if(e.key==='/'&&!$('box').open&&document.activeElement!==$('q')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('q').focus()}};
+document.querySelectorAll('.hot button').forEach(b=>b.onclick=()=>{reset();$('q').value=b.textContent;setHash('');render()});
 $('only').onclick=()=>{onlyPack=!onlyPack;render()};
+$('saved').onclick=()=>{const v=!starred;reset();starred=v;setHash(rootHash());render()};
+$('filter').onclick=()=>{$('refine').hidden=!$('refine').hidden;$('filter').setAttribute('aria-expanded',!$('refine').hidden)};
 $('close').onclick=()=>$('box').close();
+$('more').onclick=()=>{const first=limit;limit+=18;appendCards(first);$('grid').children[first]?.querySelector('button').focus({preventScroll:true})};
 function render(){
-  for(const b of [...$('nav').children,...$('themes').children,$('only')]){
-    const on=b.id==='only'?onlyPack:b.dataset.key?b.dataset.key===theme:b.textContent===kind;
+  for(const b of [...$('nav').children,...$('themes').children,$('only'),$('saved')]){
+    const on=b.id==='only'?onlyPack:b.id==='saved'?starred:b.dataset.key===theme||b.dataset.key===kind;
     b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)
   }
   const terms=$('q').value.trim().toLowerCase().split(/\s+/);
-  const list=ordered.filter(a=>(!onlyPack||a.pack)&&(!theme||a.tags.includes(themes[theme]))&&(kind==='全部'||kind===a.kind)&&['mode','sector'].every(k=>!$(k).value||a[k]===$(k).value)&&terms.every(t=>[a.kind,a.name,a.sector,a.desc,a.mode,a.prompt,a.sample,a.check,...a.tags,a.pack?.name].join(' ').toLowerCase().includes(t)));
-  $('grid').replaceChildren();$('total').textContent='找到 '+list.length+' 条 · '+list.filter(a=>a.pack).length+' 条可导入';
-  for(const a of list){
-    const card=node('button','','card');
-    const top=node('div','','spread');top.append(node('small',a.sector+'　/　'+a.kind));
-    if(a.pack)top.append(node('small',a.calc?'可导入搭建指令':'可导入','badge'));
-    card.append(top,node('b',a.name),node('span',a.desc),node('em',a.mode+'　↗'));
-    card.onclick=()=>{setHash(a.id);openItem(a)};$('grid').append(card)
+  found=ordered.filter(a=>(!starred||saved.has(a.id))&&(!onlyPack||a.pack)&&(!theme||a.tags.includes(themes[theme]))&&(kind==='全部'||kind===a.kind)&&['mode','sector'].every(k=>!$(k).value||a[k]===$(k).value)&&terms.every(t=>[a.kind,a.name,a.sector,a.desc,a.mode,a.prompt,a.sample,a.check,...a.tags,a.pack?.name,a.expert?'agent 智能体 专家':''].join(' ').toLowerCase().includes(t)));
+  const active=themes[theme]||$('sector').value||$('mode').value;
+  $('sectionName').textContent=starred?'我的收藏':$('q').value?'搜索结果':active||(kind==='全部'?'精选资源':kind==='智能体'?'智能体专区':kind);
+  $('filter').classList.toggle('selected',!!active);
+  $('clear').hidden=!($('q').value||active||onlyPack||starred);
+  $('total').textContent=found.length+' 条 · '+found.filter(a=>a.pack).length+' 条可导入';
+  $('grid').replaceChildren();limit=18;appendCards(0);
+  $('empty').hidden=!!found.length;
+  $('empty').querySelector('span').textContent=starred&&!saved.size?'点资源卡右上角的书签，就能把常用资源留在这里。':'没有符合条件的资源，试试别的关键词。'
+}
+function appendCards(first){
+  for(const a of found.slice(first,limit))$('grid').append(makeCard(a));
+  $('more').hidden=found.length<=limit;
+  $('more').textContent='查看更多 · 剩余 '+Math.max(0,found.length-limit)+' 条'
+}
+const choices={运动:'time',视频:'video',学习:'book',科研:'book',教育:'book',求职:'case',写作:'pen',旅行:'plane',摄影:'mountain',财务:'chart',研发:'code',采购:'chart',设计:'pen',办公:'text',独立开发:'code'};
+const tint=[['#dbf4eb','#09775d'],['#e7ecff','#425acd'],['#fbebd9','#b05b17'],['#eee4ff','#7d4ac1'],['#dff3f9','#126b95'],['#fee6e3','#b7354c']];
+function makeCard(a){
+  const c=node('article','','card'),brand=node('div','','brand'),title=node('h3'),open=node('button',a.name),meta=node('div','','meta');
+  if(a.expert){const pic=node('img','','portrait');pic.src=a.expert.avatar;pic.alt='';brand.append(pic)}
+  else{const tile=node('div','','tile');[tile.style.background,tile.style.color]=tint[Array.from(a.id).reduce((n,x)=>n+x.charCodeAt(0),0)%6];tile.append(icon(choices[a.sector]||tabs[a.kind][1]));brand.append(tile)}
+  const show=()=>{setHash(a.id);openItem(a)};
+  open.onclick=show;title.append(open);
+  meta.append(a.sector,node('i'),a.expert?'智能体':a.kind);
+  const info=node('div');info.append(title,meta);brand.append(info);
+  const mark=node('button','','mark');mark.append(icon('bookmark'));
+  function paint(){mark.classList.toggle('active',saved.has(a.id));mark.setAttribute('aria-label',(saved.has(a.id)?'取消收藏':'收藏')+a.name);mark.setAttribute('aria-pressed',saved.has(a.id))}
+  paint();mark.onclick=()=>{
+    if(saved.has(a.id))saved.delete(a.id);else saved.add(a.id);
+    try{localStorage.setItem('wb-stars',JSON.stringify([...saved]))}catch{notify('当前环境仅在此页面保留收藏')}
+    if(starred){const prev=limit;render();if(prev>limit){const offset=limit;limit=prev;appendCards(offset)}}else paint()
+  };
+  const actions=node('div','','spread'),detail=node('button',a.calc?'立即试算':a.expert?'查看角色':'查看详情','plain');
+  detail.onclick=show;detail.append(icon('right'));actions.append(detail);
+  if(a.pack){
+    const imp=node('button',a.calc?'导入搭建指令':'导入 Skill','light');
+    imp.prepend(icon('download'));imp.setAttribute('aria-label',imp.textContent+' · '+a.name);
+    imp.onclick=()=>quickImport(a,imp);actions.append(imp)
+  }else{
+    const go=node('a',a.prompt?'配置指南':a.mode,'btn');go.append(icon('arrow'));go.href=a.link;go.target='_blank';go.rel='noopener noreferrer';actions.append(go)
   }
-  if(!list.length)$('grid').append(node('p','没有匹配结果，试试重置筛选或换个关键词。'))
+  c.append(brand,mark,node('p',a.desc),actions);return c
 }
 function amount(s,money){
   if(!(money?/^\d{1,10}(\.\d{1,2})?$/:/^\d{1,10}$/).test(s))return null;
@@ -188,32 +322,43 @@ async function writeSkills(dir,items){
 }
 function installControls(getItems){
   const section=node('section','','installer');
-  const button=node('button','一键导入到本机','primary'),msg=node('div','','result');
+  const button=node('button','导入所选 Skill','primary'),msg=node('div','','result');
   msg.setAttribute('role','status');
   const guide=node('a','导入与卸载说明 ↗');
   guide.href='https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md';guide.target='_blank';guide.rel='noopener noreferrer';
-  section.append(node('p','选择 WorkBuddy 的技能目录（用户主目录下的 .workbuddy/skills）。仅写入所选技能的 SKILL.md，同名跳过。权限由浏览器确认，客户端识别后才可使用。'),button,'　',guide,msg);
+  section.append(node('p','选择用户目录下的 .workbuddy/skills，仅添加所选 SKILL.md，同名跳过。写入后请在客户端核对。'),button,' ',guide,msg);
   if(typeof window.showDirectoryPicker!=='function'){
-    button.disabled=true;msg.textContent='当前环境不支持目录授权。请用桌面 Chrome 或 Edge 打开，或下载单个 ZIP 后在 WorkBuddy 的「添加技能 → 上传技能」中导入。'
+    button.disabled=true;msg.textContent='当前浏览器不支持目录写入。请下载单包，在 WorkBuddy 的「添加技能 → 上传技能」中选择 ZIP。'
   }
   button.onclick=async()=>{
     const list=getItems();
     if(!list.length){msg.textContent='请先勾选要导入的技能。';return}
-    button.disabled=true;
-    try{
-      const dir=await window.showDirectoryPicker({mode:'readwrite'});
-      const results=await writeSkills(dir,list);
-      msg.textContent=results.join('\n')+'\n到 WorkBuddy 的「已安装」核对。若没有显示，请重启客户端或改为上传单个 ZIP。'
-    }catch(e){msg.textContent=e.name==='AbortError'?'已取消选择。':e.name==='Error'?e.message:'未获写入权限，可使用单包 ZIP 手动上传。'}
-    finally{button.disabled=false}
+    await importItems(list,button,text=>msg.textContent=text)
   };
   return section
 }
-function zipButton(a){
-  const b=node('button','下载单包 ZIP');
+let busy=false;
+async function importItems(list,button,report){
+  if(busy){report('请等当前导入完成');return}
+  busy=true;button.disabled=true;
+  try{
+    const directory=await window.showDirectoryPicker({mode:'readwrite',id:'workbuddy-skills'});
+    const result=await writeSkills(directory,list);
+    report(result.join('\n')+'\n请到 WorkBuddy「技能 → 已安装」核对。')
+  }catch(e){report(e.name==='AbortError'?'已取消选择。':e.name==='Error'?e.message:'无法写入，可在详情中下载单包 ZIP。')}
+  finally{busy=false;button.disabled=false}
+}
+function quickImport(a,b){
+  if(typeof window.showDirectoryPicker!=='function'){setHash(a.id);openItem(a);return}
+  notify('请选择用户目录下的 .workbuddy/skills 文件夹，同名技能会跳过。');
+  return importItems([a],b,notify)
+}
+function zipButton(a,expert=false){
+  const data=expert?a.expert:a.pack;
+  const b=node('button',expert?'下载专家开发包':'下载单包 ZIP');
   b.onclick=()=>{
-    const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(a.pack.b64),c=>c.charCodeAt(0))],{type:'application/zip'}));
-    const link=node('a');link.download=a.pack.name+'.zip';link.href=u;link.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
+    const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(data.b64),c=>c.charCodeAt(0))],{type:'application/zip'}));
+    const link=node('a');link.download=data.name+'.zip';link.href=u;link.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
   };return b
 }
 function showPacks(){
@@ -224,7 +369,7 @@ function showPacks(){
   const update=()=>{status.textContent='已选 '+selected.size+' 项'};
   const refresh=()=>{
     choose.replaceChildren();
-    for(const a of packs.filter(a=>[a.name,a.sector,...a.tags,a.desc,a.pack.name].join(' ').toLowerCase().includes(find.value.trim().toLowerCase()))){
+    for(const a of packs.filter(a=>[a.kind,a.name,a.sector,...a.tags,a.desc,a.pack.name].join(' ').toLowerCase().includes(find.value.trim().toLowerCase()))){
       const row=node('div','', 'pickrow'),label=node('label'),check=node('input'),details=node('details');check.type='checkbox';check.checked=selected.has(a);
       check.onchange=()=>{if(check.checked)selected.add(a);else selected.delete(a);update()};
       label.append(check,' '+a.sector+' · '+a.name+(a.calc?'（搭建指令）':''));
@@ -233,7 +378,7 @@ function showPacks(){
     if(!choose.children.length)choose.append(node('p','未找到技能，请换个关键词。'));
     update()
   };
-  for(const title of ['全部',...Object.values(themes)]){
+  for(const title of ['全部','智能体',...Object.values(themes)]){
     const b=node('button',title);b.onclick=()=>{find.value=title==='全部'?'':title;refresh()};group.append(b)
   }
   find.oninput=refresh;
@@ -244,41 +389,48 @@ function showPacks(){
   refresh();$('box').showModal();$('box').scrollTop=0
 }
 $('import').onclick=()=>{setHash('import');showPacks()};
+function copyControl(label,text){
+  const b=node('button',label,'light');
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(text);b.textContent='已复制';setTimeout(()=>b.textContent=label,2000)}
+    catch{const t=node('textarea');t.value=text;t.setAttribute('aria-label','请手动复制');b.after(t);t.select();b.textContent='请手动复制'}
+  };return b
+}
 function openItem(a){
-  $('label').textContent=[a.kind,a.sector,a.mode].join('　/　');$('title').textContent=a.name;
+  $('label').textContent=[a.kind,a.sector,a.expert?'可导入角色技能':a.mode].join('　/　');$('title').textContent=a.name;
   const wrap=$('detail');wrap.replaceChildren(node('p',a.desc));
+  if(a.calc)workbench(a,wrap);
   if(a.pack){
-    const details=node('details');
-    const panel=installControls(()=>[a]);
-    const install=panel.querySelector('button');install.textContent=a.calc?'一键导入搭建指令':'一键导入此技能';
-    install.after(' ',zipButton(a));
-    details.append(node('summary','查看 SKILL.md 原文'),node('pre',a.pack.body));
+    const details=node('details'),panel=installControls(()=>[a]);
+    const install=panel.querySelector('button');install.textContent=a.calc?'导入工作台搭建指令':'导入 Skill';
+    install.after(' ',zipButton(a));details.append(node('summary','查看 SKILL.md 原文'),node('pre',a.pack.body));
     wrap.append(details,panel)
   }
-  if(a.calc)workbench(a,wrap);
+  if(a.expert){
+    const text='请协助我在 WorkBuddy 中创建一位个人专家。\n名称：'+a.name+'\n专业领域：'+a.sector+'\n工作要求：'+a.prompt+'\n首次对话请询问任务和可用材料。仅使用用户提供的内容，不添加外部连接器。请先展示配置让我核对。';
+    const actions=node('div','','actions');
+    actions.append(copyControl('复制专家配置',text),zipButton(a,true));
+    wrap.append(node('h3','在「我的专家」里创建角色'),node('p','复制配置，在 WorkBuddy 的「我的专家 → 创建专家」中粘贴并核对。专家开发包供开放平台开发者使用，不能当作 Skill 上传。'),actions)
+  }
   if(a.prompt){
     const text=a.prompt+'\n\n以下是虚构样例，请仅用样例演练，不调用外部服务。\n'+a.sample;
-    const pre=node('pre',text),copy=node('button','复制指令与样例','primary'),msg=node('span');msg.id='status';msg.setAttribute('role','status');
-    copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent=' 已复制'}catch{window.getSelection().selectAllChildren(pre);msg.textContent=' 已选中，请手动复制'}};
-    wrap.append(node('h3',a.calc?'让 WorkBuddy 做同款':'在 WorkBuddy 新任务中试用'),pre,copy,msg,node('p','验收参考　'+a.check))
+    wrap.append(node('h3',a.calc?'让 WorkBuddy 做同款':'试用示例'),node('pre',text),copyControl('复制指令与样例',text),node('p','验收参考　'+a.check))
   }
   if(a.link&&!a.pack){
-    const link=node('a',a.prompt?'官方配置指南 ↗':'查看原文 ↗','btn');
-    link.href=a.link;link.rel='noopener noreferrer';link.target='_blank';
-
-    wrap.append(link)
+    const link=node('a',a.prompt?'官方配置指南 ↗':'查看原文 ↗','btn primary');link.href=a.link;link.rel='noopener noreferrer';link.target='_blank';wrap.append(link)
   }
   $('box').showModal();$('box').scrollTop=0
 }
-render();
 function route(){
   const id=location.hash.slice(1);
   if(id==='import'&&!$('box').open){showPacks();return}
   if(Object.hasOwn(themes,id)){reset();theme=id;render();return}
-  const item=catalog.find(a=>'#'+a.id===location.hash);
-  if(item&&!$('box').open)openItem(item);
+  if(id==='saved'){reset();starred=true;render();return}
+  const tab=Object.keys(tabs).find(k=>tabs[k][0]===id);
+  if(tab||!id){reset();kind=tab||'全部';render();const el=$('nav').querySelector('.selected');if(el)$('nav').scrollLeft=Math.max(0,el.offsetLeft-$('nav').offsetLeft-20);return}
+  const item=catalog.find(a=>a.id===id);if(item&&!$('box').open)openItem(item)
 }
-$('box').addEventListener('close',()=>{if(location.hash)setHash(theme)});
+$('box').addEventListener('close',()=>setHash(rootHash()));
 window.addEventListener('hashchange',route);
-route();
-</script></html>
+render();route();
+</script></body></html>
