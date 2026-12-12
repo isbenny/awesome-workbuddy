@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>WorkBuddy 企业实用资源库 · Benny</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"PingFang SC",sans-serif;color:#152e30;background:#f5f7f5}
+main,header{max-width:1190px;margin:auto;padding:0 28px}header,nav,.spread{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{padding-block:23px;font-size:14px}b{font-weight:680}a{color:#006453;text-underline-offset:4px}
+header b{font-size:18px;letter-spacing:-.5px}header b:before{content:"";width:17px;height:17px;display:inline-block;margin-right:10px;background:linear-gradient(135deg,#00785a 45%,transparent 45% 55%,#00785a 55%);border-radius:4px}
+.hero{background:#103d37;color:white;border-radius:20px;padding:34px 40px;position:relative;overflow:hidden;isolation:isolate}
+.hero svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:#b5fa8a}
+.hero small{color:#ccf691;letter-spacing:2px;font:600 12px ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.25;letter-spacing:-1px;margin:12px 0}
+.hero p{color:#d3e6db;margin:0 0 24px}
+input,button,textarea,select,.btn{font:inherit;color:inherit;border:1px solid #d7e1db;background:white;border-radius:10px;padding:9px 13px}
+button,select,.btn{cursor:pointer}button:hover,select:hover,.btn:hover{border-color:#008361}
+input{width:100%;max-width:580px;color:#142f2c;padding:14px 19px;border:none;font-size:16px}
+nav{justify-content:start;gap:6px;margin:22px 0 16px}nav button{background:none;border-color:transparent}
+.selected,.primary{background:#07634f;color:white;border-color:#07634f}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select{font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;margin:16px 0}
+.card{background:white;border:1px solid #dee5e0;border-radius:15px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:start}
+.card:hover{box-shadow:0 5px 18px #103d370d;transform:translateY(-2px)}.card b{font-size:20px;line-height:1.35}
+.card span{color:#526461;font-size:14px;flex:1}.card em{font-size:13px;font-weight:600;color:#007354;font-style:normal}
+small,footer{font-size:13px;color:#546c65}footer{padding:24px 0 40px}
+dialog{max-width:760px;width:94%;border:none;border-radius:18px;padding:26px;color:inherit;max-height:90vh}
+dialog::backdrop{background:#02231f90}h2{margin:10px 0 6px}textarea{width:100%;min-height:145px;font-family:ui-monospace,monospace}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ef;padding:16px;border-radius:10px}
+table{width:100%;text-align:left;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{padding:7px;border-bottom:1px solid #dfe5e3;overflow-wrap:anywhere}tr.warn{color:#984305;background:#fff7ed}
+.btn{display:inline-block;text-decoration:none}#status{color:#00624a}
+@media(max-width:700px){main,header{padding-inline:14px}.hero{padding:24px 18px}.hero svg{opacity:.13}nav button{padding:6px 10px}dialog{padding:16px}header b{font-size:16px}.card{padding:16px}nav{gap:2px}.hero p{font-size:14px}}
+</style>
+<header><b>Awesome WorkBuddy</b><div><a href="https://github.com/isbenny/awesome-workbuddy">GitHub ↗</a>　<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md">推荐资源</a></div></header>
+<main><section class="hero">
+<svg viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+<defs><path id="sheet" d="M30 128 214 38l181 90-181 90Z"/><g id="layer"><use href="#sheet" fill="#103d37"/><path d="M88 100l181 90M148 70l180 91M90 157l184-89M151 187l184-89" opacity=".5"/></g></defs>
+<use href="#layer" y="75" opacity=".4"/><use href="#layer" y="43" opacity=".7"/><use href="#layer" y="11"/><path d="m148 140 62-30 61 30-62 30Z" fill="#c5f38d"/><path d="m210 110 64-31 61 30-64 31Z" fill="#4abd85"/>
+</svg>
+<small id="edition"></small><h1>今天要解决什么问题？</h1>
+<p>按行业找工作台，带着样例试一遍，再交给 WorkBuddy 改造。</p>
+<input placeholder="搜索任务、行业或工具，如 报价、工单、MCP" aria-label="搜索资源" type="search" id="q"></section>
+<nav id="nav" aria-label="资源分类"></nav>
+<div class="spread"><div class="filters"><select id="sector" aria-label="行业"></select><select id="mode" aria-label="使用方式"></select><button id="clear">重置</button></div><small id="total" aria-live="polite"></small></div>
+<section id="grid"></section><footer>由 Benny 整理 · 非腾讯官方 · 2026.12.12　｜　试算仅在当前页面进行，关闭即清除。外链与下载需要联网，请用虚构资料验证权限。</footer></main>
+<dialog id="box" aria-labelledby="title"><div class="spread"><small id="label"></small><button id="close">关闭 ×</button></div><h2 id="title"></h2><div id="detail"></div></dialog>
+<script>
+const catalog=/*CATALOG*/[];
+const $=id=>document.getElementById(id);
+const node=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
+let kind='全部';
+$('edition').textContent='WORKBUDDY   /   '+catalog.length+' RESOURCES';
+for (const [key,t] of [['sector','全部行业与岗位'],['mode','全部使用方式']]){
+  $(key).add(new Option(t,''));
+  for(const x of new Set(catalog.map(a=>a[key])))$(key).add(new Option(x,x));
+  $(key).onchange=render;
+}
+for(const x of ['全部','工作台','解决方案','智能体','Skill','连接器','应用']){
+  const b=node('button',x);b.onclick=()=>{kind=x;render()};$('nav').append(b)
+}
+$('q').oninput=render;
+$('clear').onclick=()=>{kind='全部';$('q').value=$('sector').value=$('mode').value='';render()};
+$('close').onclick=()=>$('box').close();
+function render(){
+  for(const b of $('nav').children){let on=b.textContent===kind;b.className=on?'selected':'';b.setAttribute('aria-pressed',on)}
+  const terms=$('q').value.trim().toLowerCase().split(/\s+/);
+  const list=catalog.filter(a=>(kind==='全部'||kind===a.kind)&&['mode','sector'].every(k=>!$(k).value||a[k]===$(k).value)&&terms.every(t=>Object.values(a).join(' ').toLowerCase().includes(t)));
+  $('grid').replaceChildren();$('total').textContent='找到 '+list.length+' 条资源';
+  for(const a of list){
+    const card=node('button','','card');
+    card.append(node('small',a.sector+'　/　'+a.kind),node('b',a.name),node('span',a.desc),node('em',a.mode+'　↗'));
+    card.onclick=()=>openItem(a);$('grid').append(card)
+  }
+  if(!list.length)$('grid').append(node('p','没有匹配结果，试试重置筛选或换个关键词。'))
+}
+function amount(s,money){
+  if(!(money?/^\d{1,10}(\.\d{1,2})?$/:/^\d{1,10}$/).test(s))return null;
+  if(!money)return Number(s);
+  const [major,minor='']=s.split('.');return Number(major)*100+Number(minor.padEnd(2,'0'))
+}
+function assess(op,x,y){
+  const d=y-x,abs=Math.abs(d),cash=(abs/100).toFixed(2);
+  switch(op){
+    case 'price':return [!d?'持平':(d>0?'涨价 ':'降价 ')+cash,d>0];
+    case 'stock':return [!d?'一致':(d>0?'多收 ':'短收 ')+abs,!!d];
+    case 'bill':return [!d?'结清':(d>0?'多收 ':'待收 ')+cash,!!d];
+    case 'ads':return y?[(x/y).toFixed(2)+' 倍',x===0]:['不可计算 · 零投放',true];
+    case 'sales':return [d===0?'今日跟进':d<0?'逾期 '+abs+' 天':'还有 '+d+' 天',d<=0];
+    case 'sla':return [d===0?'已到期':d<0?'超时 '+abs+' 小时':'剩余 '+d+' 小时',d<=2]
+  }
+}
+function calculate(a,raw){
+  const header=a.sample.split('\n')[0],money=['price','bill','ads'].includes(a.calc);
+  const rows=raw.split(/\r?\n/).map((line,i)=>({n:i+1,line,c:(line.includes('\t')?line.split('\t'):line.trim().split(/ +/)).map(s=>s.trim())})).filter(r=>r.line.trim());
+  if(rows.length&&rows[0].c.join(' ')===header)rows.shift();
+  const cnt=new Map();
+  for(const {c} of rows)cnt.set(c[0],(cnt.get(c[0])||0)+1);
+  return rows.map(({n,c,line})=>{
+    const [id,left,right]=c,x=amount(left,money),y=amount(right,money);
+    const [result,alert]=c.length!==3||!id?['请核对三列',true]:cnt.get(id)>1?['重复编号',true]:x===null||y===null?['缺失或格式错误',true]:assess(a.calc,x,y);
+    return {n,id,line,result,alert}
+  })
+}
+function workbench(a,wrap){
+  const area=node('textarea');area.value=a.sample;area.setAttribute('aria-label','数据');
+  const line=node('div','','filters'),flag=node('input'),label=node('label',' 仅看提醒'),exp=node('button','导出全部 JSON'),out=node('div'),info=node('small');
+  flag.type='checkbox';flag.style.width='auto';label.prepend(flag);line.append(label,exp,info);
+  const draw=()=>{
+    const all=calculate(a,area.value);info.textContent=all.length+' 行 · '+all.filter(r=>r.alert).length+' 条提醒';exp.disabled=!all.length;
+    const tbl=node('table'),tr=node('tr');
+    for(const v of ['行号',a.sample.split(' ')[0],'结果'])tr.append(node('th',v));tbl.append(tr);
+    for(const r of all.filter(r=>!flag.checked||r.alert)){
+      const row=node('tr','',r.alert?'warn':'');for(const v of [r.n,r.id,r.result])row.append(node('td',v));tbl.append(row)
+    }
+    out.replaceChildren(tbl)
+  };
+  exp.onclick=()=>{
+    const url=URL.createObjectURL(new Blob([JSON.stringify({name:a.name,rows:calculate(a,area.value)},null,2)],{type:'application/json'}));
+    const link=node('a');link.href=url;link.download=a.calc+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+  };
+  area.oninput=flag.onchange=draw;
+  wrap.append(node('b',a.sample.split('\n')[0]),node('p','按上面顺序粘贴三列，用制表符或空格隔开，可省去表头。金额最多两位小数，数量与天数用非负整数，缺值填 -。'),area,line,out);draw()
+}
+function openItem(a){
+  $('label').textContent=[a.kind,a.sector,a.mode].join('　/　');$('title').textContent=a.name;
+  const wrap=$('detail');wrap.replaceChildren(node('p',a.desc));
+  if(a.calc)workbench(a,wrap);
+  if(a.prompt){
+    const text=a.prompt+'\n\n以下是虚构样例，请仅用样例演练，不调用外部服务。\n'+a.sample;
+    const pre=node('pre',text),copy=node('button','复制指令与样例','primary'),msg=node('span');msg.id='status';msg.setAttribute('role','status');
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent=' 已复制'}catch{window.getSelection().selectAllChildren(pre);msg.textContent=' 已选中，请手动复制'}};
+    wrap.append(node('h3',a.calc?'让 WorkBuddy 做同款':'在 WorkBuddy 新任务中试用'),pre,copy,msg,node('p','验收参考　'+a.check))
+  }
+  if(a.link){
+    const link=node('a',a.slug?'下载 Skill ZIP ↗':a.prompt?'官方配置指南 ↗':'查看原文 ↗','btn');
+    link.href=a.link;link.rel='noopener noreferrer';link.target='_blank';
+    if(a.slug)wrap.append(node('p','仅含指令，尚未在客户端导入验收。检查内容后在技能管理中上传单个 ZIP。'));
+    wrap.append(link)
+  }
+  $('box').showModal();$('box').scrollTop=0
+}
+render();
+function route(){
+  const item=catalog.find(a=>'#'+a.id===location.hash);
+  if(item&&!$('box').open)openItem(item);
+}
+$('box').addEventListener('close',()=>{if(location.hash&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)});
+window.addEventListener('hashchange',route);
+route();
+</script></html>
