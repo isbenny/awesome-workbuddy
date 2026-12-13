@@ -92,7 +92,6 @@ function applyModel(c,text,out){
   if(out.nav!=='keep'&&(!narrow||/导航|栏|菜单/.test(text)))next.nav=out.nav;
   if(out.size!=='keep'&&(!narrow||/密度|紧凑|宽松|舒展|间距|留白/.test(text)))next.size=out.size;
   if(out.first!=='keep'&&(!narrow||/先看|前面|优先|置顶|首屏|放在/.test(text)))focusPanel(next,out.first);
-  if(/\d/.test(text)&&!/(?:保留|不改|保持)(?:原来)?(?:的)?阈值/.test(text)&&['shop','ads'].includes(id)&&out.limit>=0&&out.limit<=(id==='shop'?100:999))next.limit=Math.round(out.limit*10)/10;
   // Explicit settings override inference. Never insert model prose into executable links.
   return matchIdea(text,next.b,next,next.b).c
 }
@@ -223,6 +222,10 @@ function createAssistant({box,read,apply,question,feedback,go,rememberIdea}){
         if(ctrl.signal.aborted)return;
         next=applyModel(c,text,out);
         note=out.scene!=='keep'&&out.scene!==next.b.formula?'模型判断与需求冲突，已按业务条件匹配。建议'+next.b.action+'。':out.suggestion.slice(0,120)
+      }
+      if(explicitLimits(text,next.b.formula).size>1){
+        feedback.textContent='检测到多个阈值，请只保留一个，或在「资料转工作台」中逐项比较。';
+        return
       }
       if(stamp!==snapshot(read())||question.value.trim()!==text){feedback.textContent='配置或需求已变化，请重新生成建议。';return}
       feedback.textContent='';

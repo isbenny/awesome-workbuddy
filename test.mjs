@@ -287,3 +287,12 @@ for(const [id,limit,base,amount,diff] of [['shop',8.2,100,8.2,0.01],['ads',1.1,1
   assert.equal(h.analyze(c,[row]).flags.length,1)
 }
 console.log('OK • source lines, threshold conflicts, privacy, 12 scenes and exact monetary boundaries');
+for(const input of ['最近 7 天，按渠道看退款率','保留阈值，最近 3 天','投影屏 1080p，换像素风','退款率不超过 7%','退款率超过 7 天','点击率超过 7%']){
+  assert.equal(ai.applyModel(shop,input,{...response,limit:7}).limit,8,input)
+}
+assert.equal(ai.applyModel(shop,'退款率改为 7.5%',response).limit,7.5);
+assert.equal(ai.applyModel(shop,'退款率超过 7%，退款率超过 9%',response).limit,8);
+const advertising=h.boardConfig(h.boardList.find(b=>b.formula==='ads'));
+assert.equal(ai.applyModel(advertising,'ROAS 低于 1.8',response).limit,1.8);
+assert.equal(ai.applyModel(advertising,'广告费低于 50 元',response).limit,2);
+console.log('OK • explicit threshold overrides, unrelated windows and conflicting numbers');

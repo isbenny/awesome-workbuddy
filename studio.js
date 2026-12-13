@@ -74,6 +74,22 @@ function boardConfig(b){
     bars:!['shop','ads','cash','content'].includes(b.formula),trend:['shop','ads','cash','content'].includes(b.formula),ring:true,alerts:true,kanban:['progress','daily','jobs','service','content','deal'].includes(b.formula)}
   setLook(c,defaultLooks[b.formula]);return c
 }
+// A model-supplied number, date, or window size is not a threshold.
+function explicitLimits(text,formula){
+  const values=new Set(),q=text.toLowerCase().normalize('NFKC');
+  if(!['shop','ads'].includes(formula)||/(保留|不改|保持|别动|不要改)(原来)?的?(退款率|roas)?阈值/.test(q))return values;
+  const shop=formula==='shop';
+  const pattern=shop?
+    /(?:退款率\s*[,、]?\s*(?:超过|高于|大于|>|改为|改成|设为|调到)|阈值\s*(?:改为|设为|改成|调到)?|超过|高于|大于|>)\s*(\d{1,3}(?:\.\d)?)\s*%/g:
+    /(?:roas\s*[,、]?\s*(?:低于|小于|<|改为|改成|设为|调到)|阈值\s*(?:改为|设为|改成|调到)?|低于|小于|<)\s*(\d{1,3}(?:\.\d)?)(?![\d.])\s*(倍)?/g;
+  for(const m of q.matchAll(pattern)){
+    if(/(?:不要|不|取消|不可|不能)\s*$/.test(q.slice(0,m.index)))continue;
+    if(!/^(退款率|roas|阈值)/.test(m[0])&&!/(?:^|[,、。;])\s*$/.test(q.slice(0,m.index)))continue;
+    if(!shop&&!m[2]&&(!/^(roas|阈值)/.test(m[0])||/^[%元天件笔万千]/.test(q.slice(m.index+m[0].length).trim())))continue;
+    if(+m[1]<=(shop?100:999))values.add(+m[1])
+  }
+  return values
+}
 function matchIdea(idea,current,previous,forced){
   const q=idea.toLowerCase().trim().replace(/不要(?:像素风?|苹果风?|apple风?|深色|暗色|纸感|拼贴|商务)/g,'');
   const scores=boardList.map(b=>[b,b.keywords.reduce((n,w)=>n+(q.includes(w.toLowerCase())?w.length:0),0)]);
@@ -106,9 +122,8 @@ function matchIdea(idea,current,previous,forced){
   for(const [k,w] of Object.entries({graphs:'图表|趋势',alerts:'预警|异常|提醒',kanban:'看板',ledger:'明细|表格'})){
     if(new RegExp('(?:先看|优先看|优先展示|首屏放)(?:'+w+')|(?:'+w+')(?:优先|置顶|放前面)').test(q))focusPanel(c,k)
   }
-  const m=q.match(/(?:超过|高于|大于|低于|小于|阈值|>|<)\s*(\d{1,3}(?:\.\d)?)(?![\d.])\s*(%|％|倍)?/);
-  if(m&&((c.b.formula==='shop'&&+m[1]<=100&&m[2]!=='倍'&&!/低于|小于|</.test(m[0]))||
-    (c.b.formula==='ads'&&!/超过|高于|大于|>/.test(m[0])&&!/[％%]/.test(m[0]))))c.limit=+m[1];
+  const limits=explicitLimits(q,c.b.formula);
+  if(limits.size===1)c.limit=[...limits][0];
   return {c,matched:!!score}
 }
 function rule(c){
