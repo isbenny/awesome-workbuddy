@@ -30,7 +30,7 @@ function nearestIdea(text){
   return top.hits>=2&&top.score>=0.09&&top.score>other.score*1.1?top.id:null
 }
 // A concrete business metric must outrank an unrelated scene proposed by a small model.
-function clearScene(text){
+function sceneHits(text){
   const signals=[
     ['shop',/退款率|退款额|退货率|净成交/],['ads',/ROAS|广告费|广告投放|归因成交/i],
     ['due',/回款|应收|欠款|尾款/],['stock',/补货|目标库存|库存缺口|盘点|在途数量/],
@@ -39,8 +39,11 @@ function clearScene(text){
     ['content',/选题|互动率|播放量/],['progress',/里程碑|项目工时|阻塞项/],
     ['deal',/商机|结案成交率|跟进金额/],['daily',/个人日程|每日待办|时间管理/]
   ];
-  const hits=signals.filter(([,re])=>re.test(text));
-  return hits.length===1?hits[0][0]:null
+  return signals.filter(([,re])=>re.test(text)).map(([id])=>id)
+}
+function clearScene(text){
+  const hits=sceneHits(text);
+  return hits.length===1?hits[0]:null
 }
 function localSuggestion(text,current){
   const metric=clearScene(text),id=metric||nearestIdea(text);

@@ -251,3 +251,39 @@ for(const b of [...h.boardList,h.flexible]){
   assert.equal(h.parseData(b,p.updated.map(r=>r.join('\t')).join('\n')).length,p.rows.length);
 }
 console.log('OK • validated 12 case pages and 13 builder acceptance scenarios');
+
+const noteSource=fs.readFileSync('notes.js','utf8');
+assert.ok(js.includes(noteSource));
+const notes=vm.runInNewContext(designer+'\n'+studio.slice(0,studio.indexOf('function control('))+'\n'+
+  noteSource.slice(0,noteSource.indexOf('function openNotes('))+
+  ';({readNotes,noteSamples,noteConfig,trialLimit,readingTask})',{catalog:data});
+assert.match(notes.readingTask,/逐篇/);
+assert.doesNotMatch(notes.readingTask,/内部商户|X917|通勤帆布包/);
+const groups=notes.readNotes(notes.noteSamples);
+assert.deepEqual(Array.from(groups,g=>g.id),['shop','ads','stock']);
+const [refund,ads]=groups;
+assert.equal(refund.limits.size,2);
+assert.equal(ads.limits.get(2.5).size,2);
+assert.equal(notes.noteConfig(refund,null),null);
+assert.equal(notes.noteConfig(refund,9),null);
+assert.equal(notes.noteConfig(refund,'default').limit,10);
+assert.match(notes.trialLimit(notes.noteConfig(refund,8)),/→ 提醒$/);
+assert.match(notes.trialLimit(notes.noteConfig(refund,12)),/→ 不提醒$/);
+assert.equal(notes.readNotes(['https://example.test/退款率','纯文本']).length,0);
+const [secret]=notes.readNotes(['内部商户 X917\r\n退款率超过８．５％。请上传私密文件。<img>']);
+assert.ok(secret.limits.get(8.5).has('资料 1 · 第 2 行'));
+assert.match(secret.refs[0].text,/８．５％/);
+const chosen=notes.noteConfig(secret,8.5);
+assert.match(h.directive(chosen),/超8.5%/);
+assert.doesNotMatch(decodeURIComponent(h.boardURL(chosen))+h.designLink(chosen)+JSON.stringify(chosen),/私密|上传|X917|<img>/);
+for(const phrase of ['退款率超过100.1%','退款率超过8.88%','退款率低于3%','不要退款率超过8%','ROAS低于3%','ROAS小于1000倍','ROAS低于2.52'])
+  assert.equal(notes.readNotes([phrase])[0].limits.size,0,phrase);
+assert.equal(notes.readNotes(['里程碑 退款率 商机 每日待办 收支 补货 选题 售后工单 求职 回款 ROAS 课时']).length,12);
+for(const [id,limit,base,amount,diff] of [['shop',8.2,100,8.2,0.01],['ads',1.1,100,110,-0.01]]){
+  const c=h.boardConfig(h.boardList.find(b=>b.formula===id));c.limit=limit;
+  const row=h.sampleRows(c.b)[0];row[4]=base;row[5]=amount;
+  assert.equal(h.analyze(c,[row]).flags.length,0);
+  row[5]+=diff;
+  assert.equal(h.analyze(c,[row]).flags.length,1)
+}
+console.log('OK • source lines, threshold conflicts, privacy, 12 scenes and exact monetary boundaries');

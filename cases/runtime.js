@@ -138,6 +138,7 @@ function analyze(c,rows,today=dayKey()){
   const cash=n=>'¥'+num(n);
   const n=rows.length,done=rows.filter(r=>r[3]===states.at(-1));
   const x=total(rows,4),y=total(rows,5);
+  // Compare integer cents against tenths of a percent or multiple, including exact ties.
   const entries=rows.map(r=>{
     const [name,group,date,status,a,z]=r,s=states.indexOf(status),open=s<states.length-1;
     const late=open&&date<today,delta=round(a-z);
@@ -146,7 +147,7 @@ function analyze(c,rows,today=dayKey()){
       case 'custom':
         value=ratio(z,a);alert=date<=today&&z<a?'未达标':!a?'核对目标':'';break;
       case 'shop':
-        value=ratio(z,a);alert=!a?'核对零支付':z>a?'退款超支付':z*100>a*c.limit?'退款率偏高':'';break;
+        value=ratio(z,a);alert=!a?'核对零支付':z>a?'退款超支付':Math.round(z*100)*1000>Math.round(a*100)*Math.round(c.limit*10)?'退款率偏高':'';break;
       case 'cash':
         value=cash(delta);weight=z;alert=(a>0)===(z>0)?'核对收支':open?'待入账':'';break;
       case 'stock':
@@ -161,7 +162,7 @@ function analyze(c,rows,today=dayKey()){
       case 'jobs':
         value=num(a)+' 轮';alert=s<2&&date<=today?'待回访':'';break;
       case 'ads':
-        value=a?(z/a).toFixed(2)+'×':'—';alert=!a?'核对花费':z<a*c.limit?'回报偏低':'';break;
+        value=a?(z/a).toFixed(2)+'×':'—';alert=!a?'核对花费':Math.round(z*100)*10<Math.round(a*100)*Math.round(c.limit*10)?'回报偏低':'';break;
       case 'learn':
         value=ratio(z,a);alert=!a||z>a?'核对课时':(s===2)!==(a===z)||s===0&&z>0?'核对状态':date<=today&&z<a?'课时不足':'';break;
       case 'service':

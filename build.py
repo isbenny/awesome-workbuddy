@@ -73,7 +73,7 @@ assert len({piece['id'] for piece in gallery})==len(gallery)
 fixtures=json.loads((root/'cases.json').read_text())
 assert set(fixtures)=={piece['id'] for piece in gallery}
 page=(root/'template.html').read_text().replace('/*CASES*/{}',json.dumps(fixtures,ensure_ascii=False).replace('<',r'\u003c')).replace('/*GALLERY*/[]',json.dumps(gallery,ensure_ascii=False).replace('<',r'\u003c'))
-for file in ('pixels.js','studio.js','studio.css','gallery.js','gallery.css','designer.js','checks.js'):
+for file in ('pixels.js','studio.js','studio.css','gallery.js','gallery.css','designer.js','checks.js','notes.js','notes.css'):
     page=page.replace('/*'+file+'*/',(root/file).read_text())
 save('index.html',page.replace('ARTWORK_URI',uri(png(scene))).replace('/*CATALOG*/[]',json.dumps(data,ensure_ascii=False,indent=1).replace('<',r'\u003c')))
 case_site.build(root,gallery,fixtures,[a['board'] for a in data if a.get('board')])
@@ -91,13 +91,19 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
-**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-13　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 {nav}
+
+## 从资料提取工作台规则
+
+[**试试资料转工作台 →**](https://isbenny.github.io/awesome-workbuddy/#notes)　·　[提取规则与限制](STUDIO.md#notes)　·　[源码](notes.js)
+
+两份复盘分别建议退款率超过 8% 和 12% 时提醒，该用哪个？点「载入三份示例」，对照来源和段落，确认阈值后进入搭建师。还可以切换到广告投放，单独核对 ROAS。规则匹配在浏览器内完成，原文不会写入生成指令。
 
 ## 一分钟试一个案例
 

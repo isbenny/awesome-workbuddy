@@ -141,6 +141,7 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 @media(max-width:370px){.hero:before{background-position:right -44px top -3px}.heading>.flex{flex-wrap:wrap}#edition{font-size:11px;max-width:68%}.hero h1{letter-spacing:-1px}}
 /*studio.css*/
 /*gallery.css*/
+/*notes.css*/
 </style></head>
 <body>
 <header><div class="top">
@@ -153,13 +154,13 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 <main>
 <section class="hero"><h1>WorkBuddy <span>资源库</span></h1><p id="edition">发现实用的智能体、技能与工作台</p>
 <label class="search" data-icon="search"><input type="search" id="q" placeholder="搜任务，例如面试、库存、切片" aria-label="搜索资源"><kbd>/</kbd></label>
-<div class="flex hot"><span>常用</span><button>工作台</button><button>模拟面试</button><button>短视频</button><button>跑步</button><button>MCP</button></div></section>
+<div class="flex hot"><span>常用</span><button id="notesEntry" data-icon="book">资料转工作台</button><button>工作台</button><button>模拟面试</button><button>短视频</button><button>跑步</button><button>MCP</button></div></section>
 <nav id="nav" aria-label="资源分类"></nav>
 <section id="gallery" hidden>
 <div class="galleryBanner">
 <h1>工作台<span>作品广场</span></h1>
 <p>挑一套喜欢的设计，换成自己的业务和风格。</p>
-<div class="actions"><button id="fromZero" class="launch" data-icon="spark">用 AI 搭建</button><a class="caseLink" href="https://isbenny.github.io/awesome-workbuddy/cases/">实操案例</a><button id="submitPiece" aria-expanded="false" aria-controls="pitch">投稿作品</button></div>
+<div class="actions"><button id="fromZero" class="launch" data-icon="spark">用 AI 搭建</button><button id="notesGallery" data-icon="book">资料转工作台</button><a class="caseLink" href="https://isbenny.github.io/awesome-workbuddy/cases/">实操案例</a><button id="submitPiece" aria-expanded="false" aria-controls="pitch">投稿作品</button></div>
 </div>
 <div id="pitch" hidden>打开作品或从零搭建，选择「保存与分享 → 投稿到 GitHub」。补充适用场景和虚构的验收样例，确认后提交。审核通过的作品会标注作者。<a href="https://github.com/isbenny/awesome-workbuddy/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">查看投稿说明</a></div>
 <div class="spread explore"><div class="actions" id="pieceGroups"></div>
@@ -175,6 +176,9 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 <footer class="spread"><a href="https://isbenny.github.io/awesome-workbuddy/cases/">工作台实操案例与样表</a><span>由 Benny 整理 · 非腾讯官方 · 收藏仅保存在本机</span><a href="https://github.com/isbenny/awesome-workbuddy/blob/main/IMPORT.md">导入与卸载说明</a></footer></main>
 <div id="handoff" class="handoff" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
+<dialog id="notes" aria-labelledby="notesTitle">
+<div class="spread dialogHead"><div><small>WORKBUDDY　/　NOTES</small><h2 id="notesTitle">资料转工作台</h2></div><button id="notesExit" class="plain" data-icon="close" aria-label="关闭资料"></button></div>
+<div id="notesBody"></div></dialog>
 <dialog id="box" aria-labelledby="title"><div class="spread dialogHead"><div><small id="label"></small><h2 id="title"></h2></div><button class="plain" id="close" aria-label="关闭" data-icon="close"></button></div><div id="detail"></div></dialog>
 <script>
 const catalog=/*CATALOG*/[];
@@ -216,6 +220,7 @@ const fixtures=/*CASES*/{};
 /*designer.js*/
 /*studio.js*/
 /*gallery.js*/
+/*notes.js*/
 const themes={study:'学习求职',life:'生活兴趣',create:'内容创作',office:'职场办公',business:'行业经营',dev:'开发入门'};
 const tabs={'全部':['all','grid'],'作品广场':['gallery','layers'],'工作台':['boards','desk'],'智能体':['agents','bot'],'小工具':['tools','time'],'Skill':['skills','spark'],'解决方案':['solutions','layers'],'连接器':['connectors','plug'],'应用':['apps','app'],'入门':['guide','book']};
 const ids=['board-project','board-shop','board-daily','board-architect','metric-spec','board-review','board-finance','board-stock','board-crm','user-interview','live-cuts','serial-check','mock-interview','stock-days','reading-buddy','agent-coach','pace','script-director','resume-fit','trip-planner','project-demo','run-event','room-nights','podcast-notes','bid-check','delivery-photos','pet-care','word-dialogue','shop-review','run-splits','reading','shot-list','price','rag-review','research-guide','photo-editor','code-mentor','kitchen','story-ledger','event-producer','menu-gap','garden-log'];
@@ -243,7 +248,7 @@ for(const [x,[anchor,sym]] of Object.entries(tabs)){
 }
 $('q').oninput=()=>render();
 document.onkeydown=e=>{if(kind==='作品广场')return;if(!e.target.closest('input,textarea,select')&&e.key==='/'&&!$('box').open&&document.activeElement!==$('q')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('q').focus()}};
-document.querySelectorAll('.hot button').forEach(b=>b.onclick=()=>{reset();if(b.textContent==='工作台')kind='工作台';else $('q').value=b.textContent;setHash(rootHash());render()});
+document.querySelectorAll('.hot button:not(#notesEntry)').forEach(b=>b.onclick=()=>{reset();if(b.textContent==='工作台')kind='工作台';else $('q').value=b.textContent;setHash(rootHash());render()});
 $('origin').onchange=()=>{setHash(rootHash());render()};
 $('only').onclick=()=>{onlyDemo=!onlyDemo;setHash(rootHash());render()};
 $('saved').onclick=()=>{const v=!starred;reset();starred=v;setHash(rootHash());render()};
@@ -539,6 +544,7 @@ function openItem(a){
 }
 function route(){
   const id=location.hash.slice(1);
+  if($('notes').open&&id!=='notes')$('notes').close();
   if($('box').open){$('box').dataset.routing='1';$('box').close();$('box').classList.remove('studio')}
   $('handoff').hidden=true;
   if(id.startsWith('remix/')){
@@ -551,6 +557,7 @@ function route(){
     if(p)openPiece(p);else notify('未找到这件作品，请浏览其他设计。');return
   }
   if(id.startsWith('design/')){const shared=fromCode(id.slice(7));reset();kind='工作台';render();if(shared)openStudio(null,'',shared);else notify('分享链接无效，请重新选择工作台。');return}
+  if(id==='notes'){reset();kind='工作台';render();openNotes();return}
   if(id==='builder'){reset();kind='工作台';render();openStudio();return}
   if(id==='import'&&!$('box').open){showPacks();return}
   if(Object.hasOwn(themes,id)){reset();theme=id;render();return}

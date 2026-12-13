@@ -8,13 +8,19 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**260 个条目**　·　137 个体验任务　·　119 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-12　·　中文社区整理，非腾讯官方
+**260 个条目**　·　137 个体验任务　·　119 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-13　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 [工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 48](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 19](#guide)
+
+## 从资料提取工作台规则
+
+[**试试资料转工作台 →**](https://isbenny.github.io/awesome-workbuddy/#notes)　·　[提取规则与限制](STUDIO.md#notes)　·　[源码](notes.js)
+
+两份复盘分别建议退款率超过 8% 和 12% 时提醒，该用哪个？点「载入三份示例」，对照来源和段落，确认阈值后进入搭建师。还可以切换到广告投放，单独核对 ROAS。规则匹配在浏览器内完成，原文不会写入生成指令。
 
 ## 一分钟试一个案例
 
