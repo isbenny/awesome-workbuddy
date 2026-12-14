@@ -20,7 +20,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [打开 PoC Studio](https://isbenny.github.io/ai-poc-studio/)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
 
-先跑三条脱敏询价，逐条复核型号、数量和交期。再把返工率、设备报价和用电成本带入测算，打印一份不含业务原文的报告。
+从客户需求创建可演示的工作台。试剪真实素材、审稿排期、测算补货或演练审批。下载场景包，核对专家配置、Skill 和 MCP 工具。
+
+[视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
 
 ## 把业务结果做成可分享的内容
 
@@ -429,7 +431,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r155"></a>[**摊位宣传页实测**](https://developer.cloud.tencent.com/article/2784769) | 设计 | 社区案例 | 用实际店铺需求检验设计输出。 |
 | <a id="r156"></a>[**徒步应用交互原型**](https://developer.cloud.tencent.com/article/2776338) | 设计 | 社区案例 | 把一句需求拆成多屏交互方案。 |
 | <a id="r169"></a>[**微信小游戏制作**](https://developer.cloud.tencent.com/article/2796460) | 独立开发 | 社区案例 | 从玩法定义到手机试玩的开发过程。 |
-| <a id="enterprise-poc"></a>[**PoC Studio · AI 场景验证台**](https://isbenny.github.io/ai-poc-studio/) | 销售 | 打开验证台 | 现场试跑询价、工单、会议和订单。导入 WorkBuddy 结果或用 Ollama 实测，逐条复核并试算设备、电费、维护和人工成本。 |
+| <a id="enterprise-poc"></a>[**PoC Studio · 企业 AI 工作台搭建与验证**](https://isbenny.github.io/ai-poc-studio/) | 销售 | 打开验证台 | 视频剪辑、自媒体排期、电商补货与审批演练。可下载专家配置、Skill 和 MCP 连接器，在 WorkBuddy 预填搭建指令。 |
 
 [返回任务入口](#今天要办什么)
 

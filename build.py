@@ -103,7 +103,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [打开 PoC Studio](https://isbenny.github.io/ai-poc-studio/)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
 
-先跑三条脱敏询价，逐条复核型号、数量和交期。再把返工率、设备报价和用电成本带入测算，打印一份不含业务原文的报告。
+从客户需求创建可演示的工作台。试剪真实素材、审稿排期、测算补货或演练审批。下载场景包，核对专家配置、Skill 和 MCP 工具。
+
+[视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
 
 ## 把业务结果做成可分享的内容
 
