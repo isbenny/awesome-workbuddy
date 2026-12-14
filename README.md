@@ -8,13 +8,19 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**260 个条目**　·　137 个体验任务　·　119 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-13　·　中文社区整理，非腾讯官方
+**261 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-14　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
-[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 48](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 19](#guide)
+[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 49](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 19](#guide)
+
+## 把业务结果做成可分享的内容
+
+[多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)
+
+用虚构案例核对 38 件和 45 件分别代表什么，再把稿子做成图文卡片、公众号文章和短视频字幕。站内包只包含写作指令，排版脚本在[独立仓库](https://github.com/isbenny/benny-skills)，稿件需自行粘贴。
 
 ## 从资料提取工作台规则
 
@@ -316,7 +322,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 <a id="skills"></a>
 
-## Skill · 48
+## Skill · 49
 
 先看源码，再在 WorkBuddy 的技能管理中选择「添加技能 → 上传技能」，选择单个 ZIP。本库的技能包只含指令，无脚本。已检查压缩结构和字段，尚未在客户端导入验收。
 
@@ -351,6 +357,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="invoice-pair"></a>[**报销票据查重**](TASKS.md#invoice-pair) · [体验](https://isbenny.github.io/awesome-workbuddy/#invoice-pair) | 财务 | 技能包 | 按发票号、金额和报销批次分组，区分重复提交与冲销。 |
 | <a id="timeline-notes"></a>[**课程回放索引**](TASKS.md#timeline-notes) · [体验](https://isbenny.github.io/awesome-workbuddy/#timeline-notes) | 学习 | 技能包 | 按时间码生成可检索的知识点、自测题和回看清单。 |
 | <a id="rental-kit"></a>[**搬家装箱索引**](TASKS.md#rental-kit) · [体验](https://isbenny.github.io/awesome-workbuddy/#rental-kit) | 生活 | 技能包 | 编制箱号、房间和易碎件索引，快速找到入住第一晚用品。 |
+| <a id="benny-content"></a>[**一稿多用 · 经营笔记编辑**](TASKS.md#benny-content) · [体验](https://isbenny.github.io/awesome-workbuddy/#benny-content) | 写作 | 原创技能 | 把经营复盘改成图文卡片、公众号草稿与口播稿，逐项复核数字。可在 Benny Skills 排版导出。 |
 | <a id="r32"></a>[**技能包格式**](https://open.workbuddy.cn/docs/skill) | 研发 | 官方指南 | 查看 SKILL.md 目录、双语字段与附加资源要求。 |
 | <a id="r36"></a>[**安装与管理技能**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 办公 | 官方指南 | 查看上传本地技能包、启用与管理的方法。 |
 | <a id="r43"></a>[**创建自用技能**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Eight) | 研发 | 官方指南 | 把反复执行的流程沉淀成一份技能。 |

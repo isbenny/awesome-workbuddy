@@ -91,13 +91,19 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
-**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-13　·　中文社区整理，非腾讯官方
+**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-14　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
 {nav}
+
+## 把业务结果做成可分享的内容
+
+[多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)
+
+用虚构案例核对 38 件和 45 件分别代表什么，再把稿子做成图文卡片、公众号文章和短视频字幕。站内包只包含写作指令，排版脚本在[独立仓库](https://github.com/isbenny/benny-skills)，稿件需自行粘贴。
 
 ## 从资料提取工作台规则
 

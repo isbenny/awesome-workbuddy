@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-14 · 从试算到发布草稿
+
+新增[经营笔记编辑](https://isbenny.github.io/awesome-workbuddy/#benny-content)，支持用补货案例核对数字，再前往 [Benny Skills](https://isbenny.github.io/benny-skills/) 排版。
+
 ## 2026-12-13 · 从多份资料核对业务规则
 
 - [资料转工作台](https://isbenny.github.io/awesome-workbuddy/#notes) 支持三份摘录，保留行号、合并相同阈值，对分歧逐项试算。示例均为虚构。

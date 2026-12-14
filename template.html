@@ -524,6 +524,11 @@ function openItem(a){
     demo.append(modes,actions,note,fallback,body);
     wrap.append(demo)
   }
+  if(a.id==='benny-content'){
+    const go=node('a','打开 Benny Skills 排版','btn launch');
+    go.href='https://isbenny.github.io/benny-skills/';go.target='_blank';go.rel='noopener noreferrer';
+    wrap.append(node('p','在 WorkBuddy 中核对草稿，再手动粘贴到排版页。可下载图文、公众号 HTML 和估时字幕。'),go)
+  }
   if(a.calc)workbench(a,wrap);
   if(a.pack){
     const details=node('details'),panel=installControls(()=>[a]);
