@@ -99,6 +99,12 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 {nav}
 
+## 和客户验证 AI 方案
+
+[打开 PoC Studio](https://isbenny.github.io/ai-poc-studio/)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
+
+先跑三条脱敏询价，逐条复核型号、数量和交期。再把返工率、设备报价和用电成本带入测算，打印一份不含业务原文的报告。
+
 ## 把业务结果做成可分享的内容
 
 [多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)

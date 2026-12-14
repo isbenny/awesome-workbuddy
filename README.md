@@ -8,13 +8,19 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**261 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-14　·　中文社区整理，非腾讯官方
+**262 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-14　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
-[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 49](#skills)　·　[连接器 12](#connectors)　·　[应用 14](#apps)　·　[入门 19](#guide)
+[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 49](#skills)　·　[连接器 12](#connectors)　·　[应用 15](#apps)　·　[入门 19](#guide)
+
+## 和客户验证 AI 方案
+
+[打开 PoC Studio](https://isbenny.github.io/ai-poc-studio/)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
+
+先跑三条脱敏询价，逐条复核型号、数量和交期。再把返工率、设备报价和用电成本带入测算，打印一份不含业务原文的报告。
 
 ## 把业务结果做成可分享的内容
 
@@ -405,7 +411,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 <a id="apps"></a>
 
-## 应用 · 14
+## 应用 · 15
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -423,6 +429,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r155"></a>[**摊位宣传页实测**](https://developer.cloud.tencent.com/article/2784769) | 设计 | 社区案例 | 用实际店铺需求检验设计输出。 |
 | <a id="r156"></a>[**徒步应用交互原型**](https://developer.cloud.tencent.com/article/2776338) | 设计 | 社区案例 | 把一句需求拆成多屏交互方案。 |
 | <a id="r169"></a>[**微信小游戏制作**](https://developer.cloud.tencent.com/article/2796460) | 独立开发 | 社区案例 | 从玩法定义到手机试玩的开发过程。 |
+| <a id="enterprise-poc"></a>[**PoC Studio · AI 场景验证台**](https://isbenny.github.io/ai-poc-studio/) | 销售 | 打开验证台 | 现场试跑询价、工单、会议和订单。导入 WorkBuddy 结果或用 Ollama 实测，逐条复核并试算设备、电费、维护和人工成本。 |
 
 [返回任务入口](#今天要办什么)
 

@@ -5452,6 +5452,22 @@ const catalog=[
   ]
  },
  {
+  "key": "enterprise-poc",
+  "kind": "应用",
+  "sector": "销售",
+  "name": "PoC Studio · AI 场景验证台",
+  "mode": "打开验证台",
+  "link": "https://isbenny.github.io/ai-poc-studio/",
+  "desc": "现场试跑询价、工单、会议和订单。导入 WorkBuddy 结果或用 Ollama 实测，逐条复核并试算设备、电费、维护和人工成本。",
+  "prompt": "",
+  "sample": "",
+  "check": "",
+  "id": "enterprise-poc",
+  "tags": [
+   "职场办公"
+  ]
+ },
+ {
   "kind": "工作台",
   "key": "board-project",
   "name": "项目管理工作台",
@@ -6736,7 +6752,7 @@ function taskURL(a,own=false){
   return 'workbuddy://task?action=start&prompt='+encodeURIComponent(demoText(a,own))
 }
 function sourceKind(a){
-  if(a.pack||a.board)return 'own';
+  if(a.pack||a.board||a.key==='enterprise-poc')return 'own';
   return /^https:\/\/(?:[a-z]+\.)?workbuddy\.cn\//.test(a.link)?'official':'community'
 }
 function launch(a,own=false){
@@ -8260,7 +8276,7 @@ function openItem(a){
     wrap.append(node('h3','在「我的专家」里创建角色'),node('p','复制配置，在 WorkBuddy 的「我的专家 → 创建专家」中粘贴并核对。专家开发包供开放平台开发者使用，不能当作 Skill 上传。'),actions)
   }
   if(a.link&&!a.pack){
-    const link=node('a',a.prompt?'官方配置指南':'查看原文','btn primary');link.append(icon('arrow'));link.href=a.link;link.rel='noopener noreferrer';link.target='_blank';wrap.append(link)
+    const link=node('a',a.key==='enterprise-poc'?a.mode:a.prompt?'官方配置指南':'查看原文','btn primary');link.append(icon('arrow'));link.href=a.link;link.rel='noopener noreferrer';link.target='_blank';wrap.append(link)
   }
   $('box').showModal();$('box').scrollTop=0
 }
