@@ -2932,8 +2932,8 @@
     "sector": "销售",
     "name": "PoC Studio · 企业 AI 工作台搭建与验证",
     "mode": "打开验证台",
-    "link": "https://isbenny.github.io/ai-poc-studio/",
-    "desc": "视频剪辑、自媒体排期、电商补货与审批演练。可下载专家配置、Skill 和 MCP 连接器，在 WorkBuddy 预填搭建指令。",
+    "link": "https://isbenny.github.io/ai-poc-studio/#solution",
+    "desc": "自定义业务流程，编排 WorkBuddy 专家、Skill、MCP 和人工复核。演练交接，对照本地算力与成本，导出客户方案和报告。",
     "prompt": "",
     "sample": "",
     "check": ""

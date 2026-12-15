@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-15 · 客户方案与算力验证
+
+[PoC Studio](https://isbenny.github.io/ai-poc-studio/) 支持自定义任务编排、模拟退回和客户方案导出，分别估算人工节约与硬件回报。剪辑与排期可以分开核对，单独下载的现场验证单省略需求原文。完整场景包保留需求与选题，请先脱敏。
+
 ## 2026-12-14 · 从试算到发布草稿
 
 新增[经营笔记编辑](https://isbenny.github.io/awesome-workbuddy/#benny-content)，支持用补货案例核对数字，再前往 [Benny Skills](https://isbenny.github.io/benny-skills/) 排版。

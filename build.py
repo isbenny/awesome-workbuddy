@@ -91,7 +91,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
 
-**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-14　·　中文社区整理，非腾讯官方
+**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-15　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
@@ -101,9 +101,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 ## 和客户验证 AI 方案
 
-[打开 PoC Studio](https://isbenny.github.io/ai-poc-studio/)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
+[自定义业务方案](https://isbenny.github.io/ai-poc-studio/)　·　[试试混合需求](https://isbenny.github.io/ai-poc-studio/?demo=diagnose)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
 
-从客户需求创建可演示的工作台。试剪真实素材、审稿排期、测算补货或演练审批。下载场景包，核对专家配置、Skill 和 MCP 工具。
+输入自己的业务，编排 WorkBuddy 专家、Skill、连接器、本地模型和人工复核。现场演练交接与退回，再把算力对照、人工与硬件投入整理成客户方案。
 
 [视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
 

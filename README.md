@@ -8,7 +8,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**262 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-14　·　中文社区整理，非腾讯官方
+**262 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-15　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
@@ -18,9 +18,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 ## 和客户验证 AI 方案
 
-[打开 PoC Studio](https://isbenny.github.io/ai-poc-studio/)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
+[自定义业务方案](https://isbenny.github.io/ai-poc-studio/)　·　[试试混合需求](https://isbenny.github.io/ai-poc-studio/?demo=diagnose)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
 
-从客户需求创建可演示的工作台。试剪真实素材、审稿排期、测算补货或演练审批。下载场景包，核对专家配置、Skill 和 MCP 工具。
+输入自己的业务，编排 WorkBuddy 专家、Skill、连接器、本地模型和人工复核。现场演练交接与退回，再把算力对照、人工与硬件投入整理成客户方案。
 
 [视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
 
@@ -431,7 +431,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r155"></a>[**摊位宣传页实测**](https://developer.cloud.tencent.com/article/2784769) | 设计 | 社区案例 | 用实际店铺需求检验设计输出。 |
 | <a id="r156"></a>[**徒步应用交互原型**](https://developer.cloud.tencent.com/article/2776338) | 设计 | 社区案例 | 把一句需求拆成多屏交互方案。 |
 | <a id="r169"></a>[**微信小游戏制作**](https://developer.cloud.tencent.com/article/2796460) | 独立开发 | 社区案例 | 从玩法定义到手机试玩的开发过程。 |
-| <a id="enterprise-poc"></a>[**PoC Studio · 企业 AI 工作台搭建与验证**](https://isbenny.github.io/ai-poc-studio/) | 销售 | 打开验证台 | 视频剪辑、自媒体排期、电商补货与审批演练。可下载专家配置、Skill 和 MCP 连接器，在 WorkBuddy 预填搭建指令。 |
+| <a id="enterprise-poc"></a>[**PoC Studio · 企业 AI 工作台搭建与验证**](https://isbenny.github.io/ai-poc-studio/#solution) | 销售 | 打开验证台 | 自定义业务流程，编排 WorkBuddy 专家、Skill、MCP 和人工复核。演练交接，对照本地算力与成本，导出客户方案和报告。 |
 
 [返回任务入口](#今天要办什么)
 
