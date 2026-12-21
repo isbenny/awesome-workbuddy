@@ -8,13 +8,13 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 [**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
 
-**262 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-15　·　中文社区整理，非腾讯官方
+**263 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-15　·　中文社区整理，非腾讯官方
 
 [**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
 
 [**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
 
-[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 49](#skills)　·　[连接器 12](#connectors)　·　[应用 15](#apps)　·　[入门 19](#guide)
+[工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 70](#solutions)　·　[智能体 68](#agents)　·　[Skill 49](#skills)　·　[连接器 12](#connectors)　·　[应用 15](#apps)　·　[入门 19](#guide)
 
 ## 和客户验证 AI 方案
 
@@ -175,7 +175,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 <a id="solutions"></a>
 
-## 解决方案 · 69
+## 解决方案 · 70
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -248,6 +248,7 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r168"></a>[**个人自媒体工作流**](https://developer.cloud.tencent.com/article/2710544) | 运营 | 社区案例 | 把选题、撰稿、复盘串起来。 |
 | <a id="r170"></a>[**小团队自建财务系统复盘**](https://developer.cloud.tencent.com/article/2730744) | 自由职业 | 社区案例 | 从作者经历了解自建工具时常见的数据问题。 |
 | <a id="r171"></a>[**教师个人信息管理**](https://developer.cloud.tencent.com/article/2755970) | 教育 | 社区案例 | 参考如何设计个人信息管家，使用虚构材料。 |
+| <a id="menu-poster-trial-review"></a>[**AI 菜单海报试单验收**](https://docs.acedata.cloud/zh-Hans/use-cases/branded-ai-business-guide) | 餐饮 | 阅读案例 | 餐饮门店用产品原图交付印刷版和手机预览，逐项核对尺寸、素材授权及品名价格。虚构验收例：确认价是 32 元，印刷稿若写成 29 元，就要改价并重新导出。来源为 Ace Data Cloud 平台文档。 |
 
 [返回任务入口](#今天要办什么)
 

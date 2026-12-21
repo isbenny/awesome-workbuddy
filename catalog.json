@@ -2937,5 +2937,17 @@
     "prompt": "",
     "sample": "",
     "check": ""
+  },
+  {
+    "key": "menu-poster-trial-review",
+    "kind": "解决方案",
+    "sector": "餐饮",
+    "name": "AI 菜单海报试单验收",
+    "mode": "阅读案例",
+    "link": "https://docs.acedata.cloud/zh-Hans/use-cases/branded-ai-business-guide",
+    "desc": "餐饮门店用产品原图交付印刷版和手机预览，逐项核对尺寸、素材授权及品名价格。虚构验收例：确认价是 32 元，印刷稿若写成 29 元，就要改价并重新导出。来源为 Ace Data Cloud 平台文档。",
+    "prompt": "",
+    "sample": "",
+    "check": ""
   }
 ]
