@@ -1,40 +1,22 @@
-# Awesome WorkBuddy · AI 工作台、智能体与 Skill
+[![Awesome WorkBuddy · 打开在线体验](media/title.svg)](https://isbenny.github.io/awesome-workbuddy/)
 
-<img align="right" width="38%" src="skyline.png" alt="夕阳下的像素城市与机器人">
+# 把一句业务需求搭成能试算的工作台
 
-**先改一条数据，再决定要不要搭这套工作台。** 在浏览器里试算库存、退款、回款和项目进度，满意后把配置带到 WorkBuddy。从需求描述到样表验收，全程都有示例。
+**Awesome WorkBuddy** 是中文社区整理的工作台、智能体与 Skill 资源库。先在浏览器里改一条样例，看看指标和提醒是否正确，再把搭建指令带到 WorkBuddy 里用。
 
-A community-built dashboard designer and task library for Tencent WorkBuddy, with local AI, editable examples, agent skills and offline tools.
+[**在线体验 ↗**](https://isbenny.github.io/awesome-workbuddy/)　·　[搭建工作台](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[找智能体](https://isbenny.github.io/awesome-workbuddy/#agents)　·　[导入 Skill](https://isbenny.github.io/awesome-workbuddy/#import)
 
-[**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip)　 / 　[全部打包下载](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)
+[![补货试算，合并库存差 38 件，分仓要补 45 件，硬盘到货后还需补 25 件](media/example.svg)](https://isbenny.github.io/awesome-workbuddy/cases/parts/)
 
-**262 个条目**　·　138 个体验任务　·　120 份可导入 Skill（含 58 个角色）　·　18 个离线工具　·　47 个领域　·　2026-12-15　·　中文社区整理，非腾讯官方
+**库存只差 38 件，为什么要补 45 件？**　在[配件多仓补货台](https://isbenny.github.io/awesome-workbuddy/cases/parts/)把中心仓硬盘可用数从 12 改成 32，逐项缺口会降到 25 件。无需登录，使用虚构数据。生成指令需在客户端确认发送。
 
-[**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
-
-[**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
+## 按任务找资源
 
 [工作台 12](#boards)　·　[小工具 18](#tools)　·　[解决方案 69](#solutions)　·　[智能体 68](#agents)　·　[Skill 49](#skills)　·　[连接器 12](#connectors)　·　[应用 15](#apps)　·　[入门 19](#guide)
 
-## 和客户验证 AI 方案
+262 个条目中有 138 个体验任务、120 份可导入 Skill（含 58 个角色）和 18 个离线工具，覆盖 47 个领域。各项有重叠。本项目由社区维护，非腾讯官方出品。
 
-[自定义业务方案](https://isbenny.github.io/ai-poc-studio/)　·　[试试混合需求](https://isbenny.github.io/ai-poc-studio/?demo=diagnose)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
-
-输入自己的业务，编排 WorkBuddy 专家、Skill、连接器、本地模型和人工复核。现场演练交接与退回，再把算力对照、人工与硬件投入整理成客户方案。
-
-[视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
-
-## 把业务结果做成可分享的内容
-
-[多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)
-
-用虚构案例核对 38 件和 45 件分别代表什么，再把稿子做成图文卡片、公众号文章和短视频字幕。站内包只包含写作指令，排版脚本在[独立仓库](https://github.com/isbenny/benny-skills)，稿件需自行粘贴。
-
-## 从资料提取工作台规则
-
-[**试试资料转工作台 →**](https://isbenny.github.io/awesome-workbuddy/#notes)　·　[提取规则与限制](STUDIO.md#notes)　·　[源码](notes.js)
-
-两份复盘分别建议退款率超过 8% 和 12% 时提醒，该用哪个？点「载入三份示例」，对照来源和段落，确认阈值后进入搭建师。还可以切换到广告投放，单独核对 ROAS。规则匹配在浏览器内完成，原文不会写入生成指令。
+[试用任务](https://isbenny.github.io/awesome-workbuddy/#try) · [离线版 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/offline.zip) · [全部技能 ZIP](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/workbuddy-skills.zip) · [专家开发模板](https://github.com/isbenny/awesome-workbuddy/raw/refs/heads/main/expert-sources.zip) · [导入说明](IMPORT.md) · [更新记录](CHANGELOG.md)
 
 ## 一分钟试一个案例
 
@@ -47,6 +29,15 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | [收到面试邀请的岗位占多少？](https://isbenny.github.io/awesome-workbuddy/cases/interviews/) | 补录一次面试 | 面试覆盖率 66.7% → 83.3% |
 
 案例使用虚构记录。搭建师的「生成后怎么验收」可以复制样表和验收指令，也可以下载 Markdown 搭建说明。
+
+<details>
+<summary><b>搭建进阶</b>　从资料中提取规则、选风格、改编已有作品</summary>
+
+## 从资料提取工作台规则
+
+[**试试资料转工作台 →**](https://isbenny.github.io/awesome-workbuddy/#notes)　·　[提取规则与限制](STUDIO.md#notes)　·　[源码](notes.js)
+
+两份复盘分别建议退款率超过 8% 和 12% 时提醒，该用哪个？点「载入三份示例」，对照来源和段落，确认阈值后进入搭建师。还可以切换到广告投放，单独核对 ROAS。规则匹配在浏览器内完成，原文不会写入生成指令。
 
 ## 作品广场与 AI 搭建师
 
@@ -63,6 +54,11 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 **选需求 → 挑风格 → 调模块**。体验 [Apple 轻透项目管理](https://isbenny.github.io/awesome-workbuddy/#board-project)、[像素日程](https://isbenny.github.io/awesome-workbuddy/#board-daily)、[Bento 电商](https://isbenny.github.io/awesome-workbuddy/#board-shop) 或 [深色库存](https://isbenny.github.io/awesome-workbuddy/#board-stock)，也可以选纸感手账与经典商务。支持保存草稿、分享配置和社区投稿。
 
 试着输入「给电商团队看退款，退款率超过 8% 提醒」，再接着说「换成像素风，紧凑一些，先看异常」。站内用本地规则匹配，也可以让 WorkBuddy 对话追问，把方案码粘回来预览。用虚构数据试算，再点 **去 WorkBuddy 生成**。页面只预填生成指令，需在客户端确认发送。原先的 18 个计算器移到 [小工具](https://isbenny.github.io/awesome-workbuddy/#tools)，外部案例保留在解决方案与入门栏目。
+
+</details>
+
+<details>
+<summary><b>任务与角色</b>　按岗位选智能体，用样例验收结果</summary>
 
 ## 先试一遍
 
@@ -105,6 +101,27 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 **导入说明**　桌面 Chrome / Edge 允许时，可选择本机 WorkBuddy 的 skills 目录写入所选技能。只添加纯文本 SKILL.md，同名跳过。其他环境可下载单包，在 WorkBuddy 里上传。工作台导入的是搭建指令，现成工具可直接在网页运行。第三方项目、社区文章和需要账号的连接器单列，不自动安装。
 
+</details>
+
+<details>
+<summary><b>搭好之后</b>　演练实施方案，或将结果做成图文</summary>
+
+## 和客户验证 AI 方案
+
+[自定义业务方案](https://isbenny.github.io/ai-poc-studio/)　·　[试试混合需求](https://isbenny.github.io/ai-poc-studio/?demo=diagnose)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
+
+输入自己的业务，编排 WorkBuddy 专家、Skill、连接器、本地模型和人工复核。现场演练交接与退回，再把算力对照、人工与硬件投入整理成客户方案。
+
+[视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
+
+## 把业务结果做成可分享的内容
+
+[多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)
+
+用虚构案例核对 38 件和 45 件分别代表什么，再把稿子做成图文卡片、公众号文章和短视频字幕。站内包只包含写作指令，排版脚本在[独立仓库](https://github.com/isbenny/benny-skills)，稿件需自行粘贴。
+
+</details>
+
 ## 今天要办什么？
 
 | 我想… | 先试这个 | 再往下做 |
@@ -129,6 +146,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 ## 工作台 · 12
 
+<details>
+<summary>展开 12 个条目</summary>
+
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
 | <a id="board-project"></a>[**项目管理工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-project) | 办公 | 预览与生成 | 按负责人看交付进度，定位延期和阻塞的里程碑。 |
@@ -144,11 +164,16 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="board-media"></a>[**广告投放工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-media) | 电商 | 预览与生成 | 核对渠道花费与归因成交额，按整体投入计算 ROAS。 |
 | <a id="board-courses"></a>[**教学进度工作台 · 预览与生成**](https://isbenny.github.io/awesome-workbuddy/#board-courses) | 教育 | 预览与生成 | 分班查看课程完成度和剩余课时，定位已到期未结课班级。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="tools"></a>
 
 ## 小工具 · 18
+
+<details>
+<summary>展开 18 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -171,11 +196,16 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="battery-time"></a>[**拍摄存储时长**](TASKS.md#battery-time) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#battery-time) | 视频 | 离线试用 | 按可用容量和视频码率，估算可录制的完整分钟数。 |
 | <a id="class-attend"></a>[**课程出勤核对**](TASKS.md#class-attend) · [试算 ↗](https://isbenny.github.io/awesome-workbuddy/#class-attend) | 培训 | 离线试用 | 按应到和实到人数核算缺席人数与出勤率。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="solutions"></a>
 
 ## 解决方案 · 69
+
+<details>
+<summary>展开 69 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -249,11 +279,16 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r170"></a>[**小团队自建财务系统复盘**](https://developer.cloud.tencent.com/article/2730744) | 自由职业 | 社区案例 | 从作者经历了解自建工具时常见的数据问题。 |
 | <a id="r171"></a>[**教师个人信息管理**](https://developer.cloud.tencent.com/article/2755970) | 教育 | 社区案例 | 参考如何设计个人信息管家，使用虚构材料。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="agents"></a>
 
 ## 智能体 · 68
+
+<details>
+<summary>展开 68 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -326,6 +361,8 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r151"></a>[**小说情节助手**](https://developer.cloud.tencent.com/article/2731168) | 写作 | 社区案例 | 让写作搭档追踪人物和情节发展。 |
 | <a id="r178"></a>[**WorkBuddy Bench**](https://github.com/Tencent/workbuddy-bench/blob/main/README.zh.md) | 研发 | 项目源码 | 腾讯编程智能体评测任务与验证方法。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="skills"></a>
@@ -333,6 +370,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 ## Skill · 49
 
 先看源码，再在 WorkBuddy 的技能管理中选择「添加技能 → 上传技能」，选择单个 ZIP。本库的技能包只含指令，无脚本。已检查压缩结构和字段，尚未在客户端导入验收。
+
+<details>
+<summary>展开 49 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -386,6 +426,8 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r179"></a>[**分岗位技能集**](https://github.com/bitcjm/workbuddy-skills/blob/main/README.md) | 设计 | 项目源码 | bitcjm 按办公、设计、开发等方向划分的工具集。 |
 | <a id="r180"></a>[**学术研究流程适配**](https://github.com/jinmao-lin/academic-research-skills-workbuddy/blob/main/README.md) | 科研 | 项目源码 | jinmao-lin 对 Academic Research Skills 的 WorkBuddy 适配。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="connectors"></a>
@@ -393,6 +435,9 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 ## 连接器 · 12
 
 在连接器管理中按需开启所选服务。仅用测试资料，先确认账号实际权限。六个场景共用官方配置指南，样例可先在不接服务的情况下演练。
+
+<details>
+<summary>展开 12 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -409,11 +454,16 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r121"></a>[**乐享知识库接入**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Knowledge-Base/Lexiang) | 知识管理 | 官方指南 | 查看企业知识调用的账号条件。 |
 | <a id="r124"></a>[**微信、飞书与钉钉接入**](https://www.workbuddy.cn/docs/workbuddy/Assistant-Guide) | 个人效率 | 官方指南 | 按所用通讯工具查找助理接入步骤。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="apps"></a>
 
 ## 应用 · 15
+
+<details>
+<summary>展开 15 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -433,11 +483,16 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r169"></a>[**微信小游戏制作**](https://developer.cloud.tencent.com/article/2796460) | 独立开发 | 社区案例 | 从玩法定义到手机试玩的开发过程。 |
 | <a id="enterprise-poc"></a>[**PoC Studio · 企业 AI 工作台搭建与验证**](https://isbenny.github.io/ai-poc-studio/#solution) | 销售 | 打开验证台 | 自定义业务流程，编排 WorkBuddy 专家、Skill、MCP 和人工复核。演练交接，对照本地算力与成本，导出客户方案和报告。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 <a id="guide"></a>
 
 ## 入门 · 19
+
+<details>
+<summary>展开 19 个条目</summary>
 
 | 任务与入口 | 领域 | 使用方式 | 你能找到什么 |
 | --- | --- | --- | --- |
@@ -461,10 +516,14 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | <a id="r136"></a>[**从错误码排查任务失败**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Error-Code) | 使用入门 | 官方指南 | 按提示核对可能原因和处理方法。 |
 | <a id="r172"></a>[**常用指令练习**](https://developer.cloud.tencent.com/article/2748235) | 使用入门 | 社区案例 | 挑一个小任务学习如何交代输出要求。 |
 
+</details>
+
 [返回任务入口](#今天要办什么)
 
 ## 收录与维护
 
-欢迎提交自己用 WorkBuddy 搭建的行业工作台。附上公开链接、虚构输入、可验证输出、授权范围和作者信息即可。[投稿指南](CONTRIBUTING.md) · [原始目录数据](catalog.json) · [全部可复制任务卡](TASKS.md)
+如果这里有你会再次使用的工具，欢迎点 **Star** 收藏。也可以[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)或提交自己用 WorkBuddy 搭建的行业工作台。附上公开链接、虚构输入、可验证输出、授权范围和作者信息即可。[投稿指南](CONTRIBUTING.md) · [原始目录数据](catalog.json) · [全部可复制任务卡](TASKS.md)
+
+[完整源码 ZIP](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip) · [更多作品](https://github.com/isbenny) · A community dashboard builder and skill library for Tencent WorkBuddy.
 
 本库原创代码与模板采用 [MIT](LICENSE)。WorkBuddy 名称及外部作品归各自权利人所有，链接不代表获得转载、分发或商用授权。外链仅核对公开页面信息，未逐一安装或验证第三方服务。请勿将客户数据、密钥或未公开资料放进公开 Issue 或在线演示。

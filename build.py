@@ -81,43 +81,25 @@ with zipfile.ZipFile(root/'offline.zip','w') as z:
     for file in ['index.html','LICENSE','start_studio.py']:
         z.writestr(zipfile.ZipInfo(file),(root/file).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 nav='　·　'.join(f'[{k} {counts[k]}](#{t})' for k,t in zip(kinds,types))
-readme=f"""# Awesome WorkBuddy · AI 工作台、智能体与 Skill
+readme=f"""[![Awesome WorkBuddy · 打开在线体验](media/title.svg)](https://isbenny.github.io/awesome-workbuddy/)
 
-<img align="right" width="38%" src="skyline.png" alt="夕阳下的像素城市与机器人">
+# 把一句业务需求搭成能试算的工作台
 
-**先改一条数据，再决定要不要搭这套工作台。** 在浏览器里试算库存、退款、回款和项目进度，满意后把配置带到 WorkBuddy。从需求描述到样表验收，全程都有示例。
+**Awesome WorkBuddy** 是中文社区整理的工作台、智能体与 Skill 资源库。先在浏览器里改一条样例，看看指标和提醒是否正确，再把搭建指令带到 WorkBuddy 里用。
 
-A community-built dashboard designer and task library for Tencent WorkBuddy, with local AI, editable examples, agent skills and offline tools.
+[**在线体验 ↗**](https://isbenny.github.io/awesome-workbuddy/)　·　[搭建工作台](https://isbenny.github.io/awesome-workbuddy/#builder)　·　[找智能体](https://isbenny.github.io/awesome-workbuddy/#agents)　·　[导入 Skill](https://isbenny.github.io/awesome-workbuddy/#import)
 
-[**在线搜索和试用 →**](https://isbenny.github.io/awesome-workbuddy/)　 / 　[离线版 ZIP ↓]({base}offline.zip)　 / 　[全部打包下载]({repo}/archive/refs/heads/main.zip)　 / 　[提交资源](CONTRIBUTING.md)　 / 　[报告失效链接]({repo}/issues/new?title=失效链接%20)
+[![补货试算，合并库存差 38 件，分仓要补 45 件，硬盘到货后还需补 25 件](media/example.svg)](https://isbenny.github.io/awesome-workbuddy/cases/parts/)
 
-**{len(data)} 个条目**　·　{sum(bool(a["prompt"]) for a in data)} 个体验任务　·　{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）　·　{sum(bool(a.get("calc")) for a in data)} 个离线工具　·　{len(set(a['sector'] for a in data))} 个领域　·　2026-12-15　·　中文社区整理，非腾讯官方
+**库存只差 38 件，为什么要补 45 件？**　在[配件多仓补货台](https://isbenny.github.io/awesome-workbuddy/cases/parts/)把中心仓硬盘可用数从 12 改成 32，逐项缺口会降到 25 件。无需登录，使用虚构数据。生成指令需在客户端确认发送。
 
-[**浏览体验任务 →**](https://isbenny.github.io/awesome-workbuddy/#try)　 / 　[**批量安装技能**](https://isbenny.github.io/awesome-workbuddy/#import)　 / 　[下载全部技能 ZIP]({base}workbuddy-skills.zip)　 / 　[导入与卸载说明](IMPORT.md)
-
-[**逛智能体专区**](https://isbenny.github.io/awesome-workbuddy/#agents)　 / 　[下载专家开发模板]({base}expert-sources.zip)　 / 　[更新记录](CHANGELOG.md)
+## 按任务找资源
 
 {nav}
 
-## 和客户验证 AI 方案
+{len(data)} 个条目中有 {sum(bool(a["prompt"]) for a in data)} 个体验任务、{len(packs)} 份可导入 Skill（含 {len(roles)} 个角色）和 {sum(bool(a.get("calc")) for a in data)} 个离线工具，覆盖 {len(set(a['sector'] for a in data))} 个领域。各项有重叠。本项目由社区维护，非腾讯官方出品。
 
-[自定义业务方案](https://isbenny.github.io/ai-poc-studio/)　·　[试试混合需求](https://isbenny.github.io/ai-poc-studio/?demo=diagnose)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
-
-输入自己的业务，编排 WorkBuddy 专家、Skill、连接器、本地模型和人工复核。现场演练交接与退回，再把算力对照、人工与硬件投入整理成客户方案。
-
-[视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
-
-## 把业务结果做成可分享的内容
-
-[多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)
-
-用虚构案例核对 38 件和 45 件分别代表什么，再把稿子做成图文卡片、公众号文章和短视频字幕。站内包只包含写作指令，排版脚本在[独立仓库](https://github.com/isbenny/benny-skills)，稿件需自行粘贴。
-
-## 从资料提取工作台规则
-
-[**试试资料转工作台 →**](https://isbenny.github.io/awesome-workbuddy/#notes)　·　[提取规则与限制](STUDIO.md#notes)　·　[源码](notes.js)
-
-两份复盘分别建议退款率超过 8% 和 12% 时提醒，该用哪个？点「载入三份示例」，对照来源和段落，确认阈值后进入搭建师。还可以切换到广告投放，单独核对 ROAS。规则匹配在浏览器内完成，原文不会写入生成指令。
+[试用任务](https://isbenny.github.io/awesome-workbuddy/#try) · [离线版 ZIP]({base}offline.zip) · [全部技能 ZIP]({base}workbuddy-skills.zip) · [专家开发模板]({base}expert-sources.zip) · [导入说明](IMPORT.md) · [更新记录](CHANGELOG.md)
 
 ## 一分钟试一个案例
 
@@ -130,6 +112,15 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 | [收到面试邀请的岗位占多少？](https://isbenny.github.io/awesome-workbuddy/cases/interviews/) | 补录一次面试 | 面试覆盖率 66.7% → 83.3% |
 
 案例使用虚构记录。搭建师的「生成后怎么验收」可以复制样表和验收指令，也可以下载 Markdown 搭建说明。
+
+<details>
+<summary><b>搭建进阶</b>　从资料中提取规则、选风格、改编已有作品</summary>
+
+## 从资料提取工作台规则
+
+[**试试资料转工作台 →**](https://isbenny.github.io/awesome-workbuddy/#notes)　·　[提取规则与限制](STUDIO.md#notes)　·　[源码](notes.js)
+
+两份复盘分别建议退款率超过 8% 和 12% 时提醒，该用哪个？点「载入三份示例」，对照来源和段落，确认阈值后进入搭建师。还可以切换到广告投放，单独核对 ROAS。规则匹配在浏览器内完成，原文不会写入生成指令。
 
 ## 作品广场与 AI 搭建师
 
@@ -146,6 +137,11 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 **选需求 → 挑风格 → 调模块**。体验 [Apple 轻透项目管理](https://isbenny.github.io/awesome-workbuddy/#board-project)、[像素日程](https://isbenny.github.io/awesome-workbuddy/#board-daily)、[Bento 电商](https://isbenny.github.io/awesome-workbuddy/#board-shop) 或 [深色库存](https://isbenny.github.io/awesome-workbuddy/#board-stock)，也可以选纸感手账与经典商务。支持保存草稿、分享配置和社区投稿。
 
 试着输入「给电商团队看退款，退款率超过 8% 提醒」，再接着说「换成像素风，紧凑一些，先看异常」。站内用本地规则匹配，也可以让 WorkBuddy 对话追问，把方案码粘回来预览。用虚构数据试算，再点 **去 WorkBuddy 生成**。页面只预填生成指令，需在客户端确认发送。原先的 18 个计算器移到 [小工具](https://isbenny.github.io/awesome-workbuddy/#tools)，外部案例保留在解决方案与入门栏目。
+
+</details>
+
+<details>
+<summary><b>任务与角色</b>　按岗位选智能体，用样例验收结果</summary>
 
 ## 先试一遍
 
@@ -188,6 +184,27 @@ A community-built dashboard designer and task library for Tencent WorkBuddy, wit
 
 **导入说明**　桌面 Chrome / Edge 允许时，可选择本机 WorkBuddy 的 skills 目录写入所选技能。只添加纯文本 SKILL.md，同名跳过。其他环境可下载单包，在 WorkBuddy 里上传。工作台导入的是搭建指令，现成工具可直接在网页运行。第三方项目、社区文章和需要账号的连接器单列，不自动安装。
 
+</details>
+
+<details>
+<summary><b>搭好之后</b>　演练实施方案，或将结果做成图文</summary>
+
+## 和客户验证 AI 方案
+
+[自定义业务方案](https://isbenny.github.io/ai-poc-studio/)　·　[试试混合需求](https://isbenny.github.io/ai-poc-studio/?demo=diagnose)　·　[本机版与实测记录](https://github.com/isbenny/ai-poc-studio)
+
+输入自己的业务，编排 WorkBuddy 专家、Skill、连接器、本地模型和人工复核。现场演练交接与退回，再把算力对照、人工与硬件投入整理成客户方案。
+
+[视频剪辑](https://isbenny.github.io/ai-poc-studio/?demo=video)　·　[自媒体](https://isbenny.github.io/ai-poc-studio/?demo=media)　·　[电商补货](https://isbenny.github.io/ai-poc-studio/?demo=shop)　·　[自定义流程](https://isbenny.github.io/ai-poc-studio/?demo=flow)
+
+## 把业务结果做成可分享的内容
+
+[多仓补货试算](https://isbenny.github.io/awesome-workbuddy/cases/parts/) → [在 WorkBuddy 起草经营笔记](https://isbenny.github.io/awesome-workbuddy/#benny-content) → [打开 Benny Skills 排版](https://isbenny.github.io/benny-skills/)
+
+用虚构案例核对 38 件和 45 件分别代表什么，再把稿子做成图文卡片、公众号文章和短视频字幕。站内包只包含写作指令，排版脚本在[独立仓库](https://github.com/isbenny/benny-skills)，稿件需自行粘贴。
+
+</details>
+
 ## 今天要办什么？
 
 | 我想… | 先试这个 | 再往下做 |
@@ -214,6 +231,7 @@ for kind,tag in zip(kinds,types):
     readme+=f'<a id="{tag}"></a>\n\n## {kind} · {counts[kind]}\n\n'
     if kind=='Skill':readme+='先看源码，再在 WorkBuddy 的技能管理中选择「添加技能 → 上传技能」，选择单个 ZIP。本库的技能包只含指令，无脚本。已检查压缩结构和字段，尚未在客户端导入验收。\n\n'
     if kind=='连接器':readme+='在连接器管理中按需开启所选服务。仅用测试资料，先确认账号实际权限。六个场景共用官方配置指南，样例可先在不接服务的情况下演练。\n\n'
+    readme+=f'<details>\n<summary>展开 {counts[kind]} 个条目</summary>\n\n'
     readme+='| 任务与入口 | 领域 | 使用方式 | 你能找到什么 |\n| --- | --- | --- | --- |\n'
     for a in sorted(data,key=lambda x:0 if x.get('pack') else 1):
         if a['kind']!=kind:continue
@@ -249,10 +267,12 @@ for kind,tag in zip(kinds,types):
 **检查结果**　{a['check']}
 
 """
-    readme+='\n[返回任务入口](#今天要办什么)\n\n'
+    readme+='\n</details>\n\n[返回任务入口](#今天要办什么)\n\n'
 readme+='''## 收录与维护
 
-欢迎提交自己用 WorkBuddy 搭建的行业工作台。附上公开链接、虚构输入、可验证输出、授权范围和作者信息即可。[投稿指南](CONTRIBUTING.md) · [原始目录数据](catalog.json) · [全部可复制任务卡](TASKS.md)
+如果这里有你会再次使用的工具，欢迎点 **Star** 收藏。也可以[报告失效链接](https://github.com/isbenny/awesome-workbuddy/issues/new?title=失效链接%20)或提交自己用 WorkBuddy 搭建的行业工作台。附上公开链接、虚构输入、可验证输出、授权范围和作者信息即可。[投稿指南](CONTRIBUTING.md) · [原始目录数据](catalog.json) · [全部可复制任务卡](TASKS.md)
+
+[完整源码 ZIP](https://github.com/isbenny/awesome-workbuddy/archive/refs/heads/main.zip) · [更多作品](https://github.com/isbenny) · A community dashboard builder and skill library for Tencent WorkBuddy.
 
 本库原创代码与模板采用 [MIT](LICENSE)。WorkBuddy 名称及外部作品归各自权利人所有，链接不代表获得转载、分发或商用授权。外链仅核对公开页面信息，未逐一安装或验证第三方服务。请勿将客户数据、密钥或未公开资料放进公开 Issue 或在线演示。
 '''

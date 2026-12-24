@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+ <title>多仓补货试算结果</title>
+ <rect x="1" y="1" width="958" height="340" rx="18" fill="#f7f8fc" stroke="#e0e3ee" stroke-width="2"/>
+ <text x="36" y="48" fill="#27254a" font-weight="600" font-size="28" text-anchor="start">多仓补货试算</text>
+ <text x="920" y="47" fill="#5c627e" font-weight="500" font-size="20" text-anchor="end">示例数据  /  6 条库存记录</text>
+ <rect x="34" y="70" width="892" height="2" rx="0" fill="#e0e3ee"/>
+ <text x="36" y="122" fill="#27254a" font-weight="600" font-size="22" text-anchor="start">合并库存</text>
+ <rect x="260" y="99" width="522" height="26" rx="5" fill="#e7e9f3"/>
+ <rect x="260" y="99" width="440.8" height="26" rx="5" fill="#5c627e"/>
+ <text x="916" y="124" fill="#5c627e" font-weight="700" font-size="29" text-anchor="end">38 件</text>
+ <text x="36" y="188" fill="#27254a" font-weight="600" font-size="22" text-anchor="start">分仓逐项核对</text>
+ <rect x="260" y="165" width="522" height="26" rx="5" fill="#e7e9f3"/>
+ <rect x="260" y="165" width="522" height="26" rx="5" fill="#6044c1"/>
+ <text x="916" y="190" fill="#6044c1" font-weight="700" font-size="29" text-anchor="end">45 件</text>
+ <text x="36" y="254" fill="#27254a" font-weight="600" font-size="22" text-anchor="start">硬盘到货 20 件后</text>
+ <rect x="260" y="231" width="522" height="26" rx="5" fill="#e7e9f3"/>
+ <rect x="260" y="231" width="290" height="26" rx="5" fill="#087566"/>
+ <text x="916" y="256" fill="#087566" font-weight="700" font-size="29" text-anchor="end">25 件</text>
+ <rect x="34" y="278" width="892" height="2" rx="0" fill="#e0e3ee"/>
+ <text x="36" y="318" fill="#5c627e" font-weight="500" font-size="21" text-anchor="start">南仓多出的 4 件电源和北仓多出的 3 件散热器，抵不了其他配件的缺口。</text>
+</svg>
